@@ -178,6 +178,16 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.uniconsa.co.za/locations/kwazulu-natal.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.uniconsa.co.za/locations/pietermaritzburg-midlands.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.uniconsa.co.za/manage.html</loc>
     <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>

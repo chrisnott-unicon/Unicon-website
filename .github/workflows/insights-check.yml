@@ -74,6 +74,9 @@ jobs:
       - name: Check the flagship project pages match the project database
         run: python3 tools/project_pages.py check
 
+      - name: Check the location pages match the project database
+        run: python3 tools/location_pages.py check
+
       - name: Check the structured data has not drifted
         run: python3 tools/schema.py check
 

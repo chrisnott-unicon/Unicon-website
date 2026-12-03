@@ -1,0 +1,219 @@
+{
+  "_comment": "Content for the place pages in locations/. Every project is named by its 'no' in tools/projects.json and the generator checks each one exists, is Complete or In Progress, and is not a private residence. A place is only named when the project's own name, description or keywords (or its municipal employer) place it there. Nothing here is a claim of an office: the office is in Hilton.",
+  "pietermaritzburg-midlands": {
+    "title": "Construction Company in Pietermaritzburg and KZN Midlands",
+    "description": "Construction company based in Hilton, near Pietermaritzburg. Reservoirs, treatment works, bridges and buildings in Pietermaritzburg, Howick and the Midlands.",
+    "eyebrow": "Where We Work",
+    "section": "Pietermaritzburg & Midlands",
+    "h1": [
+      "Construction Company In",
+      "Pietermaritzburg & The KZN Midlands."
+    ],
+    "h2": "Civil engineering and building contractor in Pietermaritzburg, Hilton and Howick",
+    "lead": "Unicon is a construction company and civil engineering contractor based in Hilton, near Pietermaritzburg. This is where our office is, and it is where most of our work since 2020 has been, and where we have worked for municipalities, water boards, developers and private clients.",
+    "intro": [
+      "The projects below come from our project database and are listed by town. They run from municipal reservoirs and treatment works in Pietermaritzburg, through provincial road bridges near Impendle, to retail centres, fuel stations and clinics in Howick and Hilton.",
+      "Pietermaritzburg, Howick and Hilton are all within a short drive of our Hilton office, so our site teams are close to the work. For work elsewhere in the province, see our wider record across KwaZulu-Natal."
+    ],
+    "groups": [
+      {
+        "heading": "Pietermaritzburg",
+        "note": "Municipal water and sewer works for Msunduzi, and commercial and medical buildings in the city and at Sweetwaters.",
+        "projects": [
+          35,
+          36,
+          46,
+          47,
+          63,
+          64,
+          80,
+          95
+        ]
+      },
+      {
+        "heading": "Hilton",
+        "note": "Fuel station, veterinary clinic and residential estate work on our own doorstep.",
+        "projects": [
+          82,
+          91,
+          96,
+          83,
+          87,
+          92
+        ],
+        "private_residential": [
+          84,
+          85,
+          86,
+          93
+        ]
+      },
+      {
+        "heading": "Howick",
+        "note": "Retail, fuel station and water treatment projects in and around Howick.",
+        "projects": [
+          88,
+          94,
+          29
+        ]
+      },
+      {
+        "heading": "Impendle and the Lower Loteni Road",
+        "note": "Provincial road bridges and a community water scheme in the Impendle area, for the KZN Department of Transport and uMgungundlovu District Municipality.",
+        "projects": [
+          54,
+          58,
+          59,
+          62
+        ]
+      },
+      {
+        "heading": "Mooi River",
+        "note": "",
+        "projects": [
+          45
+        ]
+      }
+    ],
+    "sector_links": [
+      [
+        "Reservoir and water treatment works construction in KwaZulu-Natal",
+        "build/water-engineering.html"
+      ],
+      [
+        "Civil engineering, bridges and road works",
+        "build/civil-engineering.html"
+      ],
+      [
+        "General building and commercial construction",
+        "build/general-building.html"
+      ]
+    ],
+    "see_also": "kwazulu-natal",
+    "wa": "Hello Unicon, I am looking for a construction company in Pietermaritzburg or the Midlands."
+  },
+  "kwazulu-natal": {
+    "title": "Construction Companies in KwaZulu-Natal | Unicon by District",
+    "description": "Civil engineering and construction company working across KwaZulu-Natal by district: Durban and eThekwini, Midlands, South Coast, North Coast, Zululand.",
+    "eyebrow": "Where We Work",
+    "section": "KwaZulu-Natal By District",
+    "h1": [
+      "Construction Companies In KwaZulu-Natal:",
+      "Unicon's Work By District."
+    ],
+    "h2": "Civil engineering and construction company in Durban and across KwaZulu-Natal",
+    "lead": "Unicon is a civil engineering and construction company based in Hilton, near Pietermaritzburg. Since 1991 our projects have covered the Midlands, Durban and eThekwini, the South Coast and North Coast, Kokstad and the Harry Gwala region, Greytown and Msinga, and Zululand.",
+    "intro": [
+      "Below is our record by district, taken from the project database. Each project is placed only where its name, description or municipal employer puts it, and a district with no evidence is not listed. Our office is in Hilton; we do not have an office in Durban and work in the eThekwini area from Hilton.",
+      "Most of our work is water and civil infrastructure for municipalities and water boards, with bridges, buildings and agricultural and industrial projects alongside it."
+    ],
+    "groups": [
+      {
+        "heading": "Durban and eThekwini",
+        "key": "durban",
+        "note": "Durban-area work recorded in the database, for eThekwini Municipality and the KZN Department of Transport: two water-storage projects, a pedestrian bridge over the Umlazi River near Hammarsdale, and the Inanda Road services relocation and bridge widening between Hillcrest and Waterfall. Our office is in Hilton, not Durban.",
+        "projects": [
+          17,
+          49,
+          55,
+          56,
+          57
+        ]
+      },
+      {
+        "heading": "Pietermaritzburg and the KZN Midlands",
+        "key": "midlands",
+        "note": "Our home district, and where most of our recent work has been. Pietermaritzburg, Hilton, Howick, Impendle and Mooi River.",
+        "summary_link": "pietermaritzburg-midlands"
+      },
+      {
+        "heading": "South Coast (Port Shepstone, Scottburgh, Umzinto)",
+        "note": "Water treatment, abstraction and storage works for Ugu District Municipality, and a shopping centre at Scottburgh.",
+        "projects": [
+          26,
+          30,
+          31,
+          38,
+          39,
+          40,
+          66
+        ]
+      },
+      {
+        "heading": "North Coast (Tinley Manor and the Lower Tugela)",
+        "note": "",
+        "projects": [
+          60,
+          90
+        ]
+      },
+      {
+        "heading": "Harry Gwala region (Kokstad, uMzimkhulu, Himeville, Creighton)",
+        "note": "",
+        "projects": [
+          2,
+          20,
+          22,
+          25,
+          28,
+          33
+        ]
+      },
+      {
+        "heading": "uMzinyathi (Greytown and Msinga)",
+        "note": "Water schemes, reservoirs and treatment works around Greytown and Msinga, and some of our earliest clinic and school projects.",
+        "projects": [
+          1,
+          3,
+          37,
+          43,
+          50,
+          52,
+          53,
+          14,
+          15,
+          16,
+          23
+        ]
+      },
+      {
+        "heading": "Northern KwaZulu-Natal (Newcastle)",
+        "note": "",
+        "projects": [
+          81
+        ]
+      },
+      {
+        "heading": "Zululand (Jozini, Mkuze and Mandlakazi)",
+        "note": "",
+        "projects": [
+          10,
+          65,
+          71
+        ]
+      }
+    ],
+    "elsewhere": "Unicon has also worked outside KwaZulu-Natal, in the Eastern Cape (Bizana, Mthatha and Butterworth) and at Thabazimbi in Limpopo. Those projects are in the project database.",
+    "sector_links": [
+      [
+        "Reservoir and water treatment works construction in KwaZulu-Natal",
+        "build/water-engineering.html"
+      ],
+      [
+        "Civil engineering, bridges and road works",
+        "build/civil-engineering.html"
+      ],
+      [
+        "General building and commercial construction",
+        "build/general-building.html"
+      ]
+    ],
+    "see_also": "pietermaritzburg-midlands",
+    "wa": "Hello Unicon, I am looking for a civil engineering or construction company in KwaZulu-Natal."
+  },
+  "_sector_override": {
+    "49": "Bulk Water",
+    "25": "Civil Works",
+    "47": "Industrial"
+  }
+}
