@@ -61,7 +61,7 @@ MENU = [
         ("Bulk Water", "build/water-engineering.html"),
         ("Heavy Civils", "build/civil-engineering.html"),
         ("Structural Concrete", "build/structural-engineering.html"),
-        ("Mining Civils", "build/mining-infrastructure.html"),
+        ("Mining Construction", "build/mining-infrastructure.html"),
         ("Renewable Energy BoP", "build/renewable-energy.html"),
         ("Ports & Logistics", "build/industrial-logistics.html"),
         ("Agricultural EPC", "build/agricultural-engineering.html"),
@@ -95,7 +95,7 @@ FOOTER_SECTORS = [
     ("Civils & Earthworks", "build/civil-engineering.html"),
     ("Commercial Building", "build/general-building.html"),
     ("Agricultural Build", "build/agricultural-engineering.html"),
-    ("Mining Civils", "build/mining-infrastructure.html"),
+    ("Mining Construction", "build/mining-infrastructure.html"),
 ]
 FOOTER_COMPANY = [
     ("Our Projects", "projects.html"),
@@ -337,7 +337,7 @@ ENQUIRY_KEYS = {
     "build/water-engineering.html": ("water", "bulk water or wastewater"),
     "build/civil-engineering.html": ("civil", "civil engineering"),
     "build/structural-engineering.html": ("civil", "structural"),
-    "build/mining-infrastructure.html": ("civil", "mining infrastructure"),
+    "build/mining-infrastructure.html": ("civil", "mining construction"),
     "build/renewable-energy.html": ("civil", "renewable energy civils"),
     "build/general-building.html": ("building", "building"),
     "build/agricultural-engineering.html": ("agri", "agricultural"),

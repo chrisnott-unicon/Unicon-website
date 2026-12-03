@@ -503,8 +503,8 @@ HUB_BLURB = {
         "Factories, depots, heavy floors, machine foundations and hardstands."),
     "agricultural-engineering": ("Agricultural EPC", "fa-tractor",
         "Abattoirs, dairies, farm water, irrigation and farm infrastructure."),
-    "mining-infrastructure": ("Mining & Heavy Industry", "fa-helmet-safety",
-        "Water storage, pipelines and heavy foundations on operating sites."),
+    "mining-infrastructure": ("Mining Construction", "fa-helmet-safety",
+        "Water storage, pipelines and heavy foundations for mines and heavy industry."),
     "renewable-energy": ("Renewable Energy Civils", "fa-solar-panel",
         "Balance-of-plant scope: platforms, foundations, hardstands and access."),
 }

@@ -67,7 +67,7 @@ SERVICES = {
     "build/general-building.html": ("General Building Contracting", "general-building"),
     "build/industrial-logistics.html": ("Industrial and Logistics Construction", "industrial-logistics"),
     "build/agricultural-engineering.html": ("Agricultural Engineering and EPC", "agricultural-engineering"),
-    "build/mining-infrastructure.html": ("Mining and Heavy Industry Infrastructure", "mining-infrastructure"),
+    "build/mining-infrastructure.html": ("Mining Construction: Water and Heavy Civils", "mining-infrastructure"),
     "build/renewable-energy.html": ("Renewable Energy Balance of Plant Civils", "renewable-energy"),
     "design/architecture.html": ("Architectural Design", None),
     "design/civil-engineering.html": ("Civil Engineering Design", None),
