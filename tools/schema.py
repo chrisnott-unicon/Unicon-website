@@ -49,6 +49,15 @@ END = "<!-- SCHEMA:END -->"
 
 # Areas the project database actually shows work in.
 AREA_SERVED = ["KwaZulu-Natal", "Eastern Cape", "South Africa"]
+# The company-level node also names the two places people search for. Both are
+# backed by projects in tools/projects.json (Pietermaritzburg, Msunduzi and the
+# Midlands; five eThekwini-area projects for Durban). The office is in Hilton.
+AREA_SERVED_NODES = (
+    [{"@type": "AdministrativeArea", "name": "KwaZulu-Natal"},
+     {"@type": "City", "name": "Pietermaritzburg"},
+     {"@type": "City", "name": "Durban"},
+     {"@type": "AdministrativeArea", "name": "Eastern Cape"},
+     {"@type": "Country", "name": "South Africa"}])
 
 # Capability pages -> the service they describe.
 SERVICES = {
@@ -194,7 +203,7 @@ def organization() -> dict:
                     "postalCode": "3245", "addressCountry": "ZA"},
         "geo": {"@type": "GeoCoordinates", "latitude": -29.5463952, "longitude": 30.2993058},
         "hasMap": MAP,
-        "areaServed": [{"@type": "AdministrativeArea", "name": a} for a in AREA_SERVED],
+        "areaServed": AREA_SERVED_NODES,
         "sameAs": ["https://www.linkedin.com/company/unicon-construction",
                    "https://www.facebook.com/uniconconstruction",
                    MAP],
@@ -282,7 +291,7 @@ def blocks_for(page: str, s: str) -> list:
                                     "postalCode": "3245", "addressCountry": "ZA"},
                         "geo": {"@type": "GeoCoordinates", "latitude": -29.5463952, "longitude": 30.2993058},
                         "hasMap": MAP,
-                        "areaServed": [{"@type": "AdministrativeArea", "name": a} for a in AREA_SERVED],
+                        "areaServed": AREA_SERVED_NODES,
                         "sameAs": ["https://www.linkedin.com/company/unicon-construction",
                                    "https://www.facebook.com/uniconconstruction",
                                    MAP],
