@@ -168,6 +168,7 @@ def nav(page: str) -> str:
         '        <div class="max-w-[90rem] mx-auto px-6 sm:px-8 lg:px-12 flex justify-between items-center">',
         f'            <a href="{u("index.html")}" target="_top" class="flex items-center gap-3 group relative z-[110]">',
         f'                <img src="{LOGO}" alt="Unicon Construction Logo" class="h-6 sm:h-8 w-auto invert brightness-0 transition-opacity group-hover:opacity-80">',
+        '                <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-unicon-ochre-on-dark">Africa</span>',
         '                <div class="h-4 w-[1px] bg-gray-700"></div>',
         '                <span class="text-[8px] sm:text-[10px] font-mono text-unicon-green-on-dark tracking-[0.2em] uppercase font-bold hidden sm:inline-block">EST. 1991</span>',
         '            </a>',
@@ -441,6 +442,7 @@ def footer(page: str) -> str:
                 <div class="lg:col-span-4">
                     <div class="flex items-center gap-4 mb-8">
                         <img src="{LOGO}" alt="Unicon Construction Logo" class="h-10 md:h-12 w-auto" loading="lazy" decoding="async">
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-unicon-ochre">Africa</span>
                         <div class="h-6 w-[1px] bg-unicon-border ml-2"></div>
                         <span class="text-[10px] font-mono text-unicon-green tracking-[0.2em] uppercase font-bold">EST. 1991</span>
                     </div>
