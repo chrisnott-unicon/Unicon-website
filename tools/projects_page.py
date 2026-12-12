@@ -216,9 +216,9 @@ FLAGSHIP = {
 
 # curated one-line "signature" notes, drawn from each project's own description
 SIG = {
- "Howick Main - New Retail Centre":"7,600 m² retail GLA · Checkers, Dischem, Mr Price · 17 months",
+ "Howick Main - New Retail Centre":"7 600 m² retail GLA · Checkers, Dischem, Mr Price · 17 months",
  "Mnqumashe High Throughput Abattoir":"Cut-to-fill platforms · Portal-frame steel · Full mechanical install",
- "Invesco Shopping Mall – PMB":"17,000 m² over 3 storeys · Basement parking · All concrete structure",
+ "Invesco Shopping Mall – PMB":"17 000 m² over 3 storeys · Basement parking · All concrete structure",
  "Makhathini Drainage Canal near Jozini":"4 km concrete-lined canal · Mjindi Plantations farmland drainage",
  "Mangosuthu University of Technology – New Student Centre":"New student centre, Umlazi campus · Delivered in 10 months",
  "Nestle Coffee Factory – Upgrade & Additions":"Evaporator building · Cooling towers · 900 NB stormwater",
@@ -799,7 +799,7 @@ HTML = f"""<!DOCTYPE html>
             <div>
                 <h4 class="text-white text-xs font-bold uppercase tracking-widest mb-1">Data & Privacy Control</h4>
                 <p class="text-gray-400 text-[10px] sm:text-xs font-light leading-relaxed max-w-3xl">
-                    Unicon Construction utilizes essential cookies and analytics to optimize user experience and track site performance. By proceeding, you consent to our digital privacy framework in accordance with the POPI Act.
+                    Unicon Construction utilises essential cookies and analytics to optimise user experience and track site performance. By proceeding, you consent to our digital privacy framework in accordance with the POPI Act.
                 </p>
             </div>
         </div>

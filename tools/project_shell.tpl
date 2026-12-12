@@ -64,7 +64,7 @@
             <div>
                 <h4 class="text-white text-xs font-bold uppercase tracking-widest mb-1">Data & Privacy Control</h4>
                 <p class="text-gray-400 text-[10px] sm:text-xs font-light leading-relaxed max-w-3xl">
-                    Unicon Construction utilizes essential cookies and analytics to optimize user experience and track site performance. By proceeding, you consent to our digital privacy framework in accordance with the POPI Act.
+                    Unicon Construction utilises essential cookies and analytics to optimise user experience and track site performance. By proceeding, you consent to our digital privacy framework in accordance with the POPI Act.
                 </p>
             </div>
         </div>

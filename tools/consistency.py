@@ -86,6 +86,10 @@ class Balance(HTMLParser):
             self.errors.append(f"stray </{tag}>")
 
 
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import company  # noqa: E402  (identity, address and contact details)
+
+
 def project_counts(pages: list[str]) -> list[str]:
     """Every project count on the site has to come out of the database.
 
@@ -205,6 +209,29 @@ def main() -> None:
             used |= {c.split(":")[-1] for c in attr.split()}
         for name in sorted(CUSTOM_CLASSES & used - defined):
             fails.append(f"{f}: uses .{name} but no stylesheet on the page defines it")
+
+        # tools/english.py cannot read inside a JSON-LD block, because that is
+        # where the schema.org type names live and "Organization" must not be
+        # respelled. Its one prose value is the description, which is a copy of
+        # the meta tag, so the copy is checked instead.
+        meta_desc = re.search(r'<meta name="description" content="(.*?)">', s, re.S)
+        for m in re.finditer(r'"description":\s*"(.*?)(?<!\\)"', s, re.S):
+            if meta_desc and m.group(1).startswith("Unicon") and \
+                    m.group(1) != meta_desc.group(1) and \
+                    m.group(1).replace("&amp;", "&") != meta_desc.group(1).replace("&amp;", "&"):
+                if len(m.group(1)) > 40 and len(meta_desc.group(1)) > 40 and \
+                        m.group(1)[:40] == meta_desc.group(1)[:40]:
+                    fails.append(f"{f}: the JSON-LD description and the meta description "
+                                 f"have drifted apart")
+
+        # The address lived in the footer, the contact page and two places in
+        # the structured data. tools/company.py holds it now, and the office
+        # may move, so a fifth copy must not creep back in.
+        for m in re.finditer(r'[^<>"]*\bHilton Ave\b[^<>"]*', s):
+            got = m.group(0).strip().rstrip(",")
+            if got not in (company.STREET, company.STREET_FULL):
+                fails.append(f"{f}: address {got!r} is not what tools/company.py produces "
+                             f"({company.STREET!r} or the joined form)")
 
         for pat, name in REQUIRED.items():
             n = len(re.findall(pat, s))
