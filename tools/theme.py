@@ -119,7 +119,9 @@ UTILITIES = """        /* Jost, SIL Open Font License 1.1, served from this site
 PRELOAD = ('    <link rel="preload" href="/assets/fonts/jost-var.woff2" as="font" '
            'type="font/woff2" crossorigin>')
 
-BODY = (PRELOAD + "\n"
+ICON = '    <link rel="icon" href="/assets/logo/favicon-64.png" type="image/png">'
+
+BODY = (ICON + "\n" + PRELOAD + "\n"
         + "    <script>\n" + CONFIG + "\n    </script>\n"
         + "    <style>\n" + UTILITIES + "\n" + drafting.css() + "\n    </style>")
 # For the generators that write a whole page and so cannot inherit a marker

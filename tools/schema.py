@@ -42,8 +42,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import company  # noqa: E402  (identity, address and contact details)
 BASE = "https://www.uniconsa.co.za"
 ORG_ID = f"{BASE}#organization"
-LOGO = ("https://wsrv.nl/?url=raw.githubusercontent.com/chrisnott-unicon/"
-        "UniconLogo/main/UniconBlk.png&w=400&output=webp")
+# The design system's artwork, served from this site. Absolute, because a
+# consumer of the structured data is not on this page.
+LOGO = f"{BASE}/assets/logo/unicon-black.png"
 # Identity, address, phone and map come from tools/company.py.
 MAP = company.MAP
 
