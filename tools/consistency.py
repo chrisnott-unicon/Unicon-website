@@ -67,6 +67,8 @@ CUSTOM_CLASSES = {
     "bg-pattern", "bg-blueprint", "bg-blueprint-dark", "link-underline",
     "whatsapp-fab", "animate-fade-up", "timeline-line", "no-scrollbar",
     "hero-img", "hero-img-container", "text-outline",
+    "motif-chevron", "motif-chevron-dark", "motif-lozenge", "motif-lozenge-dark",
+    "motif-frieze", "motif-frieze-dark",
 }
 
 
