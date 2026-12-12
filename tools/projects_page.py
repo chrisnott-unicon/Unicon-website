@@ -271,7 +271,7 @@ def note(r):
 def meta_row(label, value):
     if not value:
         return ""
-    return (f'<div class="flex justify-between gap-3"><dt class="font-mono text-[9px] uppercase tracking-widest text-gray-500">{label}</dt>'
+    return (f'<div class="flex justify-between gap-3"><dt class="font-mono text-[9px] uppercase tracking-widest text-gray-400">{label}</dt>'
             f'<dd class="text-right text-[10px] font-bold text-gray-200">{e(value)}</dd></div>')
 
 # ---- flagship cards --------------------------------------------------------
@@ -283,7 +283,7 @@ for r in [x for x in recs if x["flagship"]]:
               <img src="{img(r['repo'], r['path'], 900)}" alt="{e(r['alt'])}" loading="lazy" decoding="async"
                    class="h-full w-full object-cover grayscale-[35%] transition duration-700 group-hover:scale-[1.04] group-hover:grayscale-0">
               <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/25 to-transparent"></div>
-              <span class="absolute left-4 top-4 inline-flex items-center gap-2 rounded-sm border border-unicon-green/40 bg-[#050505]/85 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.2em] text-unicon-green backdrop-blur-sm">
+              <span class="absolute left-4 top-4 inline-flex items-center gap-2 rounded-sm border border-unicon-green/40 bg-[#050505]/85 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.2em] text-unicon-green-on-dark backdrop-blur-sm">
                 <i class="fa-solid fa-star text-[8px]"></i> Flagship
               </span>
               <span class="absolute right-4 top-4 rounded-sm border border-gray-700 bg-[#050505]/85 px-3 py-1.5 font-mono text-[9px] uppercase tracking-widest text-gray-300 backdrop-blur-sm">{r['year']}</span>
@@ -303,7 +303,7 @@ for r in [x for x in recs if x["flagship"]]:
                 {meta_row("Contract scale", r["band"])}
                 {meta_row("Duration", r["dur"] + " months") if r["dur"] else ""}
               </dl>
-              {f'<a href="{BASE}/projects/{PAGES[r["raw_name"]]}.html" target="_top" class="mt-4 inline-block font-mono text-[10px] font-bold uppercase tracking-widest text-unicon-green transition-colors hover:text-white">Full project page <i class="fa-solid fa-arrow-right ml-1"></i></a>' if r["raw_name"] in PAGES else ""}
+              {f'<a href="{BASE}/projects/{PAGES[r["raw_name"]]}.html" target="_top" class="mt-4 inline-block font-mono text-[10px] font-bold uppercase tracking-widest text-unicon-green-on-dark transition-colors hover:text-white">Full project page <i class="fa-solid fa-arrow-right ml-1"></i></a>' if r["raw_name"] in PAGES else ""}
             </div>
           </article>""")
 
@@ -314,8 +314,8 @@ for r in recs:
                     r["kw"], r["mats"], str(r["year"]), r["band"], r["status"], r["appt"], r["fmt"]]).lower()
     live = r["status"] == "In Progress"
     status_badge = (f'<span class="inline-flex items-center gap-1.5 rounded-sm border border-amber-500/40 bg-amber-500/10 px-2 py-1 text-[8px] font-bold uppercase tracking-widest text-amber-400"><span class="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-400"></span>In progress</span>'
-        if live else '<span class="rounded-sm border border-gray-700 px-2 py-1 text-[8px] font-bold uppercase tracking-widest text-gray-500">Complete</span>')
-    fbadge = ('<span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-sm border border-unicon-green/40 bg-[#050505]/85 px-2 py-1 text-[8px] font-bold uppercase tracking-[0.2em] text-unicon-green backdrop-blur-sm"><i class="fa-solid fa-star text-[7px]"></i>Flagship</span>'
+        if live else '<span class="rounded-sm border border-gray-700 px-2 py-1 text-[8px] font-bold uppercase tracking-widest text-gray-400">Complete</span>')
+    fbadge = ('<span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-sm border border-unicon-green/40 bg-[#050505]/85 px-2 py-1 text-[8px] font-bold uppercase tracking-[0.2em] text-unicon-green-on-dark backdrop-blur-sm"><i class="fa-solid fa-star text-[7px]"></i>Flagship</span>'
         if r["flagship"] else "")
     cards.append(f"""
           <article class="project-card group flex flex-col overflow-hidden rounded-sm border border-gray-800 bg-[#111111] transition-colors hover:border-unicon-green"
@@ -329,7 +329,7 @@ for r in recs:
             </div>
             <div class="flex flex-1 flex-col p-5">
               <div class="mb-3 flex flex-wrap items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 rounded-sm bg-unicon-green/15 px-2 py-1 text-[9px] font-bold uppercase tracking-widest text-unicon-green">
+                <span class="inline-flex items-center gap-1.5 rounded-sm bg-unicon-green/15 px-2 py-1 text-[9px] font-bold uppercase tracking-widest text-unicon-green-on-dark">
                   <i class="fa-solid {ICON[r['sector']]} text-[9px]"></i>{e(r['sector'])}
                 </span>
                 {status_badge}
@@ -390,6 +390,7 @@ sector_counts = Counter(r["sector"] for r in recs)
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chrome
+import theme
 
 # The nav and footer are owned by tools/chrome.py so this page cannot drift
 # away from the rest of the site.
@@ -428,15 +429,7 @@ HTML = f"""<!DOCTYPE html>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <script>
-        tailwind.config = {{
-            theme: {{ extend: {{
-                colors: {{ unicon: {{ black:'#0a0a0a', dark:'#1c1c1c', slate:'#f4f4f5', green:'#475c4d', border:'#e5e7eb' }} }},
-                fontFamily: {{ sans:['"Century Gothic"','sans-serif'], mono:['ui-monospace','monospace'] }},
-                letterSpacing: {{ tighter:'-0.04em', tight:'-0.02em', widest:'0.2em' }}
-            }} }}
-        }}
-    </script>
+    {theme.BLOCK}
     <style>
         body {{ background-color:#050505; color:#fff; -webkit-font-smoothing:antialiased; margin:0; padding:0; overflow-x:hidden; }}
         .bg-blueprint-dark {{ background-image:linear-gradient(to right,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.05) 1px,transparent 1px); background-size:4rem 4rem; }}
@@ -476,10 +469,10 @@ HTML = f"""<!DOCTYPE html>
                 Every project Unicon has delivered since 1991 — {NDONE} of them, with {len(recs) - NDONE} more under way. Post-tensioned reservoirs holding megalitres without a drop lost, provincial bridges over live rivers, water schemes that reached communities who had none. Start with the flagships, then search the full record.
             </p>
             <div class="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-gray-800 bg-gray-800 sm:grid-cols-4">
-                <div class="bg-[#0a0a0a] p-5"><p class="text-2xl font-black tracking-tighter text-white md:text-3xl">{NDONE}</p><p class="mt-1 font-mono text-[9px] uppercase tracking-widest text-gray-500">Projects Delivered</p></div>
-                <div class="bg-[#0a0a0a] p-5"><p class="text-2xl font-black tracking-tighter text-white md:text-3xl">35</p><p class="mt-1 font-mono text-[9px] uppercase tracking-widest text-gray-500">Years Executing</p></div>
-                <div class="bg-[#0a0a0a] p-5"><p class="text-2xl font-black tracking-tighter text-unicon-green md:text-3xl">R1.2B+</p><p class="mt-1 font-mono text-[9px] uppercase tracking-widest text-gray-500">Delivered Value</p></div>
-                <div class="bg-[#0a0a0a] p-5"><p class="text-2xl font-black tracking-tighter text-white md:text-3xl">JBCC &amp; GCC</p><p class="mt-1 font-mono text-[9px] uppercase tracking-widest text-gray-500">Contract Forms</p></div>
+                <div class="bg-[#0a0a0a] p-5"><p class="text-2xl font-black tracking-tighter text-white md:text-3xl">{NDONE}</p><p class="mt-1 font-mono text-[9px] uppercase tracking-widest text-gray-400">Projects Delivered</p></div>
+                <div class="bg-[#0a0a0a] p-5"><p class="text-2xl font-black tracking-tighter text-white md:text-3xl">35</p><p class="mt-1 font-mono text-[9px] uppercase tracking-widest text-gray-400">Years Executing</p></div>
+                <div class="bg-[#0a0a0a] p-5"><p class="text-2xl font-black tracking-tighter text-unicon-green-on-dark md:text-3xl">R1.2B+</p><p class="mt-1 font-mono text-[9px] uppercase tracking-widest text-gray-400">Delivered Value</p></div>
+                <div class="bg-[#0a0a0a] p-5"><p class="text-2xl font-black tracking-tighter text-white md:text-3xl">JBCC &amp; GCC</p><p class="mt-1 font-mono text-[9px] uppercase tracking-widest text-gray-400">Contract Forms</p></div>
             </div>
         </div>
     </header>
@@ -487,8 +480,8 @@ HTML = f"""<!DOCTYPE html>
     <section class="border-b border-gray-800 bg-[#0a0a0a] py-20 md:py-28" aria-labelledby="flagship-heading">
         <div class="mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12">
             <div class="mb-14 max-w-3xl">
-                <p class="mb-3 text-[10px] font-bold uppercase tracking-widest text-unicon-green md:text-xs">Signature Works</p>
-                <h2 id="flagship-heading" class="text-4xl font-extrabold uppercase leading-none tracking-tight sm:text-5xl md:text-6xl">Flagship <span class="text-unicon-green">Projects.</span></h2>
+                <p class="mb-3 text-[10px] font-bold uppercase tracking-widest text-unicon-green-on-dark md:text-xs">Signature Works</p>
+                <h2 id="flagship-heading" class="text-4xl font-extrabold uppercase leading-none tracking-tight sm:text-5xl md:text-6xl">Flagship <span class="text-unicon-green-on-dark">Projects.</span></h2>
                 <p class="mt-6 text-base font-light leading-relaxed text-gray-400 md:text-lg">
                     {nflag} projects that define what Unicon builds — chosen for engineering difficulty, scale, and the calibre of the clients who trusted us with them.
                 </p>
@@ -504,15 +497,15 @@ HTML = f"""<!DOCTYPE html>
         </div>
         <div class="relative z-10 mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12">
             <div class="mx-auto max-w-4xl border-l-2 border-unicon-green pl-6 sm:pl-10">
-                <p class="mb-4 font-mono text-[10px] uppercase tracking-widest text-unicon-green">1993 // Msinga Top, KwaZulu-Natal</p>
-                <h2 class="text-3xl font-extrabold uppercase leading-tight tracking-tight sm:text-4xl md:text-5xl">A school opened by <span class="text-unicon-green">Nelson Mandela.</span></h2>
+                <p class="mb-4 font-mono text-[10px] uppercase tracking-widest text-unicon-green-on-dark">1993 // Msinga Top, KwaZulu-Natal</p>
+                <h2 class="text-3xl font-extrabold uppercase leading-tight tracking-tight sm:text-4xl md:text-5xl">A school opened by <span class="text-unicon-green-on-dark">Nelson Mandela.</span></h2>
                 <p class="mt-6 text-base font-light leading-relaxed text-gray-400 md:text-lg">
                     Two years into trading, Unicon built the classroom blocks and hall at Mawele High School in deep rural Msinga. The completed school was officially opened by President Nelson Mandela.
                 </p>
                 <p class="mt-4 text-base font-light leading-relaxed text-gray-400 md:text-lg">
                     Our first years were spent on clinics, hospitals and schools for communities that had none — then on the reservoirs and water schemes that now make up the largest part of this portfolio. That order of priorities has not changed.
                 </p>
-                <a href="{BASE}/home/history.html" target="_top" class="mt-8 inline-flex items-center gap-2 border-b-2 border-white pb-1 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:border-unicon-green hover:text-unicon-green">Read our full history <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="{BASE}/home/history.html" target="_top" class="mt-8 inline-flex items-center gap-2 border-b-2 border-white pb-1 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:border-unicon-green hover:text-unicon-green-on-dark">Read our full history <i class="fa-solid fa-arrow-right"></i></a>
             </div>
         </div>
     </section>
@@ -520,7 +513,7 @@ HTML = f"""<!DOCTYPE html>
     <section id="database" class="scroll-mt-24 bg-[#050505] py-20 md:py-28" aria-labelledby="database-heading">
         <div class="mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12">
             <div class="mb-10 max-w-3xl">
-                <p class="mb-3 text-[10px] font-bold uppercase tracking-widest text-unicon-green md:text-xs">The Full Record</p>
+                <p class="mb-3 text-[10px] font-bold uppercase tracking-widest text-unicon-green-on-dark md:text-xs">The Full Record</p>
                 <h2 id="database-heading" class="text-4xl font-extrabold uppercase leading-none tracking-tight sm:text-5xl">Master <span class="text-outline">Database.</span></h2>
                 <p class="mt-6 text-base font-light leading-relaxed text-gray-400">
                     All {len(recs)} completed and in-progress projects. Filter by discipline, decade or contract scale — or search across clients, consultants, materials and scope.
@@ -531,35 +524,35 @@ HTML = f"""<!DOCTYPE html>
                 <div class="mb-5">
                     <label for="searchInput" class="sr-only">Search projects</label>
                     <div class="relative">
-                        <i class="fa-solid fa-magnifying-glass pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"></i>
+                        <i class="fa-solid fa-magnifying-glass pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
                         <input type="search" id="searchInput" placeholder="Search clients, consultants, materials, scope…" autocomplete="off"
                                class="search-input w-full border border-gray-700 bg-[#050505] py-4 pl-12 pr-4 font-mono text-xs uppercase tracking-widest text-white outline-none transition-all placeholder:text-gray-600 focus:border-unicon-green">
                     </div>
                 </div>
                 <div class="space-y-4">
                     <div>
-                        <p class="mb-2 font-mono text-[9px] uppercase tracking-widest text-gray-500">Discipline</p>
+                        <p class="mb-2 font-mono text-[9px] uppercase tracking-widest text-gray-400">Discipline</p>
                         <div class="flex flex-wrap gap-2">
                             <button type="button" data-filter="sector" data-value="all" class="chip is-active rounded-sm border border-gray-700 px-3 py-2 text-[9px] font-bold uppercase tracking-widest text-gray-400 transition-colors hover:border-unicon-green hover:text-white">All</button>{chips("sector", SECTORS)}
                         </div>
                     </div>
                     <div>
-                        <p class="mb-2 font-mono text-[9px] uppercase tracking-widest text-gray-500">Decade</p>
+                        <p class="mb-2 font-mono text-[9px] uppercase tracking-widest text-gray-400">Decade</p>
                         <div class="flex flex-wrap gap-2">
                             <button type="button" data-filter="decade" data-value="all" class="chip is-active rounded-sm border border-gray-700 px-3 py-2 text-[9px] font-bold uppercase tracking-widest text-gray-400 transition-colors hover:border-unicon-green hover:text-white">All</button>{chips("decade", DECADES)}
                         </div>
                     </div>
                     <div>
-                        <p class="mb-2 font-mono text-[9px] uppercase tracking-widest text-gray-500">Contract scale</p>
+                        <p class="mb-2 font-mono text-[9px] uppercase tracking-widest text-gray-400">Contract scale</p>
                         <div class="flex flex-wrap gap-2">
                             <button type="button" data-filter="band" data-value="all" class="chip is-active rounded-sm border border-gray-700 px-3 py-2 text-[9px] font-bold uppercase tracking-widest text-gray-400 transition-colors hover:border-unicon-green hover:text-white">All</button>{chips("band", BANDS)}
-                            <button type="button" data-filter="flagship" data-value="1" class="chip rounded-sm border border-unicon-green/40 px-3 py-2 text-[9px] font-bold uppercase tracking-widest text-unicon-green transition-colors hover:bg-unicon-green hover:text-white"><i class="fa-solid fa-star mr-1.5 text-[8px]"></i>Flagship only</button>
+                            <button type="button" data-filter="flagship" data-value="1" class="chip rounded-sm border border-unicon-green/40 px-3 py-2 text-[9px] font-bold uppercase tracking-widest text-unicon-green-on-dark transition-colors hover:bg-unicon-green hover:text-white"><i class="fa-solid fa-star mr-1.5 text-[8px]"></i>Flagship only</button>
                         </div>
                     </div>
                 </div>
                 <div class="mt-5 flex items-center justify-between border-t border-gray-800 pt-4">
-                    <p class="font-mono text-[10px] uppercase tracking-widest text-gray-500">Showing <span id="rowCount" class="font-bold text-white">{len(recs)}</span> of {len(recs)} projects</p>
-                    <button type="button" id="resetFilters" class="font-mono text-[10px] uppercase tracking-widest text-gray-500 transition-colors hover:text-unicon-green"><i class="fa-solid fa-rotate-left mr-1"></i>Reset</button>
+                    <p class="font-mono text-[10px] uppercase tracking-widest text-gray-400">Showing <span id="rowCount" class="font-bold text-white">{len(recs)}</span> of {len(recs)} projects</p>
+                    <button type="button" id="resetFilters" class="font-mono text-[10px] uppercase tracking-widest text-gray-400 transition-colors hover:text-unicon-green-on-dark"><i class="fa-solid fa-rotate-left mr-1"></i>Reset</button>
                 </div>
             </div>
 
@@ -569,7 +562,7 @@ HTML = f"""<!DOCTYPE html>
             <div id="noResults" class="hidden rounded-sm border border-gray-800 bg-[#111111] p-16 text-center">
                 <i class="fa-solid fa-triangle-exclamation mb-4 text-4xl text-gray-600"></i>
                 <p class="text-lg font-bold uppercase tracking-widest text-white">No projects match</p>
-                <p class="mt-2 font-mono text-sm text-gray-500">Try a different search term or clear the filters.</p>
+                <p class="mt-2 font-mono text-sm text-gray-400">Try a different search term or clear the filters.</p>
             </div>
         </div>
     </section>
@@ -580,22 +573,22 @@ HTML = f"""<!DOCTYPE html>
             <p class="mb-10 max-w-2xl text-base font-light text-gray-400">Bulk water and wastewater make up the core of the portfolio — the disciplines where zero-leakage tolerances leave no margin for error.</p>
             <div class="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-8">
                 {''.join(f'''<div class="rounded-sm border border-gray-800 bg-[#111111] p-5 text-center">
-                  <i class="fa-solid {ICON[s]} mb-3 text-xl text-unicon-green"></i>
+                  <i class="fa-solid {ICON[s]} mb-3 text-xl text-unicon-green-on-dark"></i>
                   <p class="text-2xl font-black tracking-tighter text-white">{sector_counts.get(s,0)}</p>
-                  <p class="mt-1 font-mono text-[8px] uppercase leading-tight tracking-widest text-gray-500">{e(s)}</p>
+                  <p class="mt-1 font-mono text-[8px] uppercase leading-tight tracking-widest text-gray-400">{e(s)}</p>
                 </div>''' for s in SECTORS)}
             </div>
             <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
                 <div class="border border-gray-800 bg-[#111111] p-6">
-                    <h3 class="mb-4 flex items-center gap-2 font-bold uppercase tracking-tight text-white"><i class="fa-solid fa-building text-unicon-green"></i> Repeat Clients</h3>
+                    <h3 class="mb-4 flex items-center gap-2 font-bold uppercase tracking-tight text-white"><i class="fa-solid fa-building text-unicon-green-on-dark"></i> Repeat Clients</h3>
                     <p class="text-xs font-light leading-relaxed text-gray-400">{', '.join(f'<strong class="text-gray-200">{e(c)}</strong> ({n})' for c,n in top_clients if c!='—')} — measured by number of separate contracts awarded.</p>
                 </div>
                 <div class="border border-gray-800 bg-[#111111] p-6">
-                    <h3 class="mb-4 flex items-center gap-2 font-bold uppercase tracking-tight text-white"><i class="fa-solid fa-file-contract text-unicon-green"></i> Contract Formats</h3>
+                    <h3 class="mb-4 flex items-center gap-2 font-bold uppercase tracking-tight text-white"><i class="fa-solid fa-file-contract text-unicon-green-on-dark"></i> Contract Formats</h3>
                     <p class="text-xs font-light leading-relaxed text-gray-400">Delivered under <strong class="text-gray-200">GCC 1990, 2004, 2010 and 2015</strong>, and <strong class="text-gray-200">JBCC Series 3 through 6.2</strong> — as full contracts, construction management and turnkey appointments.</p>
                 </div>
                 <div class="border border-gray-800 bg-[#111111] p-6">
-                    <h3 class="mb-4 flex items-center gap-2 font-bold uppercase tracking-tight text-white"><i class="fa-solid fa-layer-group text-unicon-green"></i> Applied Materials</h3>
+                    <h3 class="mb-4 flex items-center gap-2 font-bold uppercase tracking-tight text-white"><i class="fa-solid fa-layer-group text-unicon-green-on-dark"></i> Applied Materials</h3>
                     <p class="text-xs font-light leading-relaxed text-gray-400">Post-tensioned concrete cables, <strong class="text-gray-200">XYPEX</strong> crystalline waterproofing, geomembrane liners, high-density rebar, slip-form concrete and structural steel portal frames.</p>
                 </div>
             </div>
@@ -606,15 +599,15 @@ HTML = f"""<!DOCTYPE html>
         <div class="mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12">
             <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div class="max-w-2xl">
-                    <p class="mb-3 text-[10px] font-bold uppercase tracking-widest text-unicon-green md:text-xs">From the Sites</p>
+                    <p class="mb-3 text-[10px] font-bold uppercase tracking-widest text-unicon-green-on-dark md:text-xs">From the Sites</p>
                     <h2 id="gallery-heading" class="text-3xl font-extrabold uppercase tracking-tight sm:text-4xl">Work in Progress</h2>
                     <p class="mt-4 text-base font-light text-gray-400">Dome pours, liner installations, deck pours and mass earthworks — photographed on our own sites.</p>
                 </div>
-                <a href="{BASE}/projects/photo-gallery.html" target="_top" class="shrink-0 text-[10px] font-bold uppercase tracking-widest text-unicon-green transition-colors hover:text-white">Full photo gallery <i class="fa-solid fa-arrow-right ml-1"></i></a>
+                <a href="{BASE}/projects/photo-gallery.html" target="_top" class="shrink-0 text-[10px] font-bold uppercase tracking-widest text-unicon-green-on-dark transition-colors hover:text-white">Full photo gallery <i class="fa-solid fa-arrow-right ml-1"></i></a>
             </div>
             <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-8">{gal}
             </div>
-            <p class="mt-6 font-mono text-[10px] uppercase tracking-widest text-gray-600">Select any frame to enlarge</p>
+            <p class="mt-6 font-mono text-[10px] uppercase tracking-widest text-gray-400">Select any frame to enlarge</p>
         </div>
     </section>
 
@@ -624,28 +617,28 @@ HTML = f"""<!DOCTYPE html>
             <p class="mb-10 max-w-2xl text-base font-light text-gray-400">Tabulated archives for every era of the company.</p>
             <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 <a href="{BASE}/projects/2020s-&amp;-active-projects.html" target="_top" class="group rounded-sm border border-gray-800 bg-[#111111] p-8 transition-colors hover:border-unicon-green">
-                    <p class="text-4xl font-black tracking-tighter text-white group-hover:text-unicon-green">2020s</p>
-                    <p class="mt-2 font-mono text-[10px] uppercase tracking-widest text-gray-500">Active &amp; Current</p>
+                    <p class="text-4xl font-black tracking-tighter text-white group-hover:text-unicon-green-on-dark">2020s</p>
+                    <p class="mt-2 font-mono text-[10px] uppercase tracking-widest text-gray-400">Active &amp; Current</p>
                     <p class="mt-4 text-xs font-light text-gray-400">Resort wastewater works, retail centres, fuel stations and turnkey residential.</p>
-                    <span class="mt-6 inline-block text-[10px] font-bold uppercase tracking-widest text-unicon-green">Open archive <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                    <span class="mt-6 inline-block text-[10px] font-bold uppercase tracking-widest text-unicon-green-on-dark">Open archive <i class="fa-solid fa-arrow-right ml-1"></i></span>
                 </a>
                 <a href="{BASE}/projects/2010s-archive.html" target="_top" class="group rounded-sm border border-gray-800 bg-[#111111] p-8 transition-colors hover:border-unicon-green">
-                    <p class="text-4xl font-black tracking-tighter text-white group-hover:text-unicon-green">2010s</p>
-                    <p class="mt-2 font-mono text-[10px] uppercase tracking-widest text-gray-500">Water &amp; Bridges</p>
+                    <p class="text-4xl font-black tracking-tighter text-white group-hover:text-unicon-green-on-dark">2010s</p>
+                    <p class="mt-2 font-mono text-[10px] uppercase tracking-widest text-gray-400">Water &amp; Bridges</p>
                     <p class="mt-4 text-xs font-light text-gray-400">Post-tensioned reservoirs, provincial bridges, canals and campuses.</p>
-                    <span class="mt-6 inline-block text-[10px] font-bold uppercase tracking-widest text-unicon-green">Open archive <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                    <span class="mt-6 inline-block text-[10px] font-bold uppercase tracking-widest text-unicon-green-on-dark">Open archive <i class="fa-solid fa-arrow-right ml-1"></i></span>
                 </a>
                 <a href="{BASE}/projects/2000s-archive.html" target="_top" class="group rounded-sm border border-gray-800 bg-[#111111] p-8 transition-colors hover:border-unicon-green">
-                    <p class="text-4xl font-black tracking-tighter text-white group-hover:text-unicon-green">2000s</p>
-                    <p class="mt-2 font-mono text-[10px] uppercase tracking-widest text-gray-500">Commercial Scale</p>
+                    <p class="text-4xl font-black tracking-tighter text-white group-hover:text-unicon-green-on-dark">2000s</p>
+                    <p class="mt-2 font-mono text-[10px] uppercase tracking-widest text-gray-400">Commercial Scale</p>
                     <p class="mt-4 text-xs font-light text-gray-400">Shopping centres, industrial plants, abstraction works and water schemes.</p>
-                    <span class="mt-6 inline-block text-[10px] font-bold uppercase tracking-widest text-unicon-green">Open archive <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                    <span class="mt-6 inline-block text-[10px] font-bold uppercase tracking-widest text-unicon-green-on-dark">Open archive <i class="fa-solid fa-arrow-right ml-1"></i></span>
                 </a>
                 <a href="{BASE}/projects/1990s-archive.html" target="_top" class="group rounded-sm border border-gray-800 bg-[#111111] p-8 transition-colors hover:border-unicon-green">
-                    <p class="text-4xl font-black tracking-tighter text-white group-hover:text-unicon-green">1990s</p>
-                    <p class="mt-2 font-mono text-[10px] uppercase tracking-widest text-gray-500">Foundations</p>
+                    <p class="text-4xl font-black tracking-tighter text-white group-hover:text-unicon-green-on-dark">1990s</p>
+                    <p class="mt-2 font-mono text-[10px] uppercase tracking-widest text-gray-400">Foundations</p>
                     <p class="mt-4 text-xs font-light text-gray-400">Rural clinics, hospitals, schools and the first water schemes.</p>
-                    <span class="mt-6 inline-block text-[10px] font-bold uppercase tracking-widest text-unicon-green">Open archive <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                    <span class="mt-6 inline-block text-[10px] font-bold uppercase tracking-widest text-unicon-green-on-dark">Open archive <i class="fa-solid fa-arrow-right ml-1"></i></span>
                 </a>
             </div>
         </div>
@@ -654,12 +647,12 @@ HTML = f"""<!DOCTYPE html>
     <section class="bg-unicon-green bg-blueprint-dark py-20 text-white">
         <div class="mx-auto flex max-w-[90rem] flex-col items-center justify-between gap-8 px-6 sm:px-8 md:flex-row lg:px-12">
             <div>
-                <h2 class="mb-2 text-2xl font-extrabold uppercase tracking-tight text-unicon-black sm:text-3xl">Engage Our Engineering Team</h2>
+                <h2 class="mb-2 text-2xl font-extrabold uppercase tracking-tight text-white sm:text-3xl">Engage Our Engineering Team</h2>
                 <p class="max-w-xl text-sm font-light text-white/90">For detailed BOQs, the full project schedule with contract values, or procurement auditing, start a technical enquiry — we respond with the engineer who would run your job.</p>
             </div>
             <div class="flex w-full flex-col gap-4 sm:flex-row md:w-auto">
                 <a href="{BASE}/contact.html" target="_top" class="whitespace-nowrap border border-unicon-black bg-unicon-black px-8 py-4 text-center text-xs font-bold uppercase tracking-widest text-white shadow-xl transition-all hover:bg-white hover:text-unicon-black"><i class="fa-solid fa-paper-plane mr-2"></i> Contact Us</a>
-                <a href="{BASE}/home/about.html" target="_top" class="whitespace-nowrap border border-unicon-black px-8 py-4 text-center text-xs font-bold uppercase tracking-widest text-unicon-black transition-all hover:bg-unicon-black hover:text-white"><i class="fa-solid fa-building-columns mr-2"></i> Company Profile</a>
+                <a href="{BASE}/home/about.html" target="_top" class="whitespace-nowrap border border-white px-8 py-4 text-center text-xs font-bold uppercase tracking-widest text-white transition-all hover:bg-white hover:text-unicon-black"><i class="fa-solid fa-building-columns mr-2"></i> Company Profile</a>
             </div>
         </div>
     </section>
@@ -669,7 +662,7 @@ HTML = f"""<!DOCTYPE html>
     {FOOTER}
 
     <div id="lightbox" class="fixed inset-0 z-[200] hidden items-center justify-center bg-black/95 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Enlarged project photograph">
-        <button type="button" id="lightboxClose" class="absolute right-5 top-5 p-3 text-2xl text-white transition-colors hover:text-unicon-green" aria-label="Close image viewer"><i class="fa-solid fa-xmark"></i></button>
+        <button type="button" id="lightboxClose" class="absolute right-5 top-5 p-3 text-2xl text-white transition-colors hover:text-unicon-green-on-dark" aria-label="Close image viewer"><i class="fa-solid fa-xmark"></i></button>
         <figure class="max-h-full max-w-6xl text-center">
             <img id="lightboxImg" alt="" class="mx-auto max-h-[80vh] w-auto max-w-full rounded-sm object-contain">
             <figcaption id="lightboxCap" class="mt-4 font-mono text-[10px] uppercase tracking-widest text-gray-400"></figcaption>

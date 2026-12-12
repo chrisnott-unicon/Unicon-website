@@ -44,6 +44,11 @@ REQUIRED = {
     # presence is asserted here.
     r"<!-- CHROME:TRACKING:START": "contact_click tracking block",
     r"'contact_click'": "contact_click event",
+    # Every page used to carry its own copy of the Tailwind config and the
+    # copies had drifted, so a design token existed on some pages and not
+    # others. tools/theme.py owns the one copy.
+    r"<!-- THEME:START": "design token block",
+    r"'green-on-dark': '#7f9c87'": "green-on-dark token",
 }
 
 
@@ -132,6 +137,12 @@ def main() -> None:
         if re.search(r'<script async src="https://www\.googletagmanager\.com/gtag/js', s):
             fails.append(f"{f}: loads gtag.js directly - GA must go through the "
                          f"interaction gate in tools/chrome.py")
+
+        # A second config would silently win or lose depending on load order,
+        # and either way the page stops matching the design system.
+        if len(re.findall(r"tailwind\.config", s)) != 1:
+            fails.append(f"{f}: {len(re.findall(r'tailwind.config', s))} Tailwind configs - "
+                         f"the only one belongs to tools/theme.py")
 
         for pat, name in REQUIRED.items():
             n = len(re.findall(pat, s))

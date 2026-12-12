@@ -120,7 +120,7 @@ EMAIL = "info@uniconsa.co.za"
 
 DROP_ITEM = ("block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 "
              "hover:text-white hover:bg-unicon-green/20")
-DROP_ACTIVE = ("block px-5 py-3 text-[10px] uppercase tracking-widest text-unicon-green "
+DROP_ACTIVE = ("block px-5 py-3 text-[10px] uppercase tracking-widest text-unicon-green-on-dark "
                "bg-[#111111] hover:text-white")
 TOP = "text-xs font-bold uppercase tracking-widest transition-colors py-2 flex items-center gap-1"
 
@@ -153,14 +153,15 @@ def nav(page: str) -> str:
         f'            <a href="{u("index.html")}" target="_top" class="flex items-center gap-3 group relative z-[110]">',
         f'                <img src="{LOGO}" alt="Unicon Construction Logo" class="h-6 sm:h-8 w-auto invert brightness-0 transition-opacity group-hover:opacity-80">',
         '                <div class="h-4 w-[1px] bg-gray-700"></div>',
-        '                <span class="text-[8px] sm:text-[10px] font-mono text-unicon-green tracking-[0.2em] uppercase font-bold hidden sm:inline-block">EST. 1991</span>',
+        '                <span class="text-[8px] sm:text-[10px] font-mono text-unicon-green-on-dark tracking-[0.2em] uppercase font-bold hidden sm:inline-block">EST. 1991</span>',
         '            </a>',
         '',
         '            <!-- Desktop menu -->',
         '            <div class="hidden lg:flex items-center gap-6 xl:gap-8">',
     ]
     for label, hub, subs in MENU:
-        colour = "text-unicon-green" if label == cur else "text-white hover:text-unicon-green"
+        colour = ("text-unicon-green-on-dark" if label == cur
+                  else "text-white hover:text-unicon-green-on-dark")
         align = "right-0" if label == "Contact" else "left-0"
         width = "w-56" if label in ("Build", "Portfolio") else "w-52"
         if not subs:
@@ -185,7 +186,7 @@ def nav(page: str) -> str:
         '',
         '            <div class="flex items-center gap-4 relative z-[110]">',
         f'                <a href="{u("contact.html")}" target="_top" class="hidden sm:inline-block lg:hidden xl:inline-block rounded-sm bg-unicon-green px-5 py-2.5 text-[10px] font-bold uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-unicon-black">Enquire</a>',
-        '                <button id="mobile-menu-btn" class="lg:hidden text-white hover:text-unicon-green transition-colors p-2 focus:outline-none" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="mobile-menu">',
+        '                <button id="mobile-menu-btn" class="lg:hidden text-white hover:text-unicon-green-on-dark transition-colors p-2 focus:outline-none" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="mobile-menu">',
         '                    <i class="fa-solid fa-bars text-xl"></i>',
         '                </button>',
         '            </div>',
@@ -199,12 +200,13 @@ def nav(page: str) -> str:
         out += [
             f'                <!-- {label} -->',
             '                <div>',
-            f'                    <a href="{u(hub)}" target="_top" class="block text-unicon-green text-[10px] uppercase font-mono tracking-widest border-b border-gray-800 pb-2 mb-3 hover:text-white transition-colors">{label}</a>',
+            f'                    <a href="{u(hub)}" target="_top" class="block text-unicon-green-on-dark text-[10px] uppercase font-mono tracking-widest border-b border-gray-800 pb-2 mb-3 hover:text-white transition-colors">{label}</a>',
         ]
         if subs:
             out.append('                    <div class="flex flex-col space-y-3 pl-2">')
             for sl, sp in subs:
-                c = "text-unicon-green" if sp == page else "text-white hover:text-unicon-green"
+                c = ("text-unicon-green-on-dark" if sp == page
+                     else "text-white hover:text-unicon-green-on-dark")
                 out.append(f'                        <a href="{u(sp)}" target="_top" class="text-sm font-bold uppercase tracking-wide {c}">{sl}</a>')
             out.append('                    </div>')
         out.append('                </div>')
@@ -246,15 +248,15 @@ def footer(page: str) -> str:
                                 <div class="w-2 h-2 bg-unicon-green rounded-full"></div>
                                 <span class="text-[10px] font-mono text-unicon-green uppercase tracking-widest font-bold">Head Office</span>
                             </div>
-                            <span class="text-[8px] text-gray-400 font-mono tracking-widest uppercase">KWAZULU-NATAL</span>
+                            <span class="text-[8px] text-unicon-muted font-mono tracking-widest uppercase">KWAZULU-NATAL</span>
                         </div>
                         <div class="grid grid-cols-2 gap-4 border-t border-white pt-4">
                             <div>
-                                <p class="text-[8px] text-gray-400 uppercase font-mono mb-1">Completed Works</p>
+                                <p class="text-[8px] text-unicon-muted uppercase font-mono mb-1">Completed Works</p>
                                 <p class="text-xs font-bold text-unicon-black uppercase">{TOTALS['projects']} Projects</p>
                             </div>
                             <div>
-                                <p class="text-[8px] text-gray-400 uppercase font-mono mb-1">Established</p>
+                                <p class="text-[8px] text-unicon-muted uppercase font-mono mb-1">Established</p>
                                 <p class="text-xs font-bold text-unicon-black uppercase">1991</p>
                             </div>
                         </div>
@@ -286,14 +288,14 @@ def footer(page: str) -> str:
                         <div class="flex items-start gap-4">
                             <i class="fa-solid fa-phone-volume text-unicon-green mt-1 text-sm opacity-70"></i>
                             <div>
-                                <p class="text-[10px] text-gray-400 uppercase tracking-widest font-mono mb-1">Direct Contact</p>
+                                <p class="text-[10px] text-unicon-subtle uppercase tracking-widest font-mono mb-1">Direct Contact</p>
                                 <a href="{PHONE_HREF}" class="text-xs font-bold text-unicon-black hover:text-unicon-green transition-colors font-mono tracking-tighter">{PHONE_TEXT}</a>
                             </div>
                         </div>
                         <div class="flex items-start gap-4">
                             <i class="fa-solid fa-envelope text-unicon-green mt-1 text-sm opacity-70"></i>
                             <div>
-                                <p class="text-[10px] text-gray-400 uppercase tracking-widest font-mono mb-1">Enquiries</p>
+                                <p class="text-[10px] text-unicon-subtle uppercase tracking-widest font-mono mb-1">Enquiries</p>
                                 <a href="mailto:{EMAIL}" class="text-xs font-bold text-unicon-black hover:text-unicon-green transition-colors tracking-tight">{EMAIL}</a>
                             </div>
                         </div>
@@ -302,22 +304,22 @@ def footer(page: str) -> str:
             </div>
             <div class="pt-8 border-t border-unicon-border flex flex-col md:flex-row justify-between items-center gap-6">
                 <div class="flex flex-wrap justify-center md:justify-start items-center gap-6">
-                    <p class="text-[10px] text-gray-400 uppercase tracking-widest">&copy; <span id="year-footer"></span> Unicon Construction SA</p>
+                    <p class="text-[10px] text-unicon-subtle uppercase tracking-widest">&copy; <span id="year-footer"></span> Unicon Construction SA</p>
                     <div class="flex gap-3">
-                                                <span class="text-[8px] text-gray-400 uppercase tracking-widest border border-unicon-border px-2 py-0.5 rounded-sm bg-white">ISO 9001</span>
+                                                <span class="text-[8px] text-unicon-subtle uppercase tracking-widest border border-unicon-border px-2 py-0.5 rounded-sm bg-white">ISO 9001</span>
                     </div>
                 </div>
                 <div class="flex gap-6 items-center">
                     <div class="flex gap-4 items-center">
-                        <a href="https://www.linkedin.com/company/unicon-construction" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#0a66c2] transition-colors" aria-label="Unicon Construction on LinkedIn">
+                        <a href="https://www.linkedin.com/company/unicon-construction" target="_blank" rel="noopener noreferrer" class="text-unicon-subtle hover:text-[#0a66c2] transition-colors" aria-label="Unicon Construction on LinkedIn">
                             <i class="fa-brands fa-linkedin text-xl"></i>
                         </a>
-                        <a href="https://www.facebook.com/uniconconstruction" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#1877f2] transition-colors" aria-label="Unicon Construction on Facebook">
+                        <a href="https://www.facebook.com/uniconconstruction" target="_blank" rel="noopener noreferrer" class="text-unicon-subtle hover:text-[#1877f2] transition-colors" aria-label="Unicon Construction on Facebook">
                             <i class="fa-brands fa-facebook text-xl"></i>
                         </a>
                     </div>
                     <div class="w-[1px] h-6 bg-gray-300 hidden sm:block"></div>
-                    <p class="text-[9px] font-mono text-gray-400 uppercase tracking-tighter">
+                    <p class="text-[9px] font-mono text-unicon-subtle uppercase tracking-tighter">
                         Quality <span class="text-unicon-green font-bold">Construction</span>
                     </p>
                 </div>
@@ -405,14 +407,14 @@ def article_projects(page: str) -> str:
         p = PROJECT_PAGES[s]
         cards.append(f'''
                 <a href="{BASE}/projects/{s}.html" target="_top" class="group border border-gray-700 bg-unicon-dark p-6 transition-colors hover:border-unicon-green">
-                    <p class="font-mono text-[9px] uppercase tracking-widest text-unicon-green">{p["sector"]} &middot; Case study</p>
-                    <h3 class="mt-2 text-lg font-bold uppercase tracking-tight text-white group-hover:text-unicon-green">{p["db"]}</h3>
+                    <p class="font-mono text-[9px] uppercase tracking-widest text-unicon-green-on-dark">{p["sector"]} &middot; Case study</p>
+                    <h3 class="mt-2 text-lg font-bold uppercase tracking-tight text-white group-hover:text-unicon-green-on-dark">{p["db"]}</h3>
                     <p class="mt-2 text-sm font-light leading-relaxed text-gray-400">{p.get("location") or ""}</p>
                 </a>''')
     if not cards:
         return ""
     return f'''            <div class="mb-12 border-b border-gray-800 pb-12">
-                <p class="mb-5 font-mono text-[10px] uppercase tracking-widest text-unicon-green">The Work Behind This</p>
+                <p class="mb-5 font-mono text-[10px] uppercase tracking-widest text-unicon-green-on-dark">The Work Behind This</p>
                 <div class="grid grid-cols-1 gap-5 md:grid-cols-2">{"".join(cards)}
                 </div>
             </div>
