@@ -71,7 +71,26 @@ CONFIG = """        tailwind.config = {
             }
         }"""
 
-BODY = "    <script>\n" + CONFIG + "\n    </script>"
+# The surface textures and the link underline belong with the tokens: each is
+# a token expressed as CSS that Tailwind cannot state as a utility. They were
+# pasted into pages one at a time, so .link-underline - which the generated
+# footer puts on every page - had no rule on 23 of them and its hover did
+# nothing there, and design/constructability.html asked for .bg-blueprint
+# while defining only .bg-blueprint-dark.
+#
+#   bg-pattern        the hero dot grid: border #e5e7eb at the 20px pitch
+#   bg-blueprint      the light section grid, 4rem, in gray-100
+#   bg-blueprint-dark the same grid on a black band, white at 5%
+#   link-underline    a green rule that draws itself under a link on hover
+UTILITIES = """        .bg-pattern { background-image: radial-gradient(#e5e7eb 1px, transparent 1px); background-size: 20px 20px; }
+        .bg-blueprint { background-image: linear-gradient(to right, #f3f4f6 1px, transparent 1px), linear-gradient(to bottom, #f3f4f6 1px, transparent 1px); background-size: 4rem 4rem; }
+        .bg-blueprint-dark { background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 4rem 4rem; }
+        .link-underline { position: relative; }
+        .link-underline::after { content: ''; position: absolute; width: 0; height: 1px; bottom: -2px; left: 0; background-color: #475c4d; transition: width 0.3s ease; }
+        .link-underline:hover::after { width: 100%; }"""
+
+BODY = ("    <script>\n" + CONFIG + "\n    </script>\n"
+        + "    <style>\n" + UTILITIES + "\n    </style>")
 # For the generators that write a whole page and so cannot inherit a marker
 # from the previous copy: tools/project_shell.tpl and tools/projects_page.py.
 BLOCK = START + "\n" + BODY + "\n    " + END

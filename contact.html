@@ -56,6 +56,14 @@
             }
         }
     </script>
+    <style>
+        .bg-pattern { background-image: radial-gradient(#e5e7eb 1px, transparent 1px); background-size: 20px 20px; }
+        .bg-blueprint { background-image: linear-gradient(to right, #f3f4f6 1px, transparent 1px), linear-gradient(to bottom, #f3f4f6 1px, transparent 1px); background-size: 4rem 4rem; }
+        .bg-blueprint-dark { background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 4rem 4rem; }
+        .link-underline { position: relative; }
+        .link-underline::after { content: ''; position: absolute; width: 0; height: 1px; bottom: -2px; left: 0; background-color: #475c4d; transition: width 0.3s ease; }
+        .link-underline:hover::after { width: 100%; }
+    </style>
     <!-- THEME:END -->
     <style>
         body { background-color: #ffffff; color: #0a0a0a; margin: 0; padding: 0; overflow-x: hidden; }
@@ -323,6 +331,7 @@
                         <a href="https://www.uniconsa.co.za/projects.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Project Database</a>
                         <a href="https://www.uniconsa.co.za/locations/pietermaritzburg-midlands.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Pietermaritzburg & Midlands</a>
                         <a href="https://www.uniconsa.co.za/locations/kwazulu-natal.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">KwaZulu-Natal By District</a>
+                        <a href="https://www.uniconsa.co.za/locations/sadc-region.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">SADC & Cross-Border</a>
                         <a href="https://www.uniconsa.co.za/projects/2020s-&-active-projects.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">2020s & Active</a>
                         <a href="https://www.uniconsa.co.za/projects/2010s-archive.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">2010s Archive</a>
                         <a href="https://www.uniconsa.co.za/projects/2000s-archive.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">2000s Archive</a>
@@ -406,6 +415,7 @@
                         <a href="https://www.uniconsa.co.za/projects.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">Project Database</a>
                         <a href="https://www.uniconsa.co.za/locations/pietermaritzburg-midlands.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">Pietermaritzburg & Midlands</a>
                         <a href="https://www.uniconsa.co.za/locations/kwazulu-natal.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">KwaZulu-Natal By District</a>
+                        <a href="https://www.uniconsa.co.za/locations/sadc-region.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">SADC & Cross-Border</a>
                         <a href="https://www.uniconsa.co.za/projects/2020s-&-active-projects.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">2020s & Active</a>
                         <a href="https://www.uniconsa.co.za/projects/2010s-archive.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">2010s Archive</a>
                         <a href="https://www.uniconsa.co.za/projects/2000s-archive.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">2000s Archive</a>
@@ -579,6 +589,7 @@
                                             <option value="Website enquiry: Question about a project or a technical query" data-key="technical">Question about a project or a technical query</option>
                                             <option value="Website enquiry: Project or construction management appointment" data-key="manage">Project or construction management appointment</option>
                                             <option value="Website enquiry: Joint venture or partnership" data-key="jv">Joint venture or partnership</option>
+                                            <option value="Website enquiry: Cross-border project in the SADC region" data-key="sadc">Cross-border project in the SADC region</option>
                                             <option value="Website enquiry: Something else" data-key="other">Something else</option>
                                         </select>
                                     </div>
@@ -702,6 +713,7 @@
                         <li><a href="https://www.uniconsa.co.za/projects.html" target="_top" class="hover:text-unicon-green transition-colors link-underline">Our Projects</a></li>
                         <li><a href="https://www.uniconsa.co.za/locations/pietermaritzburg-midlands.html" target="_top" class="hover:text-unicon-green transition-colors link-underline">Pietermaritzburg & Midlands</a></li>
                         <li><a href="https://www.uniconsa.co.za/locations/kwazulu-natal.html" target="_top" class="hover:text-unicon-green transition-colors link-underline">KwaZulu-Natal By District</a></li>
+                        <li><a href="https://www.uniconsa.co.za/locations/sadc-region.html" target="_top" class="hover:text-unicon-green transition-colors link-underline">SADC & Cross-Border</a></li>
                         <li><a href="https://www.uniconsa.co.za/home/history.html" target="_top" class="hover:text-unicon-green transition-colors link-underline">Company History</a></li>
                         <li><a href="https://www.uniconsa.co.za/design/constructability.html" target="_top" class="hover:text-unicon-green transition-colors link-underline">Construction Tech</a></li>
                         <li><a href="https://www.uniconsa.co.za/communications/insights.html" target="_top" class="hover:text-unicon-green transition-colors link-underline">Insights & News</a></li>

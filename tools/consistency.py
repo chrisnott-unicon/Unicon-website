@@ -52,6 +52,15 @@ REQUIRED = {
 }
 
 
+# Hand-written classes, as opposed to Tailwind utilities. tools/theme.py owns
+# the first four; the rest belong to the page that uses them.
+CUSTOM_CLASSES = {
+    "bg-pattern", "bg-blueprint", "bg-blueprint-dark", "link-underline",
+    "whatsapp-fab", "animate-fade-up", "timeline-line", "no-scrollbar",
+    "hero-img", "hero-img-container", "text-outline",
+}
+
+
 class Balance(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -143,6 +152,18 @@ def main() -> None:
         if len(re.findall(r"tailwind\.config", s)) != 1:
             fails.append(f"{f}: {len(re.findall(r'tailwind.config', s))} Tailwind configs - "
                          f"the only one belongs to tools/theme.py")
+
+        # A class with no rule behind it fails silently: the footer put
+        # .link-underline on 23 pages that had no rule for it, so the hover
+        # drew nothing and nobody noticed. Tailwind utilities are not checked
+        # here, only the hand-written ones.
+        styles = " ".join(re.findall(r"<style>(.*?)</style>", s, re.S))
+        defined = set(re.findall(r"\.([a-zA-Z][\w-]*)", styles))
+        used = set()
+        for attr in re.findall(r'class="([^"]*)"', s):
+            used |= {c.split(":")[-1] for c in attr.split()}
+        for name in sorted(CUSTOM_CLASSES & used - defined):
+            fails.append(f"{f}: uses .{name} but no stylesheet on the page defines it")
 
         for pat, name in REQUIRED.items():
             n = len(re.findall(pat, s))

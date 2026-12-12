@@ -75,6 +75,7 @@ MENU = [
         ("Project Database", "projects.html"),
         ("Pietermaritzburg & Midlands", "locations/pietermaritzburg-midlands.html"),
         ("KwaZulu-Natal By District", "locations/kwazulu-natal.html"),
+        ("SADC & Cross-Border", "locations/sadc-region.html"),
         ("2020s & Active", "projects/2020s-&-active-projects.html"),
         ("2010s Archive", "projects/2010s-archive.html"),
         ("2000s Archive", "projects/2000s-archive.html"),
@@ -101,6 +102,7 @@ FOOTER_COMPANY = [
     ("Our Projects", "projects.html"),
     ("Pietermaritzburg & Midlands", "locations/pietermaritzburg-midlands.html"),
     ("KwaZulu-Natal By District", "locations/kwazulu-natal.html"),
+    ("SADC & Cross-Border", "locations/sadc-region.html"),
     ("Company History", "home/history.html"),
     ("Construction Tech", "design/constructability.html"),
     ("Insights & News", "communications/insights.html"),
@@ -350,6 +352,7 @@ ENQUIRY_KEYS = {
     "projects.html": ("tender", ""),
     "locations/pietermaritzburg-midlands.html": ("tender", "Pietermaritzburg or Midlands construction"),
     "locations/kwazulu-natal.html": ("tender", "KwaZulu-Natal construction"),
+    "locations/sadc-region.html": ("sadc", "cross-border"),
 }
 # Keys are the sector names used in tools/project_pages.json.
 SECTOR_KEYS = {
