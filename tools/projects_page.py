@@ -263,6 +263,12 @@ DECADES = sorted({r["decade"] for r in recs if r["decade"]}, reverse=True)
 BANDS = ["R50M+","R20–50M","R5–20M","Under R5M"]
 nflag = sum(1 for r in recs if r["flagship"])
 NDONE = sum(1 for r in recs if r["status"] == "Complete")
+# Employers with more than one project. Private individuals are excluded:
+# they render as "Private client", and counting that would merge unrelated
+# people into one apparent repeat client.
+NREPEAT = sum(1 for n, c in Counter(
+    employer_of(r) for r in DB if employer_of(r) and employer_of(r) != "Private client"
+).items() if c > 1)
 top_clients = Counter(r["employer"] for r in recs).most_common(6)
 
 def note(r):
@@ -471,7 +477,7 @@ HTML = f"""<!DOCTYPE html>
             <div class="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-gray-800 bg-gray-800 sm:grid-cols-4">
                 <div class="bg-[#0a0a0a] p-5"><p class="text-2xl font-black tracking-tighter text-white md:text-3xl">{NDONE}</p><p class="mt-1 font-mono text-[9px] uppercase tracking-widest text-gray-400">Projects Delivered</p></div>
                 <div class="bg-[#0a0a0a] p-5"><p class="text-2xl font-black tracking-tighter text-white md:text-3xl">35</p><p class="mt-1 font-mono text-[9px] uppercase tracking-widest text-gray-400">Years Executing</p></div>
-                <div class="bg-[#0a0a0a] p-5"><p class="text-2xl font-black tracking-tighter text-unicon-green-on-dark md:text-3xl">R1.2B+</p><p class="mt-1 font-mono text-[9px] uppercase tracking-widest text-gray-400">Delivered Value</p></div>
+                <div class="bg-[#0a0a0a] p-5"><p class="text-2xl font-black tracking-tighter text-unicon-green-on-dark md:text-3xl">{NREPEAT}</p><p class="mt-1 font-mono text-[9px] uppercase tracking-widest text-gray-400">Repeat Clients</p></div>
                 <div class="bg-[#0a0a0a] p-5"><p class="text-2xl font-black tracking-tighter text-white md:text-3xl">JBCC &amp; GCC</p><p class="mt-1 font-mono text-[9px] uppercase tracking-widest text-gray-400">Contract Forms</p></div>
             </div>
         </div>

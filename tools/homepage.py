@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Render the data-driven sections of the home page.
 
-The home page's proof sections — portfolio statistics, named clients, repeat
-business and flagship projects — are generated from tools/portfolio.json so the
-numbers cannot drift out of step with the project record. Everything else in
-index.html is hand-written and left untouched.
+The home page's proof sections — the hero figures, the portfolio statistics,
+the sector cards, named clients, repeat business and flagship projects — are
+generated here. Every count comes from the totals and sectors blocks of
+tools/portfolio.json, which tools/portfolio.py derives from the project
+database; the curated lists in the same file are editorial.
+Everything else in index.html is hand-written and left untouched.
 
 Sections are written between HTML comment markers, so this is safe to re-run.
 
@@ -30,7 +32,8 @@ FEED = os.path.join(ROOT, "communications", "insights", "feed.xml")
 BASE = "https://www.uniconsa.co.za"
 PHOTOS = "raw.githubusercontent.com/chrisnott-unicon/bestphotos/main"
 
-BLOCKS = ("STATS", "CLIENTS", "FLAGSHIP", "INSIGHTS")
+BLOCKS = ("HERO_MOBILE", "HERO_DESKTOP", "STATS", "CLIENTS", "SECTORS",
+          "FLAGSHIP", "INSIGHTS")
 
 
 def e(s) -> str:
@@ -48,13 +51,63 @@ def marker(name: str) -> tuple[str, str]:
 
 # ----------------------------------------------------------------- sections
 
+def hero_figures(d: dict, size: str) -> str:
+    """The two figures beside the hero.
+
+    This used to read "Since 1991 / Established" next to "91 / Projects
+    delivered", which looks like the same number typed twice and reads as a
+    typo. Two plain counts instead, and the founding year is left to the
+    sentence above, where it collides with nothing.
+    """
+    t = d["totals"]
+    big = "text-2xl" if size == "mobile" else "text-3xl"
+    tight = "" if size == "mobile" else " tracking-tighter"
+    gap = "" if size == "mobile" else " mt-1"
+    align = "" if size == "mobile" else ' class="text-right"'
+    cells = [(str(t["completed"]), "Projects Completed"),
+             (str(t["years_active"]), "Years In Business")]
+    return "".join(f"""
+                        <div{align}>
+                            <p class="{big} font-black text-unicon-black{tight}">{e(v)}</p>
+                            <p class="text-[9px] text-unicon-subtle uppercase tracking-widest font-bold{gap}">{e(k)}</p>
+                        </div>""" for v, k in cells)
+
+
+def render_hero_mobile(d: dict) -> str:
+    return hero_figures(d, "mobile")
+
+
+def render_hero_desktop(d: dict) -> str:
+    return hero_figures(d, "desktop")
+
+
+def render_sectors(d: dict) -> str:
+    """The four sector cards. The counts are classified out of the database so
+    they sum to the completed total instead of being typed in by hand."""
+    cards = "".join(f"""
+                <a href="{BASE}/{s['href']}" target="_top" class="bg-white p-8 border border-unicon-border shadow-sm flex flex-col items-start hover:border-unicon-green transition-all group">
+                    <div class="w-12 h-12 bg-unicon-green/10 rounded-full flex items-center justify-center text-unicon-green mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid {s['icon']} text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold uppercase mb-3 text-unicon-black">{e(s['label'])}</h3>
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-unicon-green mb-3">{s['count']} completed projects</p>
+                    <p class="text-gray-600 text-sm font-light leading-relaxed flex-grow">
+                        {e(s['note'])}
+                    </p>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-unicon-green mt-6">View Capabilities <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                </a>""" for s in d["sectors"])
+    return f"""
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">{cards}
+            </div>"""
+
+
 def render_stats(d: dict) -> str:
     t = d["totals"]
     cells = [
-        (str(t["projects"]), "Projects Completed"),
-        (str(t["years_active"]), "Years Executing"),
-        (t["delivered_value"], "Delivered Value"),
-        ("JBCC & GCC", "Contract Forms"),
+        (str(t["completed"]), "Projects Completed"),
+        (str(t["years_active"]), "Years In Business"),
+        (str(t["repeat_clients"]), "Repeat Clients"),
+        (t["contract_forms"], "Contract Forms"),
     ]
     tiles = "".join(f"""
                 <div class="bg-white p-6 md:p-8 text-center sm:text-left">
@@ -68,7 +121,8 @@ def render_stats(d: dict) -> str:
             </div>
             <p class="py-4 text-center text-[10px] font-mono uppercase tracking-widest text-unicon-muted">
                 Every project since {t['first_year']} is listed in our
-                <a href="{BASE}/projects.html" target="_top" class="text-unicon-green hover:underline underline-offset-4">public project database</a>
+                <a href="{BASE}/projects.html" target="_top" class="text-unicon-green hover:underline underline-offset-4">public project database</a>:
+                {t['completed']} completed and {t['in_progress']} under way
             </p>
         </div>
     </section>"""
@@ -116,6 +170,7 @@ def render_clients(d: dict) -> str:
 
 
 def render_flagship(d: dict) -> str:
+    t = d["totals"]
     cards = []
     for f in d["flagships"]:
         note = "" if f.get("verified") else "\n            <!-- photo: representative of the discipline, not a verified photograph of this project -->"
@@ -142,7 +197,7 @@ def render_flagship(d: dict) -> str:
                     <h2 id="flagship-heading" class="text-3xl md:text-5xl font-extrabold tracking-tight uppercase">Recent Flagships.</h2>
                 </div>
                 <a href="{BASE}/projects.html" target="_top" class="shrink-0 text-[10px] font-bold uppercase tracking-widest text-unicon-green hover:text-unicon-black transition-colors">
-                    All {d['totals']['listed']} projects in the database <i class="fa-solid fa-arrow-right ml-1"></i>
+                    All {t['completed']} completed projects <i class="fa-solid fa-arrow-right ml-1"></i>
                 </a>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">{''.join(cards)}
@@ -203,7 +258,8 @@ def render_insights(d: dict) -> str:
 
 # ----------------------------------------------------------------- driver
 
-RENDERERS = {"STATS": render_stats, "CLIENTS": render_clients,
+RENDERERS = {"HERO_MOBILE": render_hero_mobile, "HERO_DESKTOP": render_hero_desktop,
+             "STATS": render_stats, "CLIENTS": render_clients, "SECTORS": render_sectors,
              "FLAGSHIP": render_flagship, "INSIGHTS": render_insights}
 
 
@@ -218,8 +274,9 @@ def build() -> None:
             missing.append(name)
             continue
         body = RENDERERS[name](d)
+        indent = " " * (src.index(start) - src.rfind("\n", 0, src.index(start)) - 1)
         src = re.sub(re.escape(start) + r".*?" + re.escape(end),
-                     lambda _m: start + body + "\n    " + end, src, flags=re.S)
+                     lambda _m: start + body + "\n" + indent + end, src, flags=re.S)
     if missing:
         raise SystemExit(f"index.html is missing markers for: {', '.join(missing)}")
     if src != original:
@@ -238,7 +295,9 @@ def check() -> None:
         present = start in src and end in src
         ok &= present
         print(f"  [{'ok ' if present else 'MISSING'}] marker {name}")
-    print(f"\n  {d['totals']['projects']} projects, {len(d['named_clients'])} named clients, "
+    t = d["totals"]
+    print(f"\n  {t['completed']} completed, {t['in_progress']} under way, "
+          f"{t['repeat_clients']} repeat clients, {len(d['named_clients'])} named clients, "
           f"{len(d['flagships'])} flagships, {len(latest_articles(2))} article(s) available")
     sys.exit(0 if ok else 1)
 

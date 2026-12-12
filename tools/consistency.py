@@ -86,18 +86,59 @@ class Balance(HTMLParser):
             self.errors.append(f"stray </{tag}>")
 
 
-def portfolio_totals() -> list[str]:
-    """The home page showed 91 in one place and 94 in another, which reads as a
-    contradiction. Both were right - 91 complete, 94 listed including the three
-    in progress - but nothing tied either to the database, so either could rot.
+def project_counts(pages: list[str]) -> list[str]:
+    """Every project count on the site has to come out of the database.
+
+    The home page used to say "91 projects delivered" in three places and
+    "all 94 projects in the database" in a fourth, while the four sector
+    cards carried hand-typed numbers and portfolio.json held a fifth set that
+    summed to 92. All five were typed by a person. This re-derives them and
+    checks the pages against the answer.
     """
-    import collections
-    rows = json.load(open("tools/projects.json", encoding="utf-8"))["projects"]
-    st = collections.Counter(r.get("status", "") for r in rows)
-    want = {"projects": st["Complete"], "listed": st["Complete"] + st["In Progress"]}
-    have = json.load(open("tools/portfolio.json", encoding="utf-8"))["totals"]
-    return [f"tools/portfolio.json: totals.{k} is {have.get(k)}, the project database says {v}"
-            for k, v in want.items() if have.get(k) != v]
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import portfolio
+
+    fails = []
+    want = {"totals": portfolio.totals(), "sectors": portfolio.sectors()}
+    have = json.load(open("tools/portfolio.json", encoding="utf-8"))
+    for key, value in want.items():
+        if have.get(key) != value:
+            fails.append(f"tools/portfolio.json: {key} no longer matches the project database "
+                         f"- run 'python3 tools/portfolio.py build'")
+
+    total = want["totals"]["completed"]
+    # A card states its own slice, so a phrase may be the completed total, one
+    # of the home page's four sector groups, or one of the Build hub's eight
+    # disciplines. All three come out of the same database; a number that is
+    # none of them was typed by hand.
+    import build_pages
+    rows = build_pages.load_projects()
+    content = json.load(open("tools/build_pages.json", encoding="utf-8"))
+    disciplines = {len(build_pages.select(rows, c["select"]))
+                   for slug, c in content.items() if not slug.startswith("_")}
+    allowed = {total} | {s["count"] for s in want["sectors"]} | disciplines
+    allowed.discard(0)
+    # A stat tile is a number in one element and its label in the next.
+    labelled = {"projects completed": total, "projects delivered": total,
+                "years in business": want["totals"]["years_active"],
+                "repeat clients": want["totals"]["repeat_clients"]}
+    tile = re.compile(r">\s*(\d{1,4})\s*</(?:p|div|span|dd)>\s*"
+                      r"<(?:p|div|span|dt)[^>]*>\s*([A-Za-z ]+?)\s*<", re.I)
+    phrase = re.compile(r"\b(\d{1,4}) (?:completed projects|projects delivered|"
+                        r"projects completed|project(?:s)? in the database)\b", re.I)
+    for f in pages:
+        src = open(f, encoding="utf-8").read()
+        for m in tile.finditer(src):
+            expect = labelled.get(m.group(2).strip().lower())
+            if expect is not None and int(m.group(1)) != expect:
+                fails.append(f"{f}: a tile labelled {m.group(2).strip()!r} says {m.group(1)}, "
+                             f"the database says {expect}")
+        for m in phrase.finditer(src):
+            if int(m.group(1)) not in allowed:
+                fails.append(f"{f}: {m.group(0)!r} matches neither the completed total "
+                             f"({total}) nor any sector count "
+                             f"({', '.join(str(n) for n in sorted(allowed - {total}))})")
+    return fails
 
 
 def main() -> None:
@@ -105,7 +146,7 @@ def main() -> None:
     files = sorted(f.replace(os.sep, "/") for f in glob.glob("**/*.html", recursive=True))
     local = set(files)
     dirs = {os.path.dirname(f) for f in files if os.path.dirname(f)}
-    fails: list[str] = portfolio_totals()
+    fails: list[str] = project_counts(files)
     content = 0
 
     for f in files:
