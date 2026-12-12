@@ -60,6 +60,9 @@
            button clear; this hides it outright while a choice is open, which
            is the only arrangement that cannot overlap at some width. */
         html[data-consent="open"] .whatsapp-fab { opacity: 0; pointer-events: none; }
+        /* The honeypot field. Off-screen rather than display:none, because a
+           bot that reads the CSS skips a hidden field and fills this one. */
+        .hp-gate { position: absolute; left: -5000px; top: -5000px; opacity: 0; pointer-events: none; }
     </style>
     <!-- THEME:END -->
     <style>

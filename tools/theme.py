@@ -83,6 +83,7 @@ CONFIG = """        tailwind.config = {
 #   bg-blueprint-dark the same grid on a black band, white at 5%
 #   link-underline    a green rule that draws itself under a link on hover
 #   data-consent      hides the WhatsApp button while the consent banner is up
+#   hp-gate           parks the forms' honeypot field off-screen
 UTILITIES = """        .bg-pattern { background-image: radial-gradient(#e5e7eb 1px, transparent 1px); background-size: 20px 20px; }
         .bg-blueprint { background-image: linear-gradient(to right, #f3f4f6 1px, transparent 1px), linear-gradient(to bottom, #f3f4f6 1px, transparent 1px); background-size: 4rem 4rem; }
         .bg-blueprint-dark { background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 4rem 4rem; }
@@ -93,7 +94,10 @@ UTILITIES = """        .bg-pattern { background-image: radial-gradient(#e5e7eb 1
            button is bottom-right, so they collided. --fab-lift raises the
            button clear; this hides it outright while a choice is open, which
            is the only arrangement that cannot overlap at some width. */
-        html[data-consent="open"] .whatsapp-fab { opacity: 0; pointer-events: none; }"""
+        html[data-consent="open"] .whatsapp-fab { opacity: 0; pointer-events: none; }
+        /* The honeypot field. Off-screen rather than display:none, because a
+           bot that reads the CSS skips a hidden field and fills this one. */
+        .hp-gate { position: absolute; left: -5000px; top: -5000px; opacity: 0; pointer-events: none; }"""
 
 BODY = ("    <script>\n" + CONFIG + "\n    </script>\n"
         + "    <style>\n" + UTILITIES + "\n    </style>")

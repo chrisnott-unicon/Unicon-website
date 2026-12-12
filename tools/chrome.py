@@ -201,6 +201,9 @@ def nav(page: str) -> str:
         '            </div>',
         '',
         '            <div class="flex items-center gap-4 relative z-[110]">',
+        f'                <a href="{PHONE_HREF}" class="hidden md:inline-flex items-center gap-2 font-mono text-[11px] font-bold tracking-tight text-white transition-colors hover:text-unicon-green-on-dark" aria-label="Phone Unicon on {PHONE_TEXT}">'
+        f'<i class="fa-solid fa-phone text-[10px] text-unicon-green-on-dark" aria-hidden="true"></i>{PHONE_TEXT}</a>',
+        f'                <a href="{PHONE_HREF}" class="md:hidden p-2 text-white transition-colors hover:text-unicon-green-on-dark" aria-label="Phone Unicon on {PHONE_TEXT}"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>',
         f'                <a href="{u("contact.html")}" target="_top" class="hidden sm:inline-block lg:hidden xl:inline-block rounded-sm bg-unicon-green px-5 py-2.5 text-[10px] font-bold uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-unicon-black">Enquire</a>',
         '                <button id="mobile-menu-btn" class="lg:hidden text-white hover:text-unicon-green-on-dark transition-colors p-2 focus:outline-none" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="mobile-menu">',
         '                    <i class="fa-solid fa-bars text-xl"></i>',
