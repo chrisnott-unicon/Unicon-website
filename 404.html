@@ -55,6 +55,11 @@
         .link-underline { position: relative; }
         .link-underline::after { content: ''; position: absolute; width: 0; height: 1px; bottom: -2px; left: 0; background-color: #475c4d; transition: width 0.3s ease; }
         .link-underline:hover::after { width: 100%; }
+        /* The consent banner is full width at the bottom and the WhatsApp
+           button is bottom-right, so they collided. --fab-lift raises the
+           button clear; this hides it outright while a choice is open, which
+           is the only arrangement that cannot overlap at some width. */
+        html[data-consent="open"] .whatsapp-fab { opacity: 0; pointer-events: none; }
     </style>
     <!-- THEME:END -->
     <style>

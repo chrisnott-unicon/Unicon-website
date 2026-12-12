@@ -37,6 +37,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import projects_page as pp  # noqa: E402  (reuses its title fixes, sector rules and privacy rules)
 import theme  # noqa: E402  (owns the Tailwind theme block)
+import chrome  # noqa: E402  (owns the consent banner marker)
 
 BASE = "https://www.uniconsa.co.za"
 DATA = os.path.join(ROOT, "tools", "location_pages.json")
@@ -284,6 +285,8 @@ def render(slug: str, c: dict, rows: dict, cases: dict, all_content: dict, old: 
         "@@URL@@": url(slug), "@@OGIMG@@": e(ogimg), "@@WAMSG@@": quote(c["wa"], safe=""),
         "@@SCHEMA@@": keep(old, SCHEMA_START, SCHEMA_END, SCHEMA_START + "\n    " + SCHEMA_END),
         "@@THEME@@": theme.BLOCK,
+        "@@CONSENT@@": keep(old, chrome.CONSENT_START, chrome.CONSENT_END,
+                            chrome.CONSENT_START + "\n    " + chrome.CONSENT_END),
         "@@NAV@@": keep(old, NAV_START, NAV_END, NAV_START + "\n    " + NAV_END),
         "@@FOOTER@@": keep(old, FOOT_START, FOOT_END, FOOT_START + "\n    " + FOOT_END),
         "@@TRACKING@@": keep(old, TRACK_START, TRACK_END, TRACK_START + "\n    " + TRACK_END),

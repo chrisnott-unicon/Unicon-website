@@ -38,6 +38,7 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import theme  # noqa: E402  (owns the Tailwind theme block)
+import chrome  # noqa: E402  (owns the consent banner marker)
 
 BASE = "https://www.uniconsa.co.za"
 DATA = os.path.join(ROOT, "tools", "project_pages.json")
@@ -393,6 +394,8 @@ def render(slug, c, r, everything, old: str) -> str:
         "@@URL@@": url(slug), "@@OGIMG@@": e(ogimg), "@@WAMSG@@": quote(c["wa"], safe=""),
         "@@SCHEMA@@": keep(old, SCHEMA_START, SCHEMA_END, SCHEMA_START + "\n    " + SCHEMA_END),
         "@@THEME@@": theme.BLOCK,
+        "@@CONSENT@@": keep(old, chrome.CONSENT_START, chrome.CONSENT_END,
+                            chrome.CONSENT_START + "\n    " + chrome.CONSENT_END),
         "@@NAV@@": keep(old, NAV_START, NAV_END, NAV_START + "\n    " + NAV_END),
         "@@FOOTER@@": keep(old, FOOT_START, FOOT_END, FOOT_START + "\n    " + FOOT_END),
         # contact_click is a GA4 key event; chrome.py owns the block and fills

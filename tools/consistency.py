@@ -49,6 +49,15 @@ REQUIRED = {
     # others. tools/theme.py owns the one copy.
     r"<!-- THEME:START": "design token block",
     r"'green-on-dark': '#7f9c87'": "green-on-dark token",
+    # POPIA section 69 wants consent that is voluntary, specific and informed.
+    # The old banner had one button and told the visitor that carrying on
+    # reading was consent. These four assert the parts that make the new one
+    # mean something: the banner, a real way to say no, the Consent Mode v2
+    # default, and the key the answer is stored under.
+    r"<!-- CHROME:CONSENT:START": "POPIA consent banner",
+    r'id="consent-decline"': "decline button",
+    r"analytics_storage: 'denied'": "Consent Mode v2 denied default",
+    r"var KEY = 'unicon_consent'": "consent storage key",
 }
 
 
@@ -190,7 +199,14 @@ def main() -> None:
 
         if re.search(r'<script async src="https://www\.googletagmanager\.com/gtag/js', s):
             fails.append(f"{f}: loads gtag.js directly - GA must go through the "
-                         f"interaction gate in tools/chrome.py")
+                         f"consent gate in tools/chrome.py")
+
+        # The old banner stored an acknowledgement. Honouring that key again
+        # would turn analytics on for everyone who clicked the old button,
+        # which is the opposite of an opt-in.
+        if "unicon_cookie_consent" in s:
+            fails.append(f"{f}: still reads the old unicon_cookie_consent key - "
+                         f"an acknowledgement is not an opt-in")
 
         # A second config would silently win or lose depending on load order,
         # and either way the page stops matching the design system.

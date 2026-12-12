@@ -82,12 +82,18 @@ CONFIG = """        tailwind.config = {
 #   bg-blueprint      the light section grid, 4rem, in gray-100
 #   bg-blueprint-dark the same grid on a black band, white at 5%
 #   link-underline    a green rule that draws itself under a link on hover
+#   data-consent      hides the WhatsApp button while the consent banner is up
 UTILITIES = """        .bg-pattern { background-image: radial-gradient(#e5e7eb 1px, transparent 1px); background-size: 20px 20px; }
         .bg-blueprint { background-image: linear-gradient(to right, #f3f4f6 1px, transparent 1px), linear-gradient(to bottom, #f3f4f6 1px, transparent 1px); background-size: 4rem 4rem; }
         .bg-blueprint-dark { background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 4rem 4rem; }
         .link-underline { position: relative; }
         .link-underline::after { content: ''; position: absolute; width: 0; height: 1px; bottom: -2px; left: 0; background-color: #475c4d; transition: width 0.3s ease; }
-        .link-underline:hover::after { width: 100%; }"""
+        .link-underline:hover::after { width: 100%; }
+        /* The consent banner is full width at the bottom and the WhatsApp
+           button is bottom-right, so they collided. --fab-lift raises the
+           button clear; this hides it outright while a choice is open, which
+           is the only arrangement that cannot overlap at some width. */
+        html[data-consent="open"] .whatsapp-fab { opacity: 0; pointer-events: none; }"""
 
 BODY = ("    <script>\n" + CONFIG + "\n    </script>\n"
         + "    <style>\n" + UTILITIES + "\n    </style>")
