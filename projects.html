@@ -13,19 +13,40 @@
     (function () {
         var ID = 'G-TWWS9BQM18';
         var GTM = 'GTM-59TZ364B';
+        var KEY = 'unicon_consent';
         var referrer = document.referrer;
         var ua = navigator.userAgent || '';
         var automated = navigator.webdriver === true || /HeadlessChrome|PhantomJS|Puppeteer|Playwright|Lighthouse|bot|crawl|spider|slurp/i.test(ua);
 
         window.dataLayer = window.dataLayer || [];
+        var push = function () { dataLayer.push(arguments); };
+
+        // Consent Mode v2 defaults. This is the first thing in the queue, so
+        // any tag that loads later reads denied before it does anything.
+        push('consent', 'default', {
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            analytics_storage: 'denied',
+            functionality_storage: 'granted',
+            security_storage: 'granted',
+            wait_for_update: 500
+        });
+
         var queue = [];
-        // Collects calls without sending anything until GA is loaded.
+        // Collects key events without sending anything until consent.
         window.gtag = function () { queue.push(arguments); };
-        if (automated) return;
+
+        var read = function () {
+            try { return localStorage.getItem(KEY); } catch (e) { return null; }
+        };
+        var write = function (v) {
+            try { localStorage.setItem(KEY, v); } catch (e) {}
+        };
 
         var loaded = false;
         var start = function () {
-            if (loaded) return;
+            if (loaded || automated) return;
             loaded = true;
 
             var s = document.createElement('script');
@@ -33,19 +54,21 @@
             s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
             document.head.appendChild(s);
 
-            // The Tag Manager container is held behind the same gate. Its
-            // contents are not visible from here, so if it loads GA this is
-            // what stops that firing for a bot as well.
+            // The Tag Manager container is behind the same consent gate.
+            // Its contents are not visible from here, so if it loads GA or
+            // an advertising tag, this is what holds that back until the
+            // visitor has agreed to it.
             var g = document.createElement('script');
             g.async = true;
             g.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM;
             dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
             document.head.appendChild(g);
 
-            window.gtag = function () { dataLayer.push(arguments); };
-            gtag('js', new Date());
-            gtag('config', ID, { send_page_view: false });
-            gtag('event', 'page_view', {
+            window.gtag = push;
+            push('consent', 'update', { analytics_storage: 'granted' });
+            push('js', new Date());
+            push('config', ID, { send_page_view: false });
+            push('event', 'page_view', {
                 page_location: location.href,
                 page_referrer: referrer,
                 page_title: document.title
@@ -54,9 +77,19 @@
             queue.length = 0;
         };
 
-        var opts = { passive: true, once: true, capture: true };
-        var events = ['scroll', 'mousemove', 'pointerdown', 'touchstart', 'keydown'];
-        for (var i = 0; i < events.length; i++) { window.addEventListener(events[i], start, opts); }
+        window.__uniconConsent = {
+            state: read,
+            grant: function () { write('granted'); start(); },
+            deny: function () {
+                write('denied');
+                // Nothing was sent and nothing will be. The queue is dropped
+                // rather than held, so a later page view cannot replay it.
+                queue.length = 0;
+                window.gtag = function () {};
+            }
+        };
+
+        if (read() === 'granted') { start(); }
     })();
     </script>
     <!-- CHROME:ANALYTICS:END -->
@@ -685,6 +718,14 @@
         .link-underline { position: relative; }
         .link-underline::after { content: ''; position: absolute; width: 0; height: 1px; bottom: -2px; left: 0; background-color: #475c4d; transition: width 0.3s ease; }
         .link-underline:hover::after { width: 100%; }
+        /* The consent banner is full width at the bottom and the WhatsApp
+           button is bottom-right, so they collided. --fab-lift raises the
+           button clear; this hides it outright while a choice is open, which
+           is the only arrangement that cannot overlap at some width. */
+        html[data-consent="open"] .whatsapp-fab { opacity: 0; pointer-events: none; }
+        /* The honeypot field. Off-screen rather than display:none, because a
+           bot that reads the CSS skips a hidden field and fills this one. */
+        .hp-gate { position: absolute; left: -5000px; top: -5000px; opacity: 0; pointer-events: none; }
     </style>
     <!-- THEME:END -->
     <style>
@@ -870,6 +911,8 @@
             </div>
 
             <div class="flex items-center gap-4 relative z-[110]">
+                <a href="tel:+27664834709" class="hidden md:inline-flex items-center gap-2 font-mono text-[11px] font-bold tracking-tight text-white transition-colors hover:text-unicon-green-on-dark" aria-label="Phone Unicon on +27 66 483 4709"><i class="fa-solid fa-phone text-[10px] text-unicon-green-on-dark" aria-hidden="true"></i>+27 66 483 4709</a>
+                <a href="tel:+27664834709" class="md:hidden p-2 text-white transition-colors hover:text-unicon-green-on-dark" aria-label="Phone Unicon on +27 66 483 4709"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
                 <a href="https://www.uniconsa.co.za/contact.html" target="_top" class="hidden sm:inline-block lg:hidden xl:inline-block rounded-sm bg-unicon-green px-5 py-2.5 text-[10px] font-bold uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-unicon-black">Enquire</a>
                 <button id="mobile-menu-btn" class="lg:hidden text-white hover:text-unicon-green-on-dark transition-colors p-2 focus:outline-none" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="mobile-menu">
                     <i class="fa-solid fa-bars text-xl"></i>
@@ -979,7 +1022,7 @@
             <div class="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-gray-800 bg-gray-800 sm:grid-cols-4">
                 <div class="bg-[#0a0a0a] p-5"><p class="text-2xl font-black tracking-tighter text-white md:text-3xl">91</p><p class="mt-1 font-mono text-[9px] uppercase tracking-widest text-gray-400">Projects Delivered</p></div>
                 <div class="bg-[#0a0a0a] p-5"><p class="text-2xl font-black tracking-tighter text-white md:text-3xl">35</p><p class="mt-1 font-mono text-[9px] uppercase tracking-widest text-gray-400">Years Executing</p></div>
-                <div class="bg-[#0a0a0a] p-5"><p class="text-2xl font-black tracking-tighter text-unicon-green-on-dark md:text-3xl">R1.2B+</p><p class="mt-1 font-mono text-[9px] uppercase tracking-widest text-gray-400">Delivered Value</p></div>
+                <div class="bg-[#0a0a0a] p-5"><p class="text-2xl font-black tracking-tighter text-unicon-green-on-dark md:text-3xl">13</p><p class="mt-1 font-mono text-[9px] uppercase tracking-widest text-gray-400">Repeat Clients</p></div>
                 <div class="bg-[#0a0a0a] p-5"><p class="text-2xl font-black tracking-tighter text-white md:text-3xl">JBCC &amp; GCC</p><p class="mt-1 font-mono text-[9px] uppercase tracking-widest text-gray-400">Contract Forms</p></div>
             </div>
         </div>
@@ -1041,8 +1084,8 @@
               </div>
             </div>
             <div class="flex flex-1 flex-col p-5 sm:p-6">
-              <p class="mb-4 text-sm font-light leading-relaxed text-gray-400">Howick on Main Shopping Centre consisting of 7600 sqm of retail with anchor tenants being Checkers, Dis-Chem, Ocean Basket, Spur, Mugg &amp; Bean and Mr Price with the design from Visi Architects</p>
-              <p class="mt-4 border-l-2 border-unicon-green pl-3 font-mono text-[10px] uppercase tracking-widest text-gray-300">7,600 m² retail GLA · Checkers, Dischem, Mr Price · 17 months</p>
+              <p class="mb-4 text-sm font-light leading-relaxed text-gray-400">Howick on Main Shopping Centre consisting of 7600 m² of retail with anchor tenants being Checkers, Dis-Chem, Ocean Basket, Spur, Mugg &amp; Bean and Mr Price with the design from Visi Architects</p>
+              <p class="mt-4 border-l-2 border-unicon-green pl-3 font-mono text-[10px] uppercase tracking-widest text-gray-300">7 600 m² retail GLA · Checkers, Dischem, Mr Price · 17 months</p>
               <dl class="mt-auto space-y-1.5 border-t border-gray-800 pt-4">
                 <div class="flex justify-between gap-3"><dt class="font-mono text-[9px] uppercase tracking-widest text-gray-400">Employer</dt><dd class="text-right text-[10px] font-bold text-gray-200">P Watcher (Pty) Ltd</dd></div>
                 <div class="flex justify-between gap-3"><dt class="font-mono text-[9px] uppercase tracking-widest text-gray-400">Consultant</dt><dd class="text-right text-[10px] font-bold text-gray-200">AH Projects</dd></div>
@@ -1186,7 +1229,7 @@
             </div>
             <div class="flex flex-1 flex-col p-5 sm:p-6">
               <p class="mb-4 text-sm font-light leading-relaxed text-gray-400">New 3 story building retail centre with an approximate floor area of 17000m². Consists of basement parking, ground floor shop space and first-floor office/restaurant space. Unicon constructed all concrete structure works and undertook the contract in a joint venture with Carlos Da Costa Building.</p>
-              <p class="mt-4 border-l-2 border-unicon-green pl-3 font-mono text-[10px] uppercase tracking-widest text-gray-300">17,000 m² over 3 storeys · Basement parking · All concrete structure</p>
+              <p class="mt-4 border-l-2 border-unicon-green pl-3 font-mono text-[10px] uppercase tracking-widest text-gray-300">17 000 m² over 3 storeys · Basement parking · All concrete structure</p>
               <dl class="mt-auto space-y-1.5 border-t border-gray-800 pt-4">
                 <div class="flex justify-between gap-3"><dt class="font-mono text-[9px] uppercase tracking-widest text-gray-400">Employer</dt><dd class="text-right text-[10px] font-bold text-gray-200">Invesco (Pty) Ltd</dd></div>
                 <div class="flex justify-between gap-3"><dt class="font-mono text-[9px] uppercase tracking-widest text-gray-400">Consultant</dt><dd class="text-right text-[10px] font-bold text-gray-200">—</dd></div>
@@ -1510,7 +1553,7 @@
           </article>
           <article class="project-card group flex flex-col overflow-hidden rounded-sm border border-gray-800 bg-[#111111] transition-colors hover:border-unicon-green"
                    data-sector="Commercial &amp; Retail" data-decade="2020s" data-band="R50M+"
-                   data-flagship="1" data-search="howick main retail centre howick main - new retail centre commercial &amp; retail p watcher (pty) ltd ah projects howick on main shopping centre consisting of 7600 sqm of retail with anchor tenants being checkers, dis-chem, ocean basket, spur, mugg &amp; bean and mr price with the design from visi architects howick main, retail centre, shopping centre, checkers, dis-chem, ocean basket, spur, mugg &amp; bean, mr price, visi architects, howick steel, concrete, glass, brick, roofing 2023 r50m+ in progress construction management jbcc series 6.2">
+                   data-flagship="1" data-search="howick main retail centre howick main - new retail centre commercial &amp; retail p watcher (pty) ltd ah projects howick on main shopping centre consisting of 7600 m² of retail with anchor tenants being checkers, dis-chem, ocean basket, spur, mugg &amp; bean and mr price with the design from visi architects howick main, retail centre, shopping centre, checkers, dis-chem, ocean basket, spur, mugg &amp; bean, mr price, visi architects, howick steel, concrete, glass, brick, roofing 2023 r50m+ in progress construction management jbcc series 6.2">
             <!-- photo: representative of this discipline, not a verified photograph of this project -->
             <div class="relative aspect-[16/9] shrink-0 overflow-hidden">
               <img src="https://wsrv.nl/?url=raw.githubusercontent.com/chrisnott-unicon/bestphotos/main/Unicon-Construction-Resources-Steel-Frame-Building-Site-Groundwork-2026-05-08.JPG&w=700&output=webp&q=80" alt="Structural steel frame rising over groundworks" loading="lazy" decoding="async"
@@ -1526,7 +1569,7 @@
                 <span class="inline-flex items-center gap-1.5 rounded-sm border border-amber-500/40 bg-amber-500/10 px-2 py-1 text-[8px] font-bold uppercase tracking-widest text-amber-400"><span class="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-400"></span>In progress</span>
               </div>
               <h3 class="text-sm font-bold uppercase leading-tight tracking-tight text-white">Howick Main Retail Centre</h3>
-              <p class="mt-3 flex-1 text-xs font-light leading-relaxed text-gray-400">Howick on Main Shopping Centre consisting of 7600 sqm of retail with anchor tenants being Checkers, Dis-Chem, Ocean Basket, Spur, Mugg &amp; Bean and Mr Price with the design from Visi Architects</p>
+              <p class="mt-3 flex-1 text-xs font-light leading-relaxed text-gray-400">Howick on Main Shopping Centre consisting of 7600 m² of retail with anchor tenants being Checkers, Dis-Chem, Ocean Basket, Spur, Mugg &amp; Bean and Mr Price with the design from Visi Architects</p>
               <dl class="mt-auto space-y-1 border-t border-gray-800 pt-3">
                 <div class="flex justify-between gap-3"><dt class="font-mono text-[9px] uppercase tracking-widest text-gray-400">Employer</dt><dd class="text-right text-[10px] font-bold text-gray-200">P Watcher (Pty) Ltd</dd></div>
                 <div class="flex justify-between gap-3"><dt class="font-mono text-[9px] uppercase tracking-widest text-gray-400">Consultant</dt><dd class="text-right text-[10px] font-bold text-gray-200">AH Projects</dd></div>
@@ -1562,7 +1605,7 @@
           </article>
           <article class="project-card group flex flex-col overflow-hidden rounded-sm border border-gray-800 bg-[#111111] transition-colors hover:border-unicon-green"
                    data-sector="Commercial &amp; Retail" data-decade="2020s" data-band="R5–20M"
-                   data-flagship="0" data-search="astron fuel station hilton astron fuel station hilton commercial &amp; retail mageza fuels cc. skyline projects astron energy fuel station in hilton comprising of a 304 sqm shop and 1500 sqm forecourt area astron fuel station, hilton, shop, forecourt, area concrete, steel, glass, fuel tanks, pumps 2022 r5–20m complete construction management jbcc series 6.2">
+                   data-flagship="0" data-search="astron fuel station hilton astron fuel station hilton commercial &amp; retail mageza fuels cc. skyline projects astron energy fuel station in hilton comprising of a 304 m² shop and 1500 m² forecourt area astron fuel station, hilton, shop, forecourt, area concrete, steel, glass, fuel tanks, pumps 2022 r5–20m complete construction management jbcc series 6.2">
             <!-- photo: representative of this discipline, not a verified photograph of this project -->
             <div class="relative aspect-[16/9] shrink-0 overflow-hidden">
               <img src="https://wsrv.nl/?url=raw.githubusercontent.com/chrisnott-unicon/bestphotos/main/construction-site-crane-building-scaffolding-Pietermaritzburg-Invesco%20Centre.JPG&w=700&output=webp&q=80" alt="Tower crane and scaffolding over a retail centre build" loading="lazy" decoding="async"
@@ -1578,7 +1621,7 @@
                 <span class="rounded-sm border border-gray-700 px-2 py-1 text-[8px] font-bold uppercase tracking-widest text-gray-400">Complete</span>
               </div>
               <h3 class="text-sm font-bold uppercase leading-tight tracking-tight text-white">Astron Fuel Station Hilton</h3>
-              <p class="mt-3 flex-1 text-xs font-light leading-relaxed text-gray-400">Astron Energy Fuel Station in Hilton comprising of a 304 sqm shop and 1500 sqm forecourt area</p>
+              <p class="mt-3 flex-1 text-xs font-light leading-relaxed text-gray-400">Astron Energy Fuel Station in Hilton comprising of a 304 m² shop and 1500 m² forecourt area</p>
               <dl class="mt-auto space-y-1 border-t border-gray-800 pt-3">
                 <div class="flex justify-between gap-3"><dt class="font-mono text-[9px] uppercase tracking-widest text-gray-400">Employer</dt><dd class="text-right text-[10px] font-bold text-gray-200">Mageza Fuels cc.</dd></div>
                 <div class="flex justify-between gap-3"><dt class="font-mono text-[9px] uppercase tracking-widest text-gray-400">Consultant</dt><dd class="text-right text-[10px] font-bold text-gray-200">Skyline Projects</dd></div>
@@ -1666,7 +1709,7 @@
           </article>
           <article class="project-card group flex flex-col overflow-hidden rounded-sm border border-gray-800 bg-[#111111] transition-colors hover:border-unicon-green"
                    data-sector="Residential &amp; Estate" data-decade="2020s" data-band="R5–20M"
-                   data-flagship="0" data-search="house descally - new residents house descally - new residents residential &amp; estate private client alan potter &amp; associates high-spec build on house martin descally in the monteverde farm estate in hilton with a floor area of 565 sqm, includes a noteworthy 25m lap pool constructed above ground from reinforced concrete with design by alan potter &amp; associates architects, johannesburg house descally, residents, high-spec, monteverde farm estate, hilton, lap pool, concrete reinforced concrete, steel, glass, brick, roofing 2022 r5–20m complete construction management jbcc series 6.2">
+                   data-flagship="0" data-search="house descally - new residents house descally - new residents residential &amp; estate private client alan potter &amp; associates high-spec build on house martin descally in the monteverde farm estate in hilton with a floor area of 565 m², includes a noteworthy 25m lap pool constructed above ground from reinforced concrete with design by alan potter &amp; associates architects, johannesburg house descally, residents, high-spec, monteverde farm estate, hilton, lap pool, concrete reinforced concrete, steel, glass, brick, roofing 2022 r5–20m complete construction management jbcc series 6.2">
             <!-- photo: representative of this discipline, not a verified photograph of this project -->
             <div class="relative aspect-[16/9] shrink-0 overflow-hidden">
               <img src="https://wsrv.nl/?url=raw.githubusercontent.com/chrisnott-unicon/bestphotos/main/Unicon_Construction_Workers_on_Concrete_Slab_Formwork.JPG&w=700&output=webp&q=80" alt="Workers finishing a concrete slab on formwork" loading="lazy" decoding="async"
@@ -1682,7 +1725,7 @@
                 <span class="rounded-sm border border-gray-700 px-2 py-1 text-[8px] font-bold uppercase tracking-widest text-gray-400">Complete</span>
               </div>
               <h3 class="text-sm font-bold uppercase leading-tight tracking-tight text-white">House DeScally - New Residents</h3>
-              <p class="mt-3 flex-1 text-xs font-light leading-relaxed text-gray-400">High-spec build on House Martin DeScally in the Monteverde Farm Estate in Hilton with a floor area of 565 sqm, includes a noteworthy 25m lap pool constructed above ground from Reinforced Concrete with design by Alan Potter &amp; Assoc…</p>
+              <p class="mt-3 flex-1 text-xs font-light leading-relaxed text-gray-400">High-spec build on House Martin DeScally in the Monteverde Farm Estate in Hilton with a floor area of 565 m², includes a noteworthy 25m lap pool constructed above ground from Reinforced Concrete with design by Alan Potter &amp; Associ…</p>
               <dl class="mt-auto space-y-1 border-t border-gray-800 pt-3">
                 <div class="flex justify-between gap-3"><dt class="font-mono text-[9px] uppercase tracking-widest text-gray-400">Employer</dt><dd class="text-right text-[10px] font-bold text-gray-200">Private client</dd></div>
                 <div class="flex justify-between gap-3"><dt class="font-mono text-[9px] uppercase tracking-widest text-gray-400">Consultant</dt><dd class="text-right text-[10px] font-bold text-gray-200">Alan Potter &amp; Associates</dd></div>
@@ -1718,7 +1761,7 @@
           </article>
           <article class="project-card group flex flex-col overflow-hidden rounded-sm border border-gray-800 bg-[#111111] transition-colors hover:border-unicon-green"
                    data-sector="Commercial &amp; Retail" data-decade="2020s" data-band="R5–20M"
-                   data-flagship="0" data-search="woolworths newcastle fitout at amajuba mall woolworths newcastle fitout at amajuba mall commercial &amp; retail cenprop (pty) ltd skyline projects full store fit out on behalf of the mall owners cenprop for woolworth food being 1430sqm in newcastle kwazulu-natal managing all trades to ww specifications and design by r&amp;l architects woolworths, newcastle, fitout, amajuba mall, store, woolworth food, kwazulu-natal drywall, flooring, lighting, shelving, paint 2022 r5–20m complete construction management jbcc series 6.2">
+                   data-flagship="0" data-search="woolworths newcastle fitout at amajuba mall woolworths newcastle fitout at amajuba mall commercial &amp; retail cenprop (pty) ltd skyline projects full store fit out on behalf of the mall owners cenprop for woolworth food being 1430 m² in newcastle kwazulu-natal managing all trades to ww specifications and design by r&amp;l architects woolworths, newcastle, fitout, amajuba mall, store, woolworth food, kwazulu-natal drywall, flooring, lighting, shelving, paint 2022 r5–20m complete construction management jbcc series 6.2">
             <!-- photo: representative of this discipline, not a verified photograph of this project -->
             <div class="relative aspect-[16/9] shrink-0 overflow-hidden">
               <img src="https://wsrv.nl/?url=raw.githubusercontent.com/chrisnott-unicon/bestphotos/main/Unicon-Manitou-Telehandler-Steel-Structure-Construction-Resource-Product-Building-Element-20190228.jpg&w=700&output=webp&q=80" alt="Telehandler positioning steel structure" loading="lazy" decoding="async"
@@ -1734,7 +1777,7 @@
                 <span class="rounded-sm border border-gray-700 px-2 py-1 text-[8px] font-bold uppercase tracking-widest text-gray-400">Complete</span>
               </div>
               <h3 class="text-sm font-bold uppercase leading-tight tracking-tight text-white">Woolworths Newcastle Fitout at Amajuba Mall</h3>
-              <p class="mt-3 flex-1 text-xs font-light leading-relaxed text-gray-400">Full store fit out on behalf of the mall owners Cenprop for Woolworth Food being 1430sqm in Newcastle KwaZulu-Natal managing all trades to WW Specifications and design by R&amp;L Architects</p>
+              <p class="mt-3 flex-1 text-xs font-light leading-relaxed text-gray-400">Full store fit out on behalf of the mall owners Cenprop for Woolworth Food being 1430 m² in Newcastle KwaZulu-Natal managing all trades to WW Specifications and design by R&amp;L Architects</p>
               <dl class="mt-auto space-y-1 border-t border-gray-800 pt-3">
                 <div class="flex justify-between gap-3"><dt class="font-mono text-[9px] uppercase tracking-widest text-gray-400">Employer</dt><dd class="text-right text-[10px] font-bold text-gray-200">Cenprop (Pty) Ltd</dd></div>
                 <div class="flex justify-between gap-3"><dt class="font-mono text-[9px] uppercase tracking-widest text-gray-400">Consultant</dt><dd class="text-right text-[10px] font-bold text-gray-200">Skyline Projects</dd></div>
@@ -4078,8 +4121,10 @@
                         <div class="flex items-start gap-4">
                             <i class="fa-solid fa-location-crosshairs text-unicon-green mt-1 text-sm opacity-70"></i>
                             <div>
-                                <p class="text-xs font-bold text-unicon-black uppercase tracking-tight">Office 2 Level, One Offices, 10 Hilton Ave, Leonard</p>
-                                <p class="text-[10px] text-gray-500 font-light mt-1">Hilton, KwaZulu-Natal, 3245, South Africa</p>
+                                <p class="text-xs font-bold text-unicon-black tracking-tight">Office 2 Level, One Offices</p>
+                                <p class="text-xs font-bold text-unicon-black tracking-tight">10 Hilton Ave, Leonard</p>
+                                <p class="text-[10px] text-gray-500 font-light mt-1">Hilton, 3245</p>
+                                <p class="text-[10px] text-gray-500 font-light">KwaZulu-Natal, South Africa</p>
                                 <a href="https://maps.app.goo.gl/CYPtcrXV1PaPb5Zh9" target="_blank" rel="noopener noreferrer" class="text-[9px] font-bold text-unicon-green uppercase tracking-widest mt-2 block hover:underline">View Map Location</a>
                             </div>
                         </div>
@@ -4102,10 +4147,14 @@
             </div>
             <div class="pt-8 border-t border-unicon-border flex flex-col md:flex-row justify-between items-center gap-6">
                 <div class="flex flex-wrap justify-center md:justify-start items-center gap-6">
-                    <p class="text-[10px] text-unicon-subtle uppercase tracking-widest">&copy; <span id="year-footer"></span> Unicon Construction SA</p>
-                    <div class="flex gap-3">
-                                                <span class="text-[8px] text-unicon-subtle uppercase tracking-widest border border-unicon-border px-2 py-0.5 rounded-sm bg-white">ISO 9001</span>
-                    </div>
+                    <p class="text-[10px] text-unicon-subtle uppercase tracking-widest">&copy; <span id="year-footer"></span> Unicon Construction SA (Pty) Ltd</p>
+                    <p class="text-[10px] uppercase tracking-widest">
+                        <a href="https://www.uniconsa.co.za/legal/privacy-policy.html" target="_top" class="text-unicon-subtle hover:text-unicon-green transition-colors">Privacy notice</a>
+                        <span class="mx-3 inline-block h-3 w-px bg-unicon-border align-middle" aria-hidden="true"></span>
+                        <a href="https://www.uniconsa.co.za/legal/paia-manual.html" target="_top" class="text-unicon-subtle hover:text-unicon-green transition-colors">PAIA manual</a>
+                        <span class="mx-3 inline-block h-3 w-px bg-unicon-border align-middle" aria-hidden="true"></span>
+                        <a href="#cookie-settings" class="text-unicon-subtle hover:text-unicon-green transition-colors">Cookie settings</a>
+                    </p>
                 </div>
                 <div class="flex gap-6 items-center">
                     <div class="flex gap-4 items-center">
@@ -4153,24 +4202,6 @@
             });
         }
 
-        var banner = document.getElementById('cookie-banner');
-        var accept = document.getElementById('accept-cookies');
-        function lift() {
-            document.documentElement.style.setProperty('--fab-lift',
-                banner && !banner.classList.contains('translate-y-full')
-                    ? banner.offsetHeight + 16 + 'px' : '0px');
-        }
-        if (banner && accept) {
-            if (!localStorage.getItem('unicon_cookie_consent')) {
-                setTimeout(function () { banner.classList.remove('translate-y-full'); lift(); }, 1500);
-            }
-            accept.addEventListener('click', function () {
-                localStorage.setItem('unicon_cookie_consent', 'true');
-                banner.classList.add('translate-y-full');
-                lift();
-            });
-            window.addEventListener('resize', lift);
-        }
 
         var cards = Array.prototype.slice.call(document.querySelectorAll('.project-card'));
         var search = document.getElementById('searchInput');
@@ -4251,23 +4282,116 @@
     });
     </script>
 
-    <!-- POPIA BANNER -->
-    <div id="cookie-banner" class="fixed bottom-0 left-0 w-full bg-[#0a0a0a]/95 backdrop-blur-md border-t border-[#475c4d] z-[9999] transform translate-y-full transition-transform duration-500 flex flex-col sm:flex-row items-center justify-between p-4 sm:px-8 shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
-        <div class="flex items-start gap-4 mb-4 sm:mb-0">
-            <i class="fa-solid fa-cookie-bite text-[#475c4d] text-xl mt-1 hidden sm:block"></i>
-            <div>
-                <h4 class="text-white text-xs font-bold uppercase tracking-widest mb-1">Data & Privacy Control</h4>
-                <p class="text-gray-400 text-[10px] sm:text-xs font-light leading-relaxed max-w-3xl">
-                    Unicon Construction utilizes essential cookies and analytics to optimize user experience and track site performance. By proceeding, you consent to our digital privacy framework in accordance with the POPI Act.
-                </p>
+    <!-- CHROME:CONSENT:START - generated by tools/chrome.py, do not edit by hand -->
+    <div id="cookie-banner" role="region" aria-label="Cookies and analytics" class="fixed bottom-0 left-0 w-full bg-[#0a0a0a]/95 backdrop-blur-md border-t border-unicon-green z-[9999] transform translate-y-full transition-transform duration-500 p-4 sm:px-8 shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
+        <div class="mx-auto flex max-w-[90rem] flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
+            <div class="flex items-start gap-4">
+                <i class="fa-solid fa-shield-halved text-unicon-green-on-dark text-xl mt-1 hidden sm:block" aria-hidden="true"></i>
+                <div>
+                    <h4 class="text-white text-xs font-bold uppercase tracking-widest mb-1">Cookies and analytics</h4>
+                    <p class="text-gray-300 text-[11px] sm:text-xs font-light leading-relaxed max-w-3xl">
+                        This site sets the cookies it needs to work. We would also like to measure
+                        how the site is used, with Google Analytics. That part is optional and is
+                        switched off until you choose it. You can change your mind at any time.
+                        Read our <a href="https://www.uniconsa.co.za/legal/privacy-policy.html" target="_top" class="text-unicon-green-on-dark underline underline-offset-2 hover:text-white">privacy notice</a>
+                        and <a href="https://www.uniconsa.co.za/legal/paia-manual.html" target="_top" class="text-unicon-green-on-dark underline underline-offset-2 hover:text-white">PAIA manual</a>.
+                    </p>
+                    <div id="consent-settings" class="mt-4 space-y-3 border-t border-gray-700 pt-4" hidden>
+                        <label class="flex items-start gap-3 text-[11px] font-light text-gray-300">
+                            <input type="checkbox" checked disabled class="mt-0.5 h-4 w-4 shrink-0 accent-[#7f9c87]">
+                            <span><span class="font-bold text-white">Essential.</span> Needed for the
+                            site to work and for your choice here to be remembered. Always on.</span>
+                        </label>
+                        <label class="flex items-start gap-3 text-[11px] font-light text-gray-300">
+                            <input type="checkbox" id="consent-analytics" class="mt-0.5 h-4 w-4 shrink-0 accent-[#7f9c87]">
+                            <span><span class="font-bold text-white">Analytics.</span> Google
+                            Analytics, so we can see which pages are read and which are not. No
+                            advertising and no profiling.</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="flex shrink-0 flex-col gap-3 sm:flex-row">
+                <button type="button" id="consent-accept" class="rounded-sm bg-unicon-green px-6 py-2.5 text-[10px] font-bold uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-unicon-black whitespace-nowrap">
+                    Accept analytics
+                </button>
+                <button type="button" id="consent-decline" class="rounded-sm border border-gray-500 px-6 py-2.5 text-[10px] font-bold uppercase tracking-widest text-white transition-colors hover:border-white whitespace-nowrap">
+                    Decline
+                </button>
+                <button type="button" id="consent-settings-btn" aria-expanded="false" aria-controls="consent-settings" class="rounded-sm px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest text-gray-300 transition-colors hover:text-white whitespace-nowrap">
+                    Settings
+                </button>
             </div>
         </div>
-        <div class="flex gap-3 w-full sm:w-auto">
-            <button id="accept-cookies" class="flex-1 sm:flex-none px-6 py-2.5 bg-[#475c4d] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-colors whitespace-nowrap rounded-sm">
-                Acknowledge & Accept
-            </button>
-        </div>
     </div>
+
+    <script>
+    (function () {
+        var banner = document.getElementById('cookie-banner');
+        if (!banner) return;
+        var accept = document.getElementById('consent-accept');
+        var decline = document.getElementById('consent-decline');
+        var settingsBtn = document.getElementById('consent-settings-btn');
+        var settings = document.getElementById('consent-settings');
+        var analytics = document.getElementById('consent-analytics');
+        var api = window.__uniconConsent || {};
+
+        // The WhatsApp button is bottom-right and the banner is full width, so
+        // the two collide. The button is lifted clear and hidden while a
+        // choice is open, which is the only arrangement that cannot overlap at
+        // some viewport width.
+        var lift = function () {
+            var open = !banner.classList.contains('translate-y-full');
+            document.documentElement.style.setProperty(
+                '--fab-lift', open ? banner.offsetHeight + 16 + 'px' : '0px');
+            document.documentElement.setAttribute('data-consent', open ? 'open' : 'closed');
+        };
+        var close = function () {
+            banner.classList.add('translate-y-full');
+            lift();
+        };
+        var open = function () {
+            banner.classList.remove('translate-y-full');
+            lift();
+        };
+
+        if (!api.state || api.state() === null) {
+            setTimeout(open, 1200);
+        }
+        accept.addEventListener('click', function () {
+            // With the settings panel open the checkbox is the answer; with it
+            // closed the button says what it does.
+            var wants = settings.hidden ? true : !!(analytics && analytics.checked);
+            if (wants && api.grant) { api.grant(); } else if (api.deny) { api.deny(); }
+            close();
+        });
+        decline.addEventListener('click', function () {
+            if (api.deny) { api.deny(); }
+            close();
+        });
+        settingsBtn.addEventListener('click', function () {
+            var showing = !settings.hidden;
+            settings.hidden = showing;
+            settingsBtn.setAttribute('aria-expanded', String(!showing));
+            accept.textContent = showing ? 'Accept analytics' : 'Save choices';
+            lift();
+        });
+        window.addEventListener('resize', lift);
+        // So a visitor can change their mind: any link to #cookie-settings
+        // reopens this, which is what the privacy notice points at.
+        document.addEventListener('click', function (ev) {
+            var a = ev.target && ev.target.closest ? ev.target.closest('a[href$="#cookie-settings"]') : null;
+            if (!a) return;
+            ev.preventDefault();
+            settings.hidden = false;
+            settingsBtn.setAttribute('aria-expanded', 'true');
+            accept.textContent = 'Save choices';
+            if (analytics) { analytics.checked = api.state && api.state() === 'granted'; }
+            open();
+        });
+    })();
+    </script>
+    <!-- CHROME:CONSENT:END -->
 
     <!-- CHROME:TRACKING:START - generated by tools/chrome.py, do not edit by hand -->
     <script>

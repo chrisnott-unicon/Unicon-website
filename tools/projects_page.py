@@ -216,9 +216,9 @@ FLAGSHIP = {
 
 # curated one-line "signature" notes, drawn from each project's own description
 SIG = {
- "Howick Main - New Retail Centre":"7,600 m² retail GLA · Checkers, Dischem, Mr Price · 17 months",
+ "Howick Main - New Retail Centre":"7 600 m² retail GLA · Checkers, Dischem, Mr Price · 17 months",
  "Mnqumashe High Throughput Abattoir":"Cut-to-fill platforms · Portal-frame steel · Full mechanical install",
- "Invesco Shopping Mall – PMB":"17,000 m² over 3 storeys · Basement parking · All concrete structure",
+ "Invesco Shopping Mall – PMB":"17 000 m² over 3 storeys · Basement parking · All concrete structure",
  "Makhathini Drainage Canal near Jozini":"4 km concrete-lined canal · Mjindi Plantations farmland drainage",
  "Mangosuthu University of Technology – New Student Centre":"New student centre, Umlazi campus · Delivered in 10 months",
  "Nestle Coffee Factory – Upgrade & Additions":"Evaporator building · Cooling towers · 900 NB stormwater",
@@ -263,6 +263,12 @@ DECADES = sorted({r["decade"] for r in recs if r["decade"]}, reverse=True)
 BANDS = ["R50M+","R20–50M","R5–20M","Under R5M"]
 nflag = sum(1 for r in recs if r["flagship"])
 NDONE = sum(1 for r in recs if r["status"] == "Complete")
+# Employers with more than one project. Private individuals are excluded:
+# they render as "Private client", and counting that would merge unrelated
+# people into one apparent repeat client.
+NREPEAT = sum(1 for n, c in Counter(
+    employer_of(r) for r in DB if employer_of(r) and employer_of(r) != "Private client"
+).items() if c > 1)
 top_clients = Counter(r["employer"] for r in recs).most_common(6)
 
 def note(r):
@@ -403,6 +409,7 @@ TRACKING = chrome.TRACK_START + "\n" + chrome.tracking() + "\n    " + chrome.TRA
 ENQUIRY = chrome.ENQ_START + "\n" + chrome.enquiry("projects.html") + "\n    " + chrome.ENQ_END
 # GA and the Tag Manager container are both held behind the interaction gate.
 ANALYTICS = chrome.GA_START + "\n" + chrome.analytics("projects.html") + "\n    " + chrome.GA_END
+CONSENT = chrome.CONSENT_START + "\n" + chrome.consent("projects.html") + "\n    " + chrome.CONSENT_END
 
 HTML = f"""<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
@@ -471,7 +478,7 @@ HTML = f"""<!DOCTYPE html>
             <div class="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-gray-800 bg-gray-800 sm:grid-cols-4">
                 <div class="bg-[#0a0a0a] p-5"><p class="text-2xl font-black tracking-tighter text-white md:text-3xl">{NDONE}</p><p class="mt-1 font-mono text-[9px] uppercase tracking-widest text-gray-400">Projects Delivered</p></div>
                 <div class="bg-[#0a0a0a] p-5"><p class="text-2xl font-black tracking-tighter text-white md:text-3xl">35</p><p class="mt-1 font-mono text-[9px] uppercase tracking-widest text-gray-400">Years Executing</p></div>
-                <div class="bg-[#0a0a0a] p-5"><p class="text-2xl font-black tracking-tighter text-unicon-green-on-dark md:text-3xl">R1.2B+</p><p class="mt-1 font-mono text-[9px] uppercase tracking-widest text-gray-400">Delivered Value</p></div>
+                <div class="bg-[#0a0a0a] p-5"><p class="text-2xl font-black tracking-tighter text-unicon-green-on-dark md:text-3xl">{NREPEAT}</p><p class="mt-1 font-mono text-[9px] uppercase tracking-widest text-gray-400">Repeat Clients</p></div>
                 <div class="bg-[#0a0a0a] p-5"><p class="text-2xl font-black tracking-tighter text-white md:text-3xl">JBCC &amp; GCC</p><p class="mt-1 font-mono text-[9px] uppercase tracking-widest text-gray-400">Contract Forms</p></div>
             </div>
         </div>
@@ -688,24 +695,6 @@ HTML = f"""<!DOCTYPE html>
             }});
         }}
 
-        var banner = document.getElementById('cookie-banner');
-        var accept = document.getElementById('accept-cookies');
-        function lift() {{
-            document.documentElement.style.setProperty('--fab-lift',
-                banner && !banner.classList.contains('translate-y-full')
-                    ? banner.offsetHeight + 16 + 'px' : '0px');
-        }}
-        if (banner && accept) {{
-            if (!localStorage.getItem('unicon_cookie_consent')) {{
-                setTimeout(function () {{ banner.classList.remove('translate-y-full'); lift(); }}, 1500);
-            }}
-            accept.addEventListener('click', function () {{
-                localStorage.setItem('unicon_cookie_consent', 'true');
-                banner.classList.add('translate-y-full');
-                lift();
-            }});
-            window.addEventListener('resize', lift);
-        }}
 
         var cards = Array.prototype.slice.call(document.querySelectorAll('.project-card'));
         var search = document.getElementById('searchInput');
@@ -786,23 +775,7 @@ HTML = f"""<!DOCTYPE html>
     }});
     </script>
 
-    <!-- POPIA BANNER -->
-    <div id="cookie-banner" class="fixed bottom-0 left-0 w-full bg-[#0a0a0a]/95 backdrop-blur-md border-t border-[#475c4d] z-[9999] transform translate-y-full transition-transform duration-500 flex flex-col sm:flex-row items-center justify-between p-4 sm:px-8 shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
-        <div class="flex items-start gap-4 mb-4 sm:mb-0">
-            <i class="fa-solid fa-cookie-bite text-[#475c4d] text-xl mt-1 hidden sm:block"></i>
-            <div>
-                <h4 class="text-white text-xs font-bold uppercase tracking-widest mb-1">Data & Privacy Control</h4>
-                <p class="text-gray-400 text-[10px] sm:text-xs font-light leading-relaxed max-w-3xl">
-                    Unicon Construction utilizes essential cookies and analytics to optimize user experience and track site performance. By proceeding, you consent to our digital privacy framework in accordance with the POPI Act.
-                </p>
-            </div>
-        </div>
-        <div class="flex gap-3 w-full sm:w-auto">
-            <button id="accept-cookies" class="flex-1 sm:flex-none px-6 py-2.5 bg-[#475c4d] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-colors whitespace-nowrap rounded-sm">
-                Acknowledge & Accept
-            </button>
-        </div>
-    </div>
+    {CONSENT}
 
     {TRACKING}
 </body>

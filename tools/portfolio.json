@@ -1,33 +1,43 @@
 {
   "_comment": "Derived summary of the project database, used to render home-page sections. Regenerate or edit by hand when the portfolio changes, then run: python3 tools/homepage.py build",
   "totals": {
-    "projects": 91,
+    "completed": 91,
+    "in_progress": 3,
     "listed": 94,
     "first_year": 1991,
     "latest_year": 2026,
     "years_active": 35,
-    "delivered_value": "R1.2B+"
+    "repeat_clients": 13,
+    "contract_forms": "JBCC & GCC"
   },
   "sectors": [
     {
       "label": "Bulk Water",
-      "count": 50,
-      "note": "reservoirs, treatment works, pipelines and wastewater"
+      "href": "build/water-engineering.html",
+      "icon": "fa-water",
+      "note": "Reservoirs up to 40 Ml, water and wastewater treatment works, pump stations and pipelines.",
+      "count": 49
     },
     {
       "label": "Heavy Civils",
-      "count": 9,
-      "note": "provincial bridges, canals and mass earthworks"
+      "href": "build/civil-engineering.html",
+      "icon": "fa-bridge-water",
+      "note": "River bridges, highway culverts, canals, drainage and cut-to-fill platform terracing.",
+      "count": 9
     },
     {
       "label": "Turnkey Building",
-      "count": 27,
-      "note": "retail, education, healthcare and residential"
+      "href": "build/general-building.html",
+      "icon": "fa-building",
+      "note": "Retail centres, medical suites, schools and multi-storey commercial work, designed and built.",
+      "count": 27
     },
     {
       "label": "Agricultural EPC",
-      "count": 6,
-      "note": "dairies, abattoirs and irrigation infrastructure"
+      "href": "build/agricultural-engineering.html",
+      "icon": "fa-tractor",
+      "note": "Abattoirs, dairy parlours, feed and processing plants, effluent works and sheds.",
+      "count": 6
     }
   ],
   "repeat_clients": [
@@ -103,7 +113,7 @@
       "client": "Invesco (Pty) Ltd",
       "year": 2008,
       "sector": "Commercial",
-      "detail": "17,000 m² over three storeys, with basement parking and all concrete structural works.",
+      "detail": "17 000 m² over three storeys, with basement parking and all concrete structural works.",
       "image": "construction-site-crane-building-scaffolding-Pietermaritzburg-Invesco Centre.JPG",
       "alt": "Tower crane and scaffolding over the Invesco Centre construction site, Pietermaritzburg",
       "verified": true

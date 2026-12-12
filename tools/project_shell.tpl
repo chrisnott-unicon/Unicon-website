@@ -58,22 +58,7 @@
     @@FOOTER@@
 
     <!-- POPIA BANNER -->
-    <div id="cookie-banner" class="fixed bottom-0 left-0 w-full bg-[#0a0a0a]/95 backdrop-blur-md border-t border-[#475c4d] z-[9999] transform translate-y-full transition-transform duration-500 flex flex-col sm:flex-row items-center justify-between p-4 sm:px-8 shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
-        <div class="flex items-start gap-4 mb-4 sm:mb-0">
-            <i class="fa-solid fa-cookie-bite text-[#475c4d] text-xl mt-1 hidden sm:block"></i>
-            <div>
-                <h4 class="text-white text-xs font-bold uppercase tracking-widest mb-1">Data & Privacy Control</h4>
-                <p class="text-gray-400 text-[10px] sm:text-xs font-light leading-relaxed max-w-3xl">
-                    Unicon Construction utilizes essential cookies and analytics to optimize user experience and track site performance. By proceeding, you consent to our digital privacy framework in accordance with the POPI Act.
-                </p>
-            </div>
-        </div>
-        <div class="flex gap-3 w-full sm:w-auto">
-            <button id="accept-cookies" class="flex-1 sm:flex-none px-6 py-2.5 bg-[#475c4d] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-colors whitespace-nowrap rounded-sm">
-                Acknowledge & Accept
-            </button>
-        </div>
-    </div>
+    @@CONSENT@@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -108,26 +93,6 @@
                 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(true); });
             }
 
-            // Keep the WhatsApp button clear of the consent banner, which
-            // otherwise sits underneath it and loses part of its Accept button.
-            const banner = document.getElementById('cookie-banner');
-            const acceptBtn = document.getElementById('accept-cookies');
-            const lift = () => {
-                document.documentElement.style.setProperty(
-                    '--fab-lift', banner && !banner.classList.contains('translate-y-full')
-                        ? banner.offsetHeight + 16 + 'px' : '0px');
-            };
-            if (banner && acceptBtn) {
-                if (!localStorage.getItem('unicon_cookie_consent')) {
-                    setTimeout(() => { banner.classList.remove('translate-y-full'); lift(); }, 1500);
-                }
-                acceptBtn.addEventListener('click', () => {
-                    localStorage.setItem('unicon_cookie_consent', 'true');
-                    banner.classList.add('translate-y-full');
-                    lift();
-                });
-                window.addEventListener('resize', lift);
-            }
         });
     </script>
     @@TRACKING@@

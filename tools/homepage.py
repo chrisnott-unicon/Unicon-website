@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Render the data-driven sections of the home page.
 
-The home page's proof sections — portfolio statistics, named clients, repeat
-business and flagship projects — are generated from tools/portfolio.json so the
-numbers cannot drift out of step with the project record. Everything else in
-index.html is hand-written and left untouched.
+The home page's proof sections — the hero figures, the portfolio statistics,
+the sector cards, named clients, repeat business and flagship projects — are
+generated here. Every count comes from the totals and sectors blocks of
+tools/portfolio.json, which tools/portfolio.py derives from the project
+database; the curated lists in the same file are editorial.
+Everything else in index.html is hand-written and left untouched.
 
 Sections are written between HTML comment markers, so this is safe to re-run.
 
@@ -29,8 +31,19 @@ INDEX = os.path.join(ROOT, "index.html")
 FEED = os.path.join(ROOT, "communications", "insights", "feed.xml")
 BASE = "https://www.uniconsa.co.za"
 PHOTOS = "raw.githubusercontent.com/chrisnott-unicon/bestphotos/main"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import company  # noqa: E402  (phone, email and WhatsApp number)
 
-BLOCKS = ("STATS", "CLIENTS", "FLAGSHIP", "INSIGHTS")
+PHONE_HREF = company.PHONE_HREF
+PHONE_TEXT = company.PHONE_TEXT
+WHATSAPP = company.WHATSAPP
+EMAIL = company.EMAIL
+# The same endpoint as the contact page: one inbox, one free-plan form.
+FORMSPREE = "https://formspree.io/f/xpqoanel"
+PRIVACY = "legal/privacy-policy.html"
+
+BLOCKS = ("HERO_MOBILE", "HERO_DESKTOP", "STATS", "CLIENTS", "SECTORS",
+          "FLAGSHIP", "INSIGHTS", "FORM")
 
 
 def e(s) -> str:
@@ -48,13 +61,63 @@ def marker(name: str) -> tuple[str, str]:
 
 # ----------------------------------------------------------------- sections
 
+def hero_figures(d: dict, size: str) -> str:
+    """The two figures beside the hero.
+
+    This used to read "Since 1991 / Established" next to "91 / Projects
+    delivered", which looks like the same number typed twice and reads as a
+    typo. Two plain counts instead, and the founding year is left to the
+    sentence above, where it collides with nothing.
+    """
+    t = d["totals"]
+    big = "text-2xl" if size == "mobile" else "text-3xl"
+    tight = "" if size == "mobile" else " tracking-tighter"
+    gap = "" if size == "mobile" else " mt-1"
+    align = "" if size == "mobile" else ' class="text-right"'
+    cells = [(str(t["completed"]), "Projects Completed"),
+             (str(t["years_active"]), "Years In Business")]
+    return "".join(f"""
+                        <div{align}>
+                            <p class="{big} font-black text-unicon-black{tight}">{e(v)}</p>
+                            <p class="text-[9px] text-unicon-subtle uppercase tracking-widest font-bold{gap}">{e(k)}</p>
+                        </div>""" for v, k in cells)
+
+
+def render_hero_mobile(d: dict) -> str:
+    return hero_figures(d, "mobile")
+
+
+def render_hero_desktop(d: dict) -> str:
+    return hero_figures(d, "desktop")
+
+
+def render_sectors(d: dict) -> str:
+    """The four sector cards. The counts are classified out of the database so
+    they sum to the completed total instead of being typed in by hand."""
+    cards = "".join(f"""
+                <a href="{BASE}/{s['href']}" target="_top" class="bg-white p-8 border border-unicon-border shadow-sm flex flex-col items-start hover:border-unicon-green transition-all group">
+                    <div class="w-12 h-12 bg-unicon-green/10 rounded-full flex items-center justify-center text-unicon-green mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid {s['icon']} text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold uppercase mb-3 text-unicon-black">{e(s['label'])}</h3>
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-unicon-green mb-3">{s['count']} completed projects</p>
+                    <p class="text-gray-600 text-sm font-light leading-relaxed flex-grow">
+                        {e(s['note'])}
+                    </p>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-unicon-green mt-6">View Capabilities <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                </a>""" for s in d["sectors"])
+    return f"""
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">{cards}
+            </div>"""
+
+
 def render_stats(d: dict) -> str:
     t = d["totals"]
     cells = [
-        (str(t["projects"]), "Projects Completed"),
-        (str(t["years_active"]), "Years Executing"),
-        (t["delivered_value"], "Delivered Value"),
-        ("JBCC & GCC", "Contract Forms"),
+        (str(t["completed"]), "Projects Completed"),
+        (str(t["years_active"]), "Years In Business"),
+        (str(t["repeat_clients"]), "Repeat Clients"),
+        (t["contract_forms"], "Contract Forms"),
     ]
     tiles = "".join(f"""
                 <div class="bg-white p-6 md:p-8 text-center sm:text-left">
@@ -68,7 +131,8 @@ def render_stats(d: dict) -> str:
             </div>
             <p class="py-4 text-center text-[10px] font-mono uppercase tracking-widest text-unicon-muted">
                 Every project since {t['first_year']} is listed in our
-                <a href="{BASE}/projects.html" target="_top" class="text-unicon-green hover:underline underline-offset-4">public project database</a>
+                <a href="{BASE}/projects.html" target="_top" class="text-unicon-green hover:underline underline-offset-4">public project database</a>:
+                {t['completed']} completed and {t['in_progress']} under way
             </p>
         </div>
     </section>"""
@@ -116,6 +180,7 @@ def render_clients(d: dict) -> str:
 
 
 def render_flagship(d: dict) -> str:
+    t = d["totals"]
     cards = []
     for f in d["flagships"]:
         note = "" if f.get("verified") else "\n            <!-- photo: representative of the discipline, not a verified photograph of this project -->"
@@ -142,7 +207,7 @@ def render_flagship(d: dict) -> str:
                     <h2 id="flagship-heading" class="text-3xl md:text-5xl font-extrabold tracking-tight uppercase">Recent Flagships.</h2>
                 </div>
                 <a href="{BASE}/projects.html" target="_top" class="shrink-0 text-[10px] font-bold uppercase tracking-widest text-unicon-green hover:text-unicon-black transition-colors">
-                    All {d['totals']['listed']} projects in the database <i class="fa-solid fa-arrow-right ml-1"></i>
+                    All {t['completed']} completed projects <i class="fa-solid fa-arrow-right ml-1"></i>
                 </a>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">{''.join(cards)}
@@ -181,7 +246,7 @@ def render_insights(d: dict) -> str:
                     <p class="text-[10px] font-mono uppercase tracking-widest text-unicon-subtle">{e(a['cat'])}{' · ' + e(when) if when else ''}</p>
                     <h3 class="mt-3 text-xl font-bold uppercase tracking-tight text-unicon-black group-hover:text-unicon-green transition-colors">{e(a['title'])}</h3>
                     <p class="mt-3 text-sm font-light leading-relaxed text-gray-600">{e(a['desc'][:180])}{'…' if len(a['desc']) > 180 else ''}</p>
-                    <span class="mt-6 inline-block text-[10px] font-bold uppercase tracking-widest text-unicon-green">Read the report <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                    <span class="mt-6 inline-block text-[10px] font-bold uppercase tracking-widest text-unicon-green">Read more <i class="fa-solid fa-arrow-right ml-1"></i></span>
                 </a>""")
     return f"""
     <section class="py-20 md:py-24 bg-white border-b border-unicon-border" aria-labelledby="insights-heading">
@@ -201,10 +266,170 @@ def render_insights(d: dict) -> str:
     </section>"""
 
 
+# The six things that make an enquiry answerable. The value bands are the
+# ones tools/projects.json uses, so an answer here lands in the same language
+# as the project record.
+FORM_FIELDS = {
+    "type": ("What is it", ["Bulk water or wastewater", "Civils or earthworks",
+                            "Building work", "Agricultural or industrial",
+                            "Cross-border, in SADC", "Something else"]),
+    "value": ("Rough value", ["Not sure yet", "Under R5M", "R5\u201320M",
+                              "R20\u201350M", "R50M+"]),
+    "timing": ("When", ["Not sure yet", "As soon as possible", "Within 3 months",
+                        "3 to 6 months", "Later than 6 months"]),
+}
+
+
+def render_form(d: dict) -> str:
+    """A short enquiry form on the home page.
+
+    The home page had no form at all: every enquiry had to survive a click
+    through to the contact page first. Six fields, because the point is to
+    start a conversation, not to take a brief - name, phone, what it is, where
+    it is, roughly what it is worth and roughly when.
+
+    It posts to the same Formspree endpoint as the contact page and carries
+    the same two spam defences: a honeypot that must stay empty and a minimum
+    fill time, because a bot fills a form faster than a person can read it.
+    The GA4 key event names are unchanged; only the parameters say which form
+    it was.
+    """
+    def select(name, label, options):
+        opts = "".join(
+            f'\n                                <option value="{e(o)}">{e(o)}</option>'
+            for o in options)
+        return f"""
+                        <div>
+                            <label for="hq-{name}" class="mb-2 block font-mono text-[9px] uppercase tracking-widest text-unicon-subtle">{label}</label>
+                            <select id="hq-{name}" name="{name}" class="w-full border border-unicon-border bg-white px-4 py-3 text-sm text-unicon-black focus:border-unicon-green focus:outline-none">{opts}
+                            </select>
+                        </div>"""
+
+    selects = "".join(select(k, lab, opts) for k, (lab, opts) in FORM_FIELDS.items())
+    return f"""
+    <section id="quick-enquiry" class="border-b border-unicon-border bg-unicon-slate py-16 md:py-24" aria-labelledby="quick-enquiry-heading">
+        <div class="mx-auto grid max-w-[90rem] grid-cols-1 gap-12 px-6 sm:px-8 lg:grid-cols-12 lg:px-12">
+            <div class="lg:col-span-4">
+                <p class="mb-3 font-mono text-[10px] font-bold uppercase tracking-widest text-unicon-green md:text-xs">Start Here</p>
+                <h2 id="quick-enquiry-heading" class="mb-5 text-3xl font-extrabold uppercase tracking-tight md:text-4xl">Tell us what you are <span class="text-unicon-green">planning.</span></h2>
+                <p class="mb-6 text-sm font-light leading-relaxed text-unicon-muted md:text-base">
+                    Six questions, about a minute. An engineer reads it, not a mailbox, and we come
+                    back within one business day.
+                </p>
+                <p class="text-sm font-light leading-relaxed text-unicon-muted">
+                    If you would rather talk, phone
+                    <a href="{PHONE_HREF}" class="font-bold text-unicon-green hover:underline">{PHONE_TEXT}</a>
+                    or <a href="https://wa.me/{WHATSAPP}?text=Hello%20Unicon%2C%20I%20have%20an%20enquiry%20regarding%20your%20services." target="_blank" rel="noopener noreferrer" class="font-bold text-unicon-green hover:underline">send a WhatsApp</a>.
+                    For a full brief, use the <a href="{BASE}/contact.html" target="_top" class="font-bold text-unicon-green hover:underline">contact page</a>.
+                </p>
+            </div>
+            <div class="lg:col-span-8">
+                <form id="quick-enquiry-form" novalidate class="border border-unicon-border bg-white p-6 shadow-sm md:p-8">
+                    <input type="hidden" name="_subject" value="Website enquiry: home page quick form">
+                    <div class="hp-gate" aria-hidden="true"><label>Leave this field empty<input type="text" name="bot_trap" tabindex="-1" autocomplete="off"></label></div>
+                    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                        <div>
+                            <label for="hq-name" class="mb-2 block font-mono text-[9px] uppercase tracking-widest text-unicon-subtle">Your name <span class="text-unicon-green">*</span></label>
+                            <input id="hq-name" name="name" type="text" autocomplete="name" class="w-full border border-unicon-border bg-white px-4 py-3 text-sm text-unicon-black focus:border-unicon-green focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="hq-phone" class="mb-2 block font-mono text-[9px] uppercase tracking-widest text-unicon-subtle">Phone <span class="text-unicon-green">*</span></label>
+                            <input id="hq-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" class="w-full border border-unicon-border bg-white px-4 py-3 text-sm text-unicon-black focus:border-unicon-green focus:outline-none">
+                        </div>{selects}
+                        <div>
+                            <label for="hq-location" class="mb-2 block font-mono text-[9px] uppercase tracking-widest text-unicon-subtle">Where</label>
+                            <input id="hq-location" name="location" type="text" placeholder="Town, district or country" class="w-full border border-unicon-border bg-white px-4 py-3 text-sm text-unicon-black placeholder:text-unicon-subtle focus:border-unicon-green focus:outline-none">
+                        </div>
+                    </div>
+                    <p id="quick-enquiry-error" role="alert" class="mt-5 hidden text-sm font-light text-red-700"></p>
+                    <div class="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+                        <button type="submit" id="quick-enquiry-send" class="rounded-sm bg-unicon-green px-8 py-4 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-unicon-black">
+                            Send enquiry <i class="fa-solid fa-paper-plane text-[10px]"></i>
+                        </button>
+                        <p class="text-[11px] font-light leading-relaxed text-unicon-subtle">
+                            We use this to answer your enquiry and nothing else. See our
+                            <a href="{BASE}/{PRIVACY}" target="_top" class="text-unicon-green hover:underline">privacy notice</a>.
+                        </p>
+                    </div>
+                    <p id="quick-enquiry-done" role="status" class="mt-5 hidden font-mono text-xs uppercase tracking-widest text-unicon-green"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {{
+        var form = document.getElementById('quick-enquiry-form');
+        if (!form) return;
+        var send = document.getElementById('quick-enquiry-send');
+        var error = document.getElementById('quick-enquiry-error');
+        var done = document.getElementById('quick-enquiry-done');
+        var started = Date.now();
+        var announced = false;
+
+        // form_start once, the first time someone actually engages.
+        form.addEventListener('input', function () {{
+            if (announced) return;
+            announced = true;
+            if (typeof gtag === 'function') {{
+                gtag('event', 'form_start', {{ form_id: 'home_quick_enquiry' }});
+            }}
+        }}, {{ once: false }});
+
+        var fail = function (msg, field) {{
+            error.textContent = msg;
+            error.classList.remove('hidden');
+            if (field) field.focus();
+        }};
+
+        form.addEventListener('submit', function (ev) {{
+            ev.preventDefault();
+            error.classList.add('hidden');
+            var name = form.elements['name'];
+            var phone = form.elements['phone'];
+            if (!name.value.trim()) return fail('Please give us your name.', name);
+            // Enough digits to be a number someone can call back.
+            if ((phone.value.match(/[0-9]/g) || []).length < 9) {{
+                return fail('Please give a phone number we can call back on.', phone);
+            }}
+            if (form.elements['bot_trap'] && form.elements['bot_trap'].value !== '') return;
+            if (Date.now() - started < 3000) {{
+                return fail('That was very quick. Please take a moment and send again.');
+            }}
+
+            send.disabled = true;
+            send.innerHTML = 'Sending... <i class="fa-solid fa-spinner fa-spin text-[10px]"></i>';
+            fetch('{FORMSPREE}', {{
+                method: 'POST',
+                body: new FormData(form),
+                headers: {{ 'Accept': 'application/json' }}
+            }}).then(function (res) {{
+                if (!res.ok) throw new Error('rejected');
+                if (typeof gtag === 'function') {{
+                    gtag('event', 'generate_lead', {{ method: 'home_quick_form' }});
+                }}
+                form.reset();
+                send.disabled = true;
+                send.innerHTML = 'Enquiry sent';
+                done.textContent = 'Thank you. We will come back within one business day.';
+                done.classList.remove('hidden');
+            }}).catch(function () {{
+                send.disabled = false;
+                send.innerHTML = 'Send enquiry <i class="fa-solid fa-paper-plane text-[10px]"></i>';
+                fail('Sorry, that did not go through. Please try again, or email ' +
+                     '{EMAIL}.');
+            }});
+        }});
+    }})();
+    </script>"""
+
+
 # ----------------------------------------------------------------- driver
 
-RENDERERS = {"STATS": render_stats, "CLIENTS": render_clients,
-             "FLAGSHIP": render_flagship, "INSIGHTS": render_insights}
+RENDERERS = {"HERO_MOBILE": render_hero_mobile, "HERO_DESKTOP": render_hero_desktop,
+             "STATS": render_stats, "CLIENTS": render_clients, "SECTORS": render_sectors,
+             "FLAGSHIP": render_flagship, "INSIGHTS": render_insights,
+             "FORM": render_form}
 
 
 def build() -> None:
@@ -218,8 +443,9 @@ def build() -> None:
             missing.append(name)
             continue
         body = RENDERERS[name](d)
+        indent = " " * (src.index(start) - src.rfind("\n", 0, src.index(start)) - 1)
         src = re.sub(re.escape(start) + r".*?" + re.escape(end),
-                     lambda _m: start + body + "\n    " + end, src, flags=re.S)
+                     lambda _m: start + body + "\n" + indent + end, src, flags=re.S)
     if missing:
         raise SystemExit(f"index.html is missing markers for: {', '.join(missing)}")
     if src != original:
@@ -238,7 +464,9 @@ def check() -> None:
         present = start in src and end in src
         ok &= present
         print(f"  [{'ok ' if present else 'MISSING'}] marker {name}")
-    print(f"\n  {d['totals']['projects']} projects, {len(d['named_clients'])} named clients, "
+    t = d["totals"]
+    print(f"\n  {t['completed']} completed, {t['in_progress']} under way, "
+          f"{t['repeat_clients']} repeat clients, {len(d['named_clients'])} named clients, "
           f"{len(d['flagships'])} flagships, {len(latest_articles(2))} article(s) available")
     sys.exit(0 if ok else 1)
 
