@@ -423,7 +423,6 @@ HTML = f"""<!DOCTYPE html>
     <link rel="canonical" href="{BASE}/projects.html">
     {ANALYTICS}
 
-    <link rel="icon" href="https://wsrv.nl/?url=raw.githubusercontent.com/chrisnott-unicon/UniconLogo/main/UniconBlk.png&amp;w=64&amp;h=64&amp;fit=contain&amp;output=png">
     <meta property="og:title" content="Unicon Construction | Master Project Database">
     <meta property="og:description" content="{NDONE} projects delivered since 1991 — bulk water, heavy civils and turnkey construction across Southern Africa.">
     <meta property="og:image" content="https://raw.githubusercontent.com/chrisnott-unicon/bestphotos/main/unicon-construction-bridge-installation-crane-lift.jpg">

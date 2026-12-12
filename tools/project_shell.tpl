@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>@@TITLE@@</title>
-    <link rel="icon" href="https://wsrv.nl/?url=raw.githubusercontent.com/chrisnott-unicon/UniconLogo/main/UniconBlk.png&amp;w=64&amp;h=64&amp;fit=contain&amp;output=png">
     <link rel="canonical" href="@@URL@@">
     <meta name="description" content="@@DESC@@">
     <meta property="og:title" content="@@OGTITLE@@">

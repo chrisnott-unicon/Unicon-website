@@ -51,7 +51,8 @@ PALETTE = {
     "unicon-green-tint": "#edefed", "unicon-nav-hover": "#161a17",
     "unicon-border": "#e5e7eb", "unicon-line-dark": "#1f2937",
     "unicon-muted": "#4b5563", "unicon-subtle": "#6b7280",
-    "unicon-ochre": "#a35a1c", "unicon-ochre-tint": "#f6e9dc",
+    "unicon-ochre": "#a35a1c", "unicon-ochre-on-dark": "#d9924a",
+    "unicon-ochre-tint": "#f6e9dc",
     "unicon-annotation": "#8a4a14",
 }
 

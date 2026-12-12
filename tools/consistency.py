@@ -67,6 +67,8 @@ CUSTOM_CLASSES = {
     "bg-pattern", "bg-blueprint", "bg-blueprint-dark", "link-underline",
     "whatsapp-fab", "animate-fade-up", "timeline-line", "no-scrollbar",
     "hero-img", "hero-img-container", "text-outline",
+    "motif-chevron", "motif-chevron-dark", "motif-lozenge", "motif-lozenge-dark",
+    "motif-frieze", "motif-frieze-dark",
 }
 
 
@@ -179,8 +181,13 @@ def main() -> None:
             except Exception as e:
                 fails.append(f"{f}: invalid JSON-LD - {e}")
 
-        # links: absolute, and they must resolve to a file that exists
+        # Page links are absolute, so a GitHub Pages path is never ambiguous.
+        # An asset the site serves itself - the font, for one - is the opposite
+        # case: root-relative is correct there, because an absolute URL hard
+        # codes the domain and stops the page previewing locally.
         for h in re.findall(r'href="(/[^"/][^"]*)"', s):
+            if h.startswith("/assets/"):
+                continue
             fails.append(f"{f}: root-relative link {h} - use the absolute form")
         for m in re.finditer(r'href="' + re.escape(BASE) + r'/([^"#?]*)', s):
             p = m.group(1) or "index.html"
