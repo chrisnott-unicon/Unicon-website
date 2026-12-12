@@ -160,7 +160,7 @@ def card(a: dict) -> str:
                         <div class="absolute top-4 left-4 bg-unicon-green text-white text-[9px] font-bold uppercase tracking-widest px-3 py-1 shadow-md">{e(a['articleSection'])}</div>
                     </div>
                     <div class="p-8 flex flex-col flex-grow">
-                        <p class="text-[10px] text-gray-400 font-mono uppercase tracking-widest mb-3">
+                        <p class="text-[10px] text-unicon-subtle font-mono uppercase tracking-widest mb-3">
                             <time datetime="{e(a['datePublished'])}">{e(fmt_date(a['datePublished']))}</time>
                         </p>
                         <h3 class="text-2xl font-bold uppercase tracking-tight text-unicon-black mb-4 group-hover:text-unicon-green transition-colors">{e(a['headline'])}</h3>

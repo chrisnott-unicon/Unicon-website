@@ -340,11 +340,11 @@ def capacity(c, all_rows):
                     for r in all_rows if r["contract"])
     appt_html = "".join(f'<li class="flex justify-between gap-4 border-b border-gray-700 py-2.5">'
                         f'<span class="text-gray-300">{e(a)}</span>'
-                        f'<span class="font-mono text-unicon-green">{b}</span></li>'
+                        f'<span class="font-mono text-unicon-green-on-dark">{b}</span></li>'
                         for a, b in appt.most_common())
     form_html = "".join(f'<li class="flex justify-between gap-4 border-b border-gray-700 py-2.5">'
                         f'<span class="text-gray-300">{e(a)}</span>'
-                        f'<span class="font-mono text-unicon-green">{b}</span></li>'
+                        f'<span class="font-mono text-unicon-green-on-dark">{b}</span></li>'
                         for a, b in forms.most_common(4))
     return f'''    <section class="border-b border-unicon-border bg-white py-16 md:py-24">
         <div class="mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12">
@@ -471,14 +471,14 @@ def cta(c):
     return f'''    <section class="bg-unicon-green bg-blueprint-dark py-20 text-white">
         <div class="mx-auto flex max-w-[90rem] flex-col items-center justify-between gap-8 px-6 sm:px-8 md:flex-row lg:px-12">
             <div>
-                <h2 class="mb-2 text-2xl font-extrabold uppercase tracking-tight text-unicon-black sm:text-3xl">{h}</h2>
+                <h2 class="mb-2 text-2xl font-extrabold uppercase tracking-tight text-white sm:text-3xl">{h}</h2>
                 <p class="max-w-xl text-sm font-light text-white/90">{p}</p>
             </div>
             <div class="flex w-full flex-col gap-4 sm:flex-row md:w-auto">
                 <a href="{BASE}/contact.html" target="_top" class="whitespace-nowrap border border-unicon-black bg-unicon-black px-8 py-4 text-center text-xs font-bold uppercase tracking-widest text-white shadow-xl transition-all hover:bg-white hover:text-unicon-black">
                     <i class="fa-solid fa-paper-plane mr-2"></i>{b}
                 </a>
-                <a href="{BASE}/projects.html" target="_top" class="whitespace-nowrap border border-unicon-black px-8 py-4 text-center text-xs font-bold uppercase tracking-widest text-unicon-black transition-all hover:bg-unicon-black hover:text-white">
+                <a href="{BASE}/projects.html" target="_top" class="whitespace-nowrap border border-white px-8 py-4 text-center text-xs font-bold uppercase tracking-widest text-white transition-all hover:bg-white hover:text-unicon-black">
                     <i class="fa-solid fa-database mr-2"></i>Project Database
                 </a>
             </div>

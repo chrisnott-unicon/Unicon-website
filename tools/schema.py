@@ -59,6 +59,18 @@ AREA_SERVED_NODES = (
      {"@type": "AdministrativeArea", "name": "Eastern Cape"},
      {"@type": "Country", "name": "South Africa"}])
 
+# Where a service is offered, for the pages whose reach is not the default.
+# The company-level areaServed above stays South African and is backed by
+# projects in tools/projects.json. This one is an offer, not a record: there is
+# no completed project outside South Africa in the database, and the page it
+# belongs to says so in as many words. It is declared on that page alone so it
+# cannot blur the local signal on the rest of the site.
+SERVICE_AREAS = {
+    "locations/sadc-region.html": ["Zimbabwe", "Zambia", "Botswana", "Namibia", "Mozambique",
+                                   "Eswatini", "Lesotho", "Malawi", "Tanzania",
+                                   "Democratic Republic of the Congo", "South Africa"],
+}
+
 # Capability pages -> the service they describe.
 SERVICES = {
     "build/water-engineering.html": ("Bulk Water and Wastewater Construction", "water-engineering"),
@@ -76,6 +88,7 @@ SERVICES = {
     "design/constructability.html": ("BIM and Constructability Review", None),
     "manage/project-management.html": ("Construction Project Management", None),
     "manage/facility-management.html": ("Facility Management", None),
+    "locations/sadc-region.html": ("Cross-Border Construction in the SADC Region", None),
 }
 COLLECTIONS = {
     "projects/1990s-archive.html": "Projects delivered in the 1990s",
@@ -232,7 +245,9 @@ def blocks_for(page: str, s: str) -> list:
             "description": meta(s, "description"),
             "url": url(page),
             "provider": {"@id": ORG_ID},
-            "areaServed": [{"@type": "AdministrativeArea", "name": a} for a in AREA_SERVED],
+            "areaServed": [{"@type": "Country", "name": a}
+                           for a in SERVICE_AREAS[page]] if page in SERVICE_AREAS else
+                          [{"@type": "AdministrativeArea", "name": a} for a in AREA_SERVED],
         }
         cat = offer_catalog(slug) if slug else None
         if cat:

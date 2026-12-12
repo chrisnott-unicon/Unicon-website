@@ -36,6 +36,7 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import projects_page as pp  # noqa: E402  (reuses its title fixes, sector rules and privacy rules)
+import theme  # noqa: E402  (owns the Tailwind theme block)
 
 BASE = "https://www.uniconsa.co.za"
 DATA = os.path.join(ROOT, "tools", "location_pages.json")
@@ -182,7 +183,7 @@ def group(slug: str, g: dict, rows: dict, cases: dict, all_content: dict) -> str
     grid = (f'\n                <ul class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">\n' + "\n".join(items) +
             "\n                </ul>") if items else ""
     n_items = len(items) + len(g.get("private_residential", []))
-    count = f'<span class="ml-3 font-mono text-[10px] font-normal tracking-widest text-gray-400">{n_items} PROJECTS</span>' if n_items else ""
+    count = f'<span class="ml-3 font-mono text-[10px] font-normal tracking-widest text-unicon-muted">{n_items} PROJECTS</span>' if n_items else ""
     return f'''            <div class="mb-14">
                 <h3 class="text-xl font-extrabold uppercase tracking-tight sm:text-2xl">{e(g["heading"])}{count}</h3>
                 {note}{link}{grid}{extra}
@@ -282,6 +283,7 @@ def render(slug: str, c: dict, rows: dict, cases: dict, all_content: dict, old: 
         "@@TITLE@@": e(c["title"]), "@@OGTITLE@@": e(c["title"]), "@@DESC@@": e(c["description"]),
         "@@URL@@": url(slug), "@@OGIMG@@": e(ogimg), "@@WAMSG@@": quote(c["wa"], safe=""),
         "@@SCHEMA@@": keep(old, SCHEMA_START, SCHEMA_END, SCHEMA_START + "\n    " + SCHEMA_END),
+        "@@THEME@@": theme.BLOCK,
         "@@NAV@@": keep(old, NAV_START, NAV_END, NAV_START + "\n    " + NAV_END),
         "@@FOOTER@@": keep(old, FOOT_START, FOOT_END, FOOT_START + "\n    " + FOOT_END),
         "@@TRACKING@@": keep(old, TRACK_START, TRACK_END, TRACK_START + "\n    " + TRACK_END),

@@ -44,6 +44,20 @@ REQUIRED = {
     # presence is asserted here.
     r"<!-- CHROME:TRACKING:START": "contact_click tracking block",
     r"'contact_click'": "contact_click event",
+    # Every page used to carry its own copy of the Tailwind config and the
+    # copies had drifted, so a design token existed on some pages and not
+    # others. tools/theme.py owns the one copy.
+    r"<!-- THEME:START": "design token block",
+    r"'green-on-dark': '#7f9c87'": "green-on-dark token",
+}
+
+
+# Hand-written classes, as opposed to Tailwind utilities. tools/theme.py owns
+# the first four; the rest belong to the page that uses them.
+CUSTOM_CLASSES = {
+    "bg-pattern", "bg-blueprint", "bg-blueprint-dark", "link-underline",
+    "whatsapp-fab", "animate-fade-up", "timeline-line", "no-scrollbar",
+    "hero-img", "hero-img-container", "text-outline",
 }
 
 
@@ -132,6 +146,24 @@ def main() -> None:
         if re.search(r'<script async src="https://www\.googletagmanager\.com/gtag/js', s):
             fails.append(f"{f}: loads gtag.js directly - GA must go through the "
                          f"interaction gate in tools/chrome.py")
+
+        # A second config would silently win or lose depending on load order,
+        # and either way the page stops matching the design system.
+        if len(re.findall(r"tailwind\.config", s)) != 1:
+            fails.append(f"{f}: {len(re.findall(r'tailwind.config', s))} Tailwind configs - "
+                         f"the only one belongs to tools/theme.py")
+
+        # A class with no rule behind it fails silently: the footer put
+        # .link-underline on 23 pages that had no rule for it, so the hover
+        # drew nothing and nobody noticed. Tailwind utilities are not checked
+        # here, only the hand-written ones.
+        styles = " ".join(re.findall(r"<style>(.*?)</style>", s, re.S))
+        defined = set(re.findall(r"\.([a-zA-Z][\w-]*)", styles))
+        used = set()
+        for attr in re.findall(r'class="([^"]*)"', s):
+            used |= {c.split(":")[-1] for c in attr.split()}
+        for name in sorted(CUSTOM_CLASSES & used - defined):
+            fails.append(f"{f}: uses .{name} but no stylesheet on the page defines it")
 
         for pat, name in REQUIRED.items():
             n = len(re.findall(pat, s))

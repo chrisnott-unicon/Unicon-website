@@ -66,7 +66,7 @@ def render_stats(d: dict) -> str:
         <div class="max-w-[90rem] mx-auto px-6 sm:px-8 lg:px-12">
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-px bg-unicon-border">{tiles}
             </div>
-            <p class="py-4 text-center text-[10px] font-mono uppercase tracking-widest text-gray-500">
+            <p class="py-4 text-center text-[10px] font-mono uppercase tracking-widest text-unicon-muted">
                 Every project since {t['first_year']} is listed in our
                 <a href="{BASE}/projects.html" target="_top" class="text-unicon-green hover:underline underline-offset-4">public project database</a>
             </p>
@@ -127,7 +127,7 @@ def render_flagship(d: dict) -> str:
                         <span class="absolute left-4 top-4 bg-unicon-green px-3 py-1 text-[9px] font-bold uppercase tracking-widest text-white shadow-md">{e(f['sector'])}</span>
                     </div>
                     <div class="p-6 md:p-8">
-                        <p class="text-[10px] font-mono uppercase tracking-widest text-gray-400">{f['year']} · {e(f['client'])}</p>
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-unicon-subtle">{f['year']} · {e(f['client'])}</p>
                         <h3 class="mt-2 text-xl font-bold uppercase tracking-tight text-unicon-black">{e(f['name'])}</h3>
                         <p class="mt-3 text-sm font-light leading-relaxed text-gray-600">{e(f['detail'])}</p>
                         {f'<a href="{BASE}/projects/{f["page"]}.html" target="_top" class="mt-4 inline-block text-[10px] font-bold uppercase tracking-widest text-unicon-green hover:text-unicon-black transition-colors">View project <i class="fa-solid fa-arrow-right ml-1"></i></a>' if f.get('page') else ''}
@@ -178,7 +178,7 @@ def render_insights(d: dict) -> str:
             when = ""
         cards.append(f"""
                 <a href="{e(a['link'])}" target="_top" class="group block border border-unicon-border bg-white p-8 transition-colors hover:border-unicon-green">
-                    <p class="text-[10px] font-mono uppercase tracking-widest text-gray-400">{e(a['cat'])}{' · ' + e(when) if when else ''}</p>
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-unicon-subtle">{e(a['cat'])}{' · ' + e(when) if when else ''}</p>
                     <h3 class="mt-3 text-xl font-bold uppercase tracking-tight text-unicon-black group-hover:text-unicon-green transition-colors">{e(a['title'])}</h3>
                     <p class="mt-3 text-sm font-light leading-relaxed text-gray-600">{e(a['desc'][:180])}{'…' if len(a['desc']) > 180 else ''}</p>
                     <span class="mt-6 inline-block text-[10px] font-bold uppercase tracking-widest text-unicon-green">Read the report <i class="fa-solid fa-arrow-right ml-1"></i></span>

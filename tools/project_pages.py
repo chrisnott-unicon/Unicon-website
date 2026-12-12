@@ -36,6 +36,9 @@ from datetime import date
 from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import theme  # noqa: E402  (owns the Tailwind theme block)
+
 BASE = "https://www.uniconsa.co.za"
 DATA = os.path.join(ROOT, "tools", "project_pages.json")
 SHELL = os.path.join(ROOT, "tools", "project_shell.tpl")
@@ -355,14 +358,14 @@ def cta():
     return f'''    <section class="bg-unicon-green bg-blueprint-dark py-20 text-white">
         <div class="mx-auto flex max-w-[90rem] flex-col items-center justify-between gap-8 px-6 sm:px-8 md:flex-row lg:px-12">
             <div>
-                <h2 class="mb-2 text-2xl font-extrabold uppercase tracking-tight text-unicon-black sm:text-3xl">Invite Unicon To Tender</h2>
+                <h2 class="mb-2 text-2xl font-extrabold uppercase tracking-tight text-white sm:text-3xl">Invite Unicon To Tender</h2>
                 <p class="max-w-xl text-sm font-light text-white/90">Send us the drawings or the scope. Whether the appointment is a full contract, construction management or turnkey, we will come back with the engineer who would run the job.</p>
             </div>
             <div class="flex w-full flex-col gap-4 sm:flex-row md:w-auto">
                 <a href="{BASE}/contact.html" target="_top" class="whitespace-nowrap border border-unicon-black bg-unicon-black px-8 py-4 text-center text-xs font-bold uppercase tracking-widest text-white shadow-xl transition-all hover:bg-white hover:text-unicon-black">
                     <i class="fa-solid fa-paper-plane mr-2"></i>Send A Tender Invitation
                 </a>
-                <a href="{BASE}/projects.html" target="_top" class="whitespace-nowrap border border-unicon-black px-8 py-4 text-center text-xs font-bold uppercase tracking-widest text-unicon-black transition-all hover:bg-unicon-black hover:text-white">
+                <a href="{BASE}/projects.html" target="_top" class="whitespace-nowrap border border-white px-8 py-4 text-center text-xs font-bold uppercase tracking-widest text-white transition-all hover:bg-white hover:text-unicon-black">
                     <i class="fa-solid fa-database mr-2"></i>Project Database
                 </a>
             </div>
@@ -389,6 +392,7 @@ def render(slug, c, r, everything, old: str) -> str:
         "@@TITLE@@": e(c["title"]), "@@OGTITLE@@": e(c["title"]), "@@DESC@@": e(c["description"]),
         "@@URL@@": url(slug), "@@OGIMG@@": e(ogimg), "@@WAMSG@@": quote(c["wa"], safe=""),
         "@@SCHEMA@@": keep(old, SCHEMA_START, SCHEMA_END, SCHEMA_START + "\n    " + SCHEMA_END),
+        "@@THEME@@": theme.BLOCK,
         "@@NAV@@": keep(old, NAV_START, NAV_END, NAV_START + "\n    " + NAV_END),
         "@@FOOTER@@": keep(old, FOOT_START, FOOT_END, FOOT_START + "\n    " + FOOT_END),
         # contact_click is a GA4 key event; chrome.py owns the block and fills
