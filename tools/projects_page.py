@@ -409,7 +409,7 @@ TRACKING = chrome.TRACK_START + "\n" + chrome.tracking() + "\n    " + chrome.TRA
 ENQUIRY = chrome.ENQ_START + "\n" + chrome.enquiry("projects.html") + "\n    " + chrome.ENQ_END
 # GA and the Tag Manager container are both held behind the interaction gate.
 ANALYTICS = chrome.GA_START + "\n" + chrome.analytics("projects.html") + "\n    " + chrome.GA_END
-CONSENT = chrome.CONSENT_START + "\n    " + chrome.CONSENT_END
+CONSENT = chrome.CONSENT_START + "\n" + chrome.consent("projects.html") + "\n    " + chrome.CONSENT_END
 
 HTML = f"""<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">

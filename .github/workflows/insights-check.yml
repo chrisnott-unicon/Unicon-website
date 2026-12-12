@@ -8,8 +8,10 @@ name: Insights check
 #      until it has been reviewed and approved. This is what makes it safe
 #      for a real person's name to appear on the work.
 #
-# It also fails if the generated index or feed are out of date, so the
-# committed output always matches the articles.
+# It also fails if any generated output is out of date, so what is committed
+# always matches the project database, the design tokens and the articles,
+# and it runs the two Node tests that exercise the consent gate and the
+# enquiry form in a stub DOM.
 
 on:
   pull_request:
@@ -49,6 +51,9 @@ jobs:
       - name: Validate job openings
         run: python3 tools/careers.py check
 
+      - name: Regenerate the derived project figures
+        run: python3 tools/portfolio.py build
+
       - name: Regenerate the generated pages
         run: |
           python3 tools/projects_page.py
@@ -65,8 +70,14 @@ jobs:
             exit 1
           fi
 
+      - name: Check every project count still matches the database
+        run: python3 tools/portfolio.py check
+
       - name: Check the shared navigation and footer have not drifted
         run: python3 tools/chrome.py check
+
+      - name: Check the design tokens have not drifted
+        run: python3 tools/theme.py check
 
       - name: Check the Build capability pages match the project database
         run: python3 tools/build_pages.py check
@@ -85,6 +96,20 @@ jobs:
 
       - name: Check the sitemap has not drifted
         run: python3 tools/sitemap.py check
+
+      - name: Check every text node still meets WCAG AA
+        run: python3 tools/contrast.py check
+
+      - name: Check the prose is South African English
+        run: python3 tools/english.py check
+
+      # Nothing in the markup can tell you whether a request was made, so the
+      # consent gate and the enquiry form are exercised in a stub DOM.
+      - name: Check analytics stays off until a visitor consents
+        run: node tools/consent.test.mjs
+
+      - name: Check the home page enquiry form
+        run: node tools/enquiry.test.mjs
 
       - name: Check XML is well formed
         run: |
