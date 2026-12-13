@@ -24,6 +24,8 @@ import sys
 from datetime import datetime, timezone, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import company  # noqa: E402  (the public brand name)
 ARTICLE_DIR = os.path.join(ROOT, "communications", "insights")
 INDEX = os.path.join(ROOT, "communications", "insights.html")
 FEED = os.path.join(ARTICLE_DIR, "feed.xml")
@@ -203,12 +205,12 @@ def build_feed(items: list[dict]) -> bool:
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Unicon Construction — Insights</title>
+    <title>{company.BRAND} — Insights</title>
     <link>{BASE}/communications/insights.html</link>
     <atom:link href="{BASE}/communications/insights/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Field reports and engineering commentary from Unicon Construction — bulk water, heavy civils and turnkey infrastructure in Southern Africa.</description>
+    <description>Field reports and engineering commentary from {company.BRAND} — bulk water, heavy civils and turnkey infrastructure in Southern Africa.</description>
     <language>en-ZA</language>
-    <copyright>Unicon Construction SA</copyright>
+    <copyright>{company.LEGAL_NAME}</copyright>
     <lastBuildDate>{now}</lastBuildDate>{entries}
   </channel>
 </rss>

@@ -24,10 +24,28 @@ Usage:
 from __future__ import annotations
 
 # ---------------------------------------------------------------- identity
-# The registered entity, as it should appear in a legal line or on a contract.
+# Two different things, and they part company in 2027.
+#
+# BRAND is what the public calls us and what the site says in running text,
+# in a page title and in alt text. The Unicon Africa design system makes
+# Unicon Africa the group's public identity from 2027, and the word
+# Construction falls out of the wordmark then.
+#
+# LEGAL_NAME is the entity that signs a contract. It does not change with the
+# brand: the same design system says Unicon Construction KZN (Pty) Ltd and
+# Unicon Construction SA (Pty) Ltd carry on contracting South African work.
+# So from 2027 the site reads Unicon Africa and still contracts as the
+# company below.
+#
+# tools/brand.py does the changeover: it knows which occurrences are the
+# brand and which are the entity, a social handle or a file name, and it
+# refuses to touch the second kind. Run `python3 tools/brand.py check` to see
+# the inventory before anything moves.
+BRAND = "Unicon Construction"
 LEGAL_NAME = "Unicon Construction SA (Pty) Ltd"
-# What the company is called in running text and in the Google listing.
-NAME = "Unicon Construction"
+
+# Kept as the old name for the generators that already import it.
+NAME = BRAND
 
 # ----------------------------------------------------------------- address
 # Split where it breaks for reading. STREET_FULL rejoins them for the

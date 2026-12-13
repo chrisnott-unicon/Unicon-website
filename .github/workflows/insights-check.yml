@@ -103,6 +103,13 @@ jobs:
       - name: Check the prose is South African English
         run: python3 tools/english.py check
 
+      # The public brand becomes Unicon Africa in 2027 while the contracting
+      # entity does not, so this fails on a spelling of the name that the
+      # changeover would miss, and on a claim that the new brand dates from
+      # 1991 once that changeover has happened.
+      - name: Check the brand name is classifiable
+        run: python3 tools/brand.py check
+
       # Nothing in the markup can tell you whether a request was made, so the
       # consent gate and the enquiry form are exercised in a stub DOM.
       - name: Check analytics stays off until a visitor consents

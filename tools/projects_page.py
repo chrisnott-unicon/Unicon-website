@@ -9,9 +9,11 @@ changes.
 Usage:
     python3 tools/projects_page.py
 """
-import json, os, re
+import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import company  # noqa: E402  (the public brand name)
 
 def _load():
     """Adapt the sanitised record shape to the column names used below."""
@@ -385,7 +387,7 @@ gal = "".join(f"""
             </button>""" for rp, pt, t, cap in GALLERY)
 
 ld = {"@context":"https://schema.org","@type":"CollectionPage",
-      "name":"Unicon Construction — Master Project Database",
+      "name":f"{company.BRAND} — Master Project Database",
       "url":f"{BASE}/projects.html",
       "description":f"{len(recs)} completed and in-progress projects delivered by Unicon Construction since 1991.",
       "hasPart":[{"@type":"CreativeWork","name":r["name"],"about":r["sector"],
@@ -423,7 +425,7 @@ HTML = f"""<!DOCTYPE html>
     <link rel="canonical" href="{BASE}/projects.html">
     {ANALYTICS}
 
-    <meta property="og:title" content="Unicon Construction | Master Project Database">
+    <meta property="og:title" content="{company.BRAND} | Master Project Database">
     <meta property="og:description" content="{NDONE} projects delivered since 1991 — bulk water, heavy civils and turnkey construction across Southern Africa.">
     <meta property="og:image" content="https://raw.githubusercontent.com/chrisnott-unicon/bestphotos/main/unicon-construction-bridge-installation-crane-lift.jpg">
     <meta property="og:url" content="{BASE}/projects.html">

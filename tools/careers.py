@@ -21,6 +21,8 @@ import sys
 from datetime import date, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import company  # noqa: E402  (the public brand name)
 DATA = os.path.join(ROOT, "tools", "careers.json")
 PAGE = os.path.join(ROOT, "contact", "join-unicon.html")
 BASE = "https://www.uniconsa.co.za"
@@ -154,11 +156,11 @@ def schema_html(items: list[dict]) -> str:
             "@type": "JobPosting",
             "title": o["title"],
             "description": o["summary"],
-            "identifier": {"@type": "PropertyValue", "name": "Unicon Construction", "value": o["id"]},
+            "identifier": {"@type": "PropertyValue", "name": company.BRAND, "value": o["id"]},
             "datePosted": o["posted"],
             "employmentType": o["type"],
             "hiringOrganization": {
-                "@type": "Organization", "name": "Unicon Construction", "sameAs": BASE + "/",
+                "@type": "Organization", "name": company.BRAND, "sameAs": BASE + "/",
                 "logo": "https://www.uniconsa.co.za/assets/logo/unicon-black.png"},
             "jobLocation": {"@type": "Place", "address": {
                 "@type": "PostalAddress", "addressLocality": o["location"],
