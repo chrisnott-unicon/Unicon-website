@@ -42,6 +42,11 @@ from __future__ import annotations
 # refuses to touch the second kind. Run `python3 tools/brand.py check` to see
 # the inventory before anything moves.
 BRAND = "Unicon Africa"
+# The name before the changeover. tools/brand.py treats it as the brand too,
+# so a leftover is found and moved rather than sitting there looking
+# deliberate - which is what happened to every article's JSON-LD, in the one
+# place a search engine reads.
+BRAND_PREVIOUS = "Unicon Construction"
 LEGAL_NAME = "Unicon Construction SA (Pty) Ltd"
 
 # Kept as the old name for the generators that already import it.

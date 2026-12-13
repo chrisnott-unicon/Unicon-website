@@ -28,6 +28,17 @@ from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_TAGS = {"script", "style", "noscript", "template"}
+
+# JSON-LD lives in a <script>, so skipping script tags hid it from both this
+# and tools/brand.py - which is how the brand changeover left every article's
+# author and publisher reading the old name, in the one place Google reads.
+# These keys hold prose. @type, @context, @id, url, sameAs and the image keys
+# deliberately do not: "Organization" is a schema type, not a word to respell.
+LD_PROSE_KEYS = {"name", "alternateName", "legalName", "description",
+                 "headline", "imageAlt", "caption", "text", "articleBody",
+                 "jobTitle", "knowsAbout", "slogan"}
+LD_BLOCK = re.compile(r'<script[^>]+type="application/ld\+json"[^>]*>(.*?)</script>', re.S)
+LD_PAIR = re.compile(r'"(' + "|".join(sorted(LD_PROSE_KEYS)) + r')"\s*:\s*"((?:[^"\\]|\\.)*)"')
 # Attributes whose value a reader or a screen reader actually hears.
 SPOKEN_ATTRS = {"alt", "aria-label", "title", "content"}
 
@@ -46,6 +57,10 @@ RULES: list[tuple[str, str]] = [
     (r"\b([Mm])inimiz(e|es|ed|ing)\b", r"\1inimis\2"),
     (r"\b([Rr])ealiz(e|es|ed|ing|ation)\b", r"\1ealis\2"),
     (r"\b([Mm])oderniz(e|es|ed|ing|ation)\b", r"\1odernis\2"),
+    (r"\b([Vv])isualiz(e|es|ed|ing|ation)\b", r"\1isualis\2"),
+    (r"\b([Ss])tandardiz(e|es|ed|ing|ation)\b", r"\1tandardis\2"),
+    (r"\b([Cc])ustomiz(e|es|ed|ing|ation)\b", r"\1ustomis\2"),
+    (r"\b([Ee])mphasiz(e|es|ed|ing)\b", r"\1mphasis\2"),
     (r"\b([Aa])naliz(e|es|ed|ing)\b", r"\1nalys\2"),
     (r"\b([Ll])iter(s?)\b", r"\1itre\2"),
     (r"\b([Cc])enter(s?)\b", r"\1entre\2"),
@@ -81,6 +96,8 @@ class Prose(HTMLParser):
             running += len(line) + 1
             self._starts.append(running)
         self.feed(text)
+        self.spans.extend(ld_spans(text))
+        self.spans.sort()
 
     def _at(self) -> int:
         line, col = self.getpos()
@@ -118,6 +135,16 @@ class Prose(HTMLParser):
             return
         at = self._at()
         self.spans.append((at, at + len(data)))
+
+
+def ld_spans(text: str) -> list[tuple[int, int]]:
+    """The prose values inside every JSON-LD block, as (start, end)."""
+    out = []
+    for block in LD_BLOCK.finditer(text):
+        base = block.start(1)
+        for pair in LD_PAIR.finditer(block.group(1)):
+            out.append((base + pair.start(2), base + pair.end(2)))
+    return out
 
 
 def pages() -> list[str]:
