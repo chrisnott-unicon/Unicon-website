@@ -113,16 +113,21 @@ FOUNDING = re.compile(r"\b(?:since\s+)?(?:est\.?\s*)?19\d\d\b|\bEst\.", re.IGNOR
 
 
 def founding_claims() -> list[tuple[str, str]]:
-    """Brand mentions sitting next to a founding year."""
+    """Brand mentions that share a sentence with a founding year."""
     out = []
     for path in pages():
-        text, found = scan(path, True)
-        for a, b, kind in found:
+        full = os.path.join(ROOT, path)
+        text = open(full, encoding="utf-8").read()
+        spans = english.Prose(text).spans
+        for a, b, kind in classify(text, spans):
             if kind != "brand":
                 continue
-            window = text[max(0, a - 90):b + 90]
-            if FOUNDING.search(window):
-                out.append((path, re.sub(r"\s+", " ", window).strip()[:120]))
+            here = next(((x, y) for x, y in spans if x <= a and b <= y), None)
+            if here is None:
+                continue
+            phrase = text[here[0]:here[1]]
+            if FOUNDING.search(phrase):
+                out.append((path, re.sub(r"\s+", " ", phrase).strip()[:120]))
     return out
 
 
