@@ -99,7 +99,7 @@ COLLECTIONS = {
     "projects/2000s-archive.html": "Projects delivered in the 2000s",
     "projects/2010s-archive.html": "Projects delivered in the 2010s",
     "projects/2020s-&-active-projects.html": "Projects delivered since 2020 and currently active",
-    "projects/photo-gallery.html": "Photographs from Unicon construction sites",
+    "projects/photo-gallery.html": "Photographs from Unicon's construction sites",
     "communications/insights.html": "Insights and industry commentary from Unicon Construction",
 }
 ABOUT = {
