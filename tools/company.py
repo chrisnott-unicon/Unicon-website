@@ -41,11 +41,18 @@ from __future__ import annotations
 # brand and which are the entity, a social handle or a file name, and it
 # refuses to touch the second kind. Run `python3 tools/brand.py check` to see
 # the inventory before anything moves.
-BRAND = "Unicon Construction"
+BRAND = "Unicon Africa"
 LEGAL_NAME = "Unicon Construction SA (Pty) Ltd"
 
 # Kept as the old name for the generators that already import it.
 NAME = BRAND
+
+# The lockup is the mark and then the word AFRICA beside it. MARK_ALT is what
+# the image itself says, and the visible word finishes the brand, so a screen
+# reader hears the name once rather than "Unicon Africa Africa". It is also
+# the part that survives the wordmark being redrawn without "Construction".
+MARK_ALT = "Unicon"
+LOCKUP_WORD = BRAND[len(MARK_ALT):].strip() or ""
 
 # ----------------------------------------------------------------- address
 # Split where it breaks for reading. STREET_FULL rejoins them for the
