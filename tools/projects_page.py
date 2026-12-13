@@ -389,7 +389,7 @@ gal = "".join(f"""
 ld = {"@context":"https://schema.org","@type":"CollectionPage",
       "name":f"{company.BRAND} — Master Project Database",
       "url":f"{BASE}/projects.html",
-      "description":f"{len(recs)} completed and in-progress projects delivered by Unicon Construction since 1991.",
+      "description":f"{len(recs)} completed and in-progress projects delivered by Unicon Africa since 1991.",
       "hasPart":[{"@type":"CreativeWork","name":r["name"],"about":r["sector"],
                   "dateCreated":str(r["year"])} for r in recs]}
 
@@ -421,7 +421,7 @@ HTML = f"""<!DOCTYPE html>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Project Database | {len(recs)} Civil &amp; Water Projects | Unicon</title>
     <meta name="description" content="Every Unicon project since 1991: post-tensioned reservoirs, water treatment works, provincial bridges and turnkey builds. Search {len(recs)} records by discipline.">
-    <meta name="keywords" content="Unicon Construction Projects, Bulk Water Reservoirs, Post-Tensioned Reservoir, Water Treatment Works, Bridge Construction, Retail Centre Construction, South Africa, KwaZulu-Natal, UGU District Municipality, Umgeni Water">
+    <meta name="keywords" content="Unicon Africa Projects, Bulk Water Reservoirs, Post-Tensioned Reservoir, Water Treatment Works, Bridge Construction, Retail Centre Construction, South Africa, KwaZulu-Natal, UGU District Municipality, Umgeni Water">
     <link rel="canonical" href="{BASE}/projects.html">
     {ANALYTICS}
 
