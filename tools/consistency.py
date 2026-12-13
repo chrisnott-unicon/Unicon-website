@@ -247,6 +247,19 @@ def main() -> None:
                     fails.append(f"{f}: the JSON-LD description and the meta description "
                                  f"have drifted apart")
 
+        # A share card is the first thing anyone sees of a link, and two ways
+        # of getting it wrong are silent: a raw space, which some platforms
+        # will not fetch at all, and the wordmark, which is 591x194 and
+        # transparent and so letterboxes or renders on an unpredictable
+        # ground everywhere it is posted.
+        og = re.search(r'<meta property="og:image" content="([^"]*)"', s)
+        if og:
+            if " " in og.group(1):
+                fails.append(f"{f}: the og:image URL has a raw space - encode it as %20")
+            if "/assets/logo/" in og.group(1):
+                fails.append(f"{f}: the og:image is the wordmark - a share card needs a "
+                             f"photograph, not a transparent 591x194 logo")
+
         # The address lived in the footer, the contact page and two places in
         # the structured data. tools/company.py holds it now, and the office
         # may move, so a fifth copy must not creep back in.
