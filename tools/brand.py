@@ -47,7 +47,11 @@ PROTECTED = [
     ("file", re.compile(r"Unicon[ _-]?Construction[^\"'<>]*?\.(?:jpe?g|png|webp|svg)",
                         re.IGNORECASE)),
 ]
-BRAND = re.compile(re.escape(company.BRAND) + r"\b")
+# Both the current name and the one before it: after a changeover a leftover
+# of the old name is still the brand, and still has to move.
+_NAMES = [company.BRAND] + ([company.BRAND_PREVIOUS]
+                            if getattr(company, "BRAND_PREVIOUS", "") else [])
+BRAND = re.compile("|".join(re.escape(n) for n in _NAMES) + r"\b")
 # A spelling that is neither the brand nor anything protected: someone typed
 # it by hand and it will be missed by the changeover.
 STRAY = re.compile(r"\bUNICON CONSTRUCTION\b"

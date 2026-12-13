@@ -389,7 +389,7 @@ gal = "".join(f"""
 ld = {"@context":"https://schema.org","@type":"CollectionPage",
       "name":f"{company.BRAND} — Master Project Database",
       "url":f"{BASE}/projects.html",
-      "description":f"{len(recs)} completed and in-progress projects delivered by Unicon Africa since 1991.",
+      "description":f"{len(recs)} completed and in-progress projects delivered by Unicon since 1991.",
       "hasPart":[{"@type":"CreativeWork","name":r["name"],"about":r["sector"],
                   "dateCreated":str(r["year"])} for r in recs]}
 
