@@ -64,7 +64,7 @@ BODY_END = "<!-- LOCATION:BODY:END -->"
 # A photograph taken on a project the page is about.
 IMAGES = {
     "pietermaritzburg-midlands": ("bestphotos",
-        "construction-site-crane-building-scaffolding-Pietermaritzburg-Invesco Centre.JPG",
+        "construction-site-crane-building-scaffolding-Pietermaritzburg-Invesco%20Centre.JPG",
         "Tower crane and scaffolding over the Invesco Centre construction site, Pietermaritzburg"),
     "kwazulu-natal": ("bestphotos",
         "Rural_Bridge_Over_Brown_River_Umkomazi_Rolling_Hills_South_Africa.jpg",
