@@ -1,0 +1,407 @@
+{
+  "_comment": [
+    "The Rural Solutions product range, 52 products in three families.",
+    "Imported from the Unicon Africa design system's Icons card (13 Dec 2026);",
+    "slug, family, name and covers are its words, and tools/products.py fails",
+    "if a product here has no icon copied into assets/icons/rural-solutions.",
+    "state is 'coming-soon' on every product. Nothing here has been delivered",
+    "as a packaged product, so no page may say or imply that it has. When one",
+    "opens, change its state to 'standard' and give it a page of its own."
+  ],
+  "launch": "2027",
+  "families": [
+    {
+      "slug": "community",
+      "name": "Community",
+      "title": "Community",
+      "lead": "The buildings a district is judged by: clinics and hospitals, schools and colleges, halls, housing, stations and the trading space around them.",
+      "photo": "commercial-frame-steel-roof",
+      "photo_alt": "A steel roof structure going up over a commercial frame on a Unicon site",
+      "meta": "The Rural Solutions community range: 15 products covering clinics, hospitals, schools, halls, housing and the trading space around them. Opening 2027."
+    },
+    {
+      "slug": "infrastructure",
+      "name": "Infrastructure",
+      "title": "Infrastructure",
+      "lead": "Water from the source to the standpipe, the works that treat what comes back, and the roads, bridges, drainage and power that reach a rural site.",
+      "photo": "reservoir-dome-roof-formwork",
+      "photo_alt": "Formwork set for the dome roof of a concrete reservoir",
+      "meta": "The Rural Solutions infrastructure range: 19 products covering water, sanitation, roads, bridges, drainage, solar and fencing. Opening 2027."
+    },
+    {
+      "slug": "agri-engineering",
+      "name": "Agri-engineering",
+      "title": "Agri-engineering",
+      "lead": "Buildings and plant for farming and food: dairy and livestock, processing and cold chain, storage, sheds and workshops.",
+      "photo": "centre-pivot-irrigation",
+      "photo_alt": "A centre pivot irrigating a field",
+      "meta": "The Rural Solutions agri-engineering range: 18 products covering dairy, livestock, processing, cold chain, storage and sheds. Opening 2027."
+    }
+  ],
+  "products": [
+    {
+      "slug": "clinics",
+      "family": "community",
+      "name": "Clinics",
+      "covers": "Clinics, maternity wards, medical suites",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "hospitals",
+      "family": "community",
+      "name": "Hospitals",
+      "covers": "District hospitals, wards, theatres",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "schools",
+      "family": "community",
+      "name": "Schools",
+      "covers": "Classrooms, labs, media centres, halls",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "colleges-and-universities",
+      "family": "community",
+      "name": "Colleges & universities",
+      "covers": "TVET colleges, student centres, auditoria",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "ecd-centres",
+      "family": "community",
+      "name": "ECD centres",
+      "covers": "Early childhood centres and play areas",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "police-stations",
+      "family": "community",
+      "name": "Police stations",
+      "covers": "Stations, holding cells, quarters",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "courts-and-offices",
+      "family": "community",
+      "name": "Courts & offices",
+      "covers": "Courts and government offices",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "community-halls",
+      "family": "community",
+      "name": "Community halls",
+      "covers": "Halls and multipurpose centres",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "community-housing",
+      "family": "community",
+      "name": "Community housing",
+      "covers": "Subsidy housing schemes and rectification",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "staff-housing",
+      "family": "community",
+      "name": "Staff housing",
+      "covers": "Staff and worker housing",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "sport-facilities",
+      "family": "community",
+      "name": "Sport facilities",
+      "covers": "Fields, courts and change rooms",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "markets",
+      "family": "community",
+      "name": "Markets",
+      "covers": "Trading stalls and taxi ranks",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "retail-centres",
+      "family": "community",
+      "name": "Retail centres",
+      "covers": "Rural malls, shops, tenant fit-outs",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "fuel-stations",
+      "family": "community",
+      "name": "Fuel stations",
+      "covers": "Forecourts, canopies, convenience stores",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "hospitality",
+      "family": "community",
+      "name": "Hospitality",
+      "covers": "Lodges, restaurants, conference, dining",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "reservoirs",
+      "family": "infrastructure",
+      "name": "Reservoirs",
+      "covers": "Concrete and post-tensioned reservoirs, tanks",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "reticulation-and-standpipes",
+      "family": "infrastructure",
+      "name": "Reticulation & standpipes",
+      "covers": "Village reticulation, standpipes, BPTs",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "bulk-pipelines",
+      "family": "infrastructure",
+      "name": "Bulk pipelines",
+      "covers": "Bulk gravity and rising mains, chambers",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "pump-stations",
+      "family": "infrastructure",
+      "name": "Pump stations",
+      "covers": "Water and sewer pump stations",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "abstraction-works",
+      "family": "infrastructure",
+      "name": "Abstraction works",
+      "covers": "River intakes, low-lift pump stations",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "boreholes",
+      "family": "infrastructure",
+      "name": "Boreholes",
+      "covers": "Boreholes, pump houses, rising mains",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "water-treatment",
+      "family": "infrastructure",
+      "name": "Water treatment",
+      "covers": "Clarifiers, filters, package plants",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "sanitation",
+      "family": "infrastructure",
+      "name": "Sanitation",
+      "covers": "Ablutions, VIPs, septic systems",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "wastewater-and-effluent",
+      "family": "infrastructure",
+      "name": "Wastewater & effluent",
+      "covers": "Treatment works, aeration, ponds",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "canals-and-drainage",
+      "family": "infrastructure",
+      "name": "Canals & drainage",
+      "covers": "Lined canals and farmland drainage",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "irrigation",
+      "family": "infrastructure",
+      "name": "Irrigation",
+      "covers": "Pivots, canals, pump stations",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "dams-and-liners",
+      "family": "infrastructure",
+      "name": "Dams & liners",
+      "covers": "Earth dams, outlet towers, lined ponds",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "roads",
+      "family": "infrastructure",
+      "name": "Roads",
+      "covers": "Gravel, concrete and surfaced access roads",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "bridges",
+      "family": "infrastructure",
+      "name": "Bridges",
+      "covers": "Low-level crossings and road bridges",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "pedestrian-bridges",
+      "family": "infrastructure",
+      "name": "Pedestrian bridges",
+      "covers": "Footbridges over rivers and rail",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "stormwater",
+      "family": "infrastructure",
+      "name": "Stormwater",
+      "covers": "Culverts, drains, erosion protection",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "hardstands-and-yards",
+      "family": "infrastructure",
+      "name": "Hardstands & yards",
+      "covers": "Concrete slabs, yards and laydown areas",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "solar-and-mini-grids",
+      "family": "infrastructure",
+      "name": "Solar & mini-grids",
+      "covers": "PV, battery storage, mini-grids",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "fencing-and-security",
+      "family": "infrastructure",
+      "name": "Fencing & security",
+      "covers": "Perimeter fences, gates, guardhouses",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "dairy",
+      "family": "agri-engineering",
+      "name": "Dairy",
+      "covers": "Milking parlours, yards, calf housing",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "milk-depots",
+      "family": "agri-engineering",
+      "name": "Milk depots",
+      "covers": "Milk collection and cooling depots",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "cheese",
+      "family": "agri-engineering",
+      "name": "Cheese",
+      "covers": "Cheese plants and maturing rooms",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "abattoirs",
+      "family": "agri-engineering",
+      "name": "Abattoirs",
+      "covers": "Red-meat abattoirs, lairage, chillers",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "poultry",
+      "family": "agri-engineering",
+      "name": "Poultry",
+      "covers": "Broiler and layer houses, hatcheries",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "piggery",
+      "family": "agri-engineering",
+      "name": "Piggery",
+      "covers": "Farrowing, weaner and grower houses",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "feedlots",
+      "family": "agri-engineering",
+      "name": "Feedlots",
+      "covers": "Pens, feed troughs, water points",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "livestock-handling",
+      "family": "agri-engineering",
+      "name": "Livestock handling",
+      "covers": "Crushes, dip tanks, loading ramps",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "veterinary-clinics",
+      "family": "agri-engineering",
+      "name": "Veterinary clinics",
+      "covers": "Vet clinics, theatres, imaging rooms",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "aquaculture",
+      "family": "agri-engineering",
+      "name": "Aquaculture",
+      "covers": "Fish ponds, tanks, hatcheries",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "grain-storage",
+      "family": "agri-engineering",
+      "name": "Grain storage",
+      "covers": "Silos, bunkers and dryers",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "packhouses-and-cold-rooms",
+      "family": "agri-engineering",
+      "name": "Packhouses & cold rooms",
+      "covers": "Packhouses, cold rooms, cold chain",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "greenhouses-and-tunnels",
+      "family": "agri-engineering",
+      "name": "Greenhouses & tunnels",
+      "covers": "Greenhouses and shade tunnels",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "feed-mills",
+      "family": "agri-engineering",
+      "name": "Feed mills",
+      "covers": "Feed mills and mixing plants",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "agro-industrial-plants",
+      "family": "agri-engineering",
+      "name": "Agro-industrial plants",
+      "covers": "Food and beverage factory upgrades",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "sawmills-and-timber",
+      "family": "agri-engineering",
+      "name": "Sawmills & timber",
+      "covers": "Sawmill and board-line infrastructure",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "processing-sheds",
+      "family": "agri-engineering",
+      "name": "Processing sheds",
+      "covers": "Steel portal sheds and stores",
+      "state": "coming-soon"
+    },
+    {
+      "slug": "workshops-and-stores",
+      "family": "agri-engineering",
+      "name": "Workshops & stores",
+      "covers": "Workshops, stores, fuel bays",
+      "state": "coming-soon"
+    }
+  ]
+}

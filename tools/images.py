@@ -19,12 +19,18 @@ decoding it reports a false 404 on a file that is perfectly fine. Pages use
 single encoding too, which the proxy also copes with, so the parameter is
 decoded once and the path re-encoded to what the host is finally asked for.
 
+Images the site serves itself are checked too, against the filesystem. That
+half needs no network and so does run in the build - a photograph that was
+renamed or never committed is the same blank gap, and there is no reason to
+wait for a campaign to find out.
+
     python3 tools/images.py          report what does not load
+    python3 tools/images.py local    only the files in this repository
     python3 tools/images.py check    exit 1 if anything is missing
 
-It needs the network, so it is a tool to run before a campaign rather than a
-step in the build: a page should not fail to ship because someone else's
-host is having a bad morning.
+The hosted half needs the network, so it is a tool to run before a campaign
+rather than a step in the build: a page should not fail to ship because
+someone else's host is having a bad morning.
 """
 from __future__ import annotations
 
@@ -76,6 +82,39 @@ def resolve(ref: str) -> str | None:
     return None
 
 
+# Anything the site loads from its own /assets, whether written root-relative
+# in a src, or absolute in an og:image. These cost nothing to check and need
+# no network, so unlike the hosted images they can run in CI.
+LOCAL = re.compile(r'(?:src|content|href)="(?:https://www\.uniconsa\.co\.za)?'
+                   r'(/assets/[^"#?]+)"')
+
+
+def local_targets() -> dict[str, set[str]]:
+    out: dict[str, set[str]] = {}
+    for f in sorted(glob.glob(os.path.join(ROOT, "**", "*.html"), recursive=True)):
+        rel = os.path.relpath(f, ROOT).replace(os.sep, "/")
+        text = open(f, encoding="utf-8", errors="replace").read()
+        for m in LOCAL.finditer(text):
+            out.setdefault(urllib.parse.unquote(m.group(1)), set()).add(rel)
+    return out
+
+
+def check_local() -> int:
+    """Every file under /assets the pages ask for is actually in the repo."""
+    found = local_targets()
+    missing = {p: pages for p, pages in found.items()
+               if not os.path.isfile(os.path.join(ROOT, p.lstrip("/")))}
+    print(f"{len(found)} file(s) referenced from this site's own /assets")
+    if not missing:
+        print(f"  all {len(found)} are in the repository")
+        return 0
+    for path, pages in sorted(missing.items()):
+        print(f"\n  missing  {path}")
+        for page in sorted(pages):
+            print(f"           referenced by {page}")
+    return len(missing)
+
+
 def head(url: str) -> tuple[str, int | str]:
     req = urllib.request.Request(url, method="HEAD",
                                  headers={"User-Agent": "link-check"})
@@ -89,6 +128,13 @@ def head(url: str) -> tuple[str, int | str]:
 
 
 def main() -> int:
+    bad_local = check_local()
+    if "local" in sys.argv[1:]:
+        if not bad_local:
+            print("\nEvery file the site loads from its own /assets is present.")
+        return 1 if bad_local else 0
+
+    print()
     found = targets()
     print(f"{len(found)} externally hosted image(s) referenced")
     with ThreadPoolExecutor(max_workers=8) as pool:
@@ -109,7 +155,7 @@ def main() -> int:
             print(f"    {code}  {url[:96]}")
     if not missing and not unreachable:
         print("\nEvery photograph the site points at loads.")
-    return 1 if (missing and "check" in sys.argv[1:]) else 0
+    return 1 if ((missing or bad_local) and "check" in sys.argv[1:]) else 0
 
 
 if __name__ == "__main__":

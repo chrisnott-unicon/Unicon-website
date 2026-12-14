@@ -165,9 +165,6 @@ def rename(target: str) -> int:
 
 HANDOVER = """These do not live in this repository and have to move with it:
 
-  - The wordmark. Both logo files in assets/logo/ read UNICON CONSTRUCTION.
-    A wordmark without the word has to be drawn; cropping it off is the
-    approximation the design system forbids.
   - The Google Business Profile name. The site's name, address and phone are
     kept matched to it on purpose, so changing one means changing both, and
     the local search results will move while Google re-establishes the entity.

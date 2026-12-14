@@ -1,32 +1,91 @@
-# Fonts
+# The webfonts
 
-The served files are in `assets/fonts/`. This note is here rather than there
-because GitHub Pages runs Jekyll by default, which would turn a Markdown file
-inside a served directory into a page on the live site.
+The site sets type in the two faces the Unicon Africa design system names,
+served from this domain:
 
-## assets/fonts/jost-var.woff2
+| Face          | Role                                | Licence |
+| ------------- | ----------------------------------- | ------- |
+| URW Gothic    | the brand face: everything but mono | AGPL v3 with a font exception |
+| IBM Plex Mono | meta lines, figures, reference codes | SIL Open Font Licence 1.1 |
 
-Jost, by the Jost Project Authors, under the **SIL Open Font License 1.1**
-(`jost-OFL.txt`, and the licence is embedded in the font's own metadata).
-Upstream: https://github.com/google/fonts/tree/main/ofl/jost
+`tools/fonts.py build` turns the originals in `assets/fonts/src` into the
+subset `.woff2` files the pages load. All four faces together come to about
+68 kB.
 
-A variable font, weight axis 100–900, subset to Latin and Latin Extended-A
-plus the punctuation, arrows and superscripts the site uses. 35 KB.
+## The stack
 
-**Why it is here and not loaded from Google.** Serving it ourselves means no
-visitor's IP address reaches Google before they have agreed to anything,
-which is the whole point of the consent gate in `tools/chrome.py`, and it
-keeps `legal/privacy-policy.html` accurate — that page lists every third
-party the site loads from, and this adds none.
+```
+sans: "URW Gothic", "Century Gothic", "Didact Gothic", sans-serif
+mono: "IBM Plex Mono", ui-monospace, "DejaVu Sans Mono", monospace
+```
 
-**Why Jost and not URW Gothic.** The Unicon Africa design system bundles URW
-Gothic, which is the authentic fallback for Century Gothic. Its upstream
-licence is AGPL v3 with an exception that covers *including the font in a
-PostScript or PDF document* and nothing else, so it cannot be served as a
-webfont. Jost is the closest geometric sans in the Futura tradition that is
-free to host and carries the full weight range the design system's type
-styles need (300, 400, 700, 800, 900).
+That is the system's stack, in its order. Because URW Gothic is served from
+here it resolves for every visitor, so the rest is insurance. Century Gothic
+is Monotype's, commercial, and must never be embedded in a page — it is in
+the stack only for the many South African machines that already have it from
+Office. Didact Gothic is the open last resort.
 
-It sits last among the named families, so a machine with Century Gothic
-installed — any Windows or Office machine — still renders the authentic
-face. Jost is what a phone or a Mac gets instead of Roboto or San Francisco.
+## Weights
+
+URW Gothic has two uprights, Book and Demi. The type scale asks for 300 on
+body and lead text and for 800 and 900 on headings, so each face is declared
+over a range rather than at a number:
+
+```
+Book  font-weight: 100 400
+Demi  font-weight: 700 900
+```
+
+A browser given `font-weight: 900` and a face declared at exactly 700 will
+often draw a synthetic bolder version, which on a geometric sans turns to
+mud. Declaring the range tells it to use Demi as drawn. The same trick stops
+`font-light` being faked out of Book.
+
+The site sets nothing in italic, so `URWGothic-BookOblique.ttf` is kept as
+source but not served. If italics are ever wanted, add the face to `FACES` in
+`tools/fonts.py` and in `tools/theme.py` rather than letting the browser
+slant Book.
+
+## Why these are served from here
+
+Nothing on the page may call Google Fonts. A request to `fonts.gstatic.com`
+hands a visitor's IP address to Google before they have answered the POPIA
+banner, which is the thing the banner exists to prevent.
+
+## On the URW Gothic licence
+
+This is worth writing down, because the obvious reading of the licence file
+is the wrong one and it cost a round trip already.
+
+`assets/fonts/URWGothic-LICENSE.txt` is the AGPL v3 plus this:
+
+> As a special exception, permission is granted to include these font
+> programs in a Postscript or PDF file …
+
+Read quickly, "PostScript or PDF" looks like a list of the only places the
+font may go, which would rule out a website. It is not. The exception is
+there so that a *document* carrying the font inside it does not inherit the
+AGPL. It grants something extra; it takes nothing away.
+
+Serving the font is plain distribution, which the AGPL already allows, on
+two conditions that this repository meets:
+
+1. **The licence travels with the font.** `URWGothic-LICENSE.txt` sits in
+   `assets/fonts`, beside the files it covers, and is published with them.
+2. **The corresponding source is available.** Subsetting makes a modified
+   version, so the source has to be. The unmodified originals are in
+   `assets/fonts/src`, `tools/fonts.py` is the script that modifies them,
+   and this repository is public.
+
+A page that links a font with `@font-face` references it rather than
+embedding it, so the HTML and CSS here are not derivative works of the font
+and are unaffected by its licence.
+
+If the originals or the licence file are ever dropped from the repository,
+drop the `.woff2` files in the same commit and let the stack fall through to
+Century Gothic and Didact Gothic. `tools/fonts.py check` fails the build if
+any of the three — original, served file, licence — goes missing.
+
+IBM Plex Mono needs none of this argument: the SIL Open Font Licence permits
+web use outright, and `IBMPlexMono-OFL.txt` ships beside it for condition 2
+of the OFL.

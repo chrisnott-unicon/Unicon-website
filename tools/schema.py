@@ -44,7 +44,7 @@ BASE = "https://www.uniconsa.co.za"
 ORG_ID = f"{BASE}#organization"
 # The design system's artwork, served from this site. Absolute, because a
 # consumer of the structured data is not on this page.
-LOGO = f"{BASE}/assets/logo/unicon-black.png"
+LOGO = f"{BASE}/assets/logo/unicon-africa-black.png"
 # Identity, address, phone and map come from tools/company.py.
 MAP = company.MAP
 
@@ -94,6 +94,30 @@ SERVICES = {
     "manage/facility-management.html": ("Facility Management", None),
     "locations/sadc-region.html": ("Cross-Border Construction in the SADC Region", None),
 }
+_RS: dict | None = None
+
+
+def rural_solutions() -> dict:
+    """The Rural Solutions pages, keyed by page, from tools/products.json.
+
+    Read straight from the file rather than imported from tools/products.py,
+    which imports chrome and would close a loop back onto this module.
+    """
+    global _RS
+    if _RS is None:
+        with open(os.path.join(ROOT, "tools", "products.json"), encoding="utf-8") as fh:
+            doc = json.load(fh)
+        _RS = {"solutions.html": {
+            "name": "Rural Solutions", "list": "The Rural Solutions product range",
+            "items": doc["products"]}}
+        for f in doc["families"]:
+            _RS[f"solutions/{f['slug']}.html"] = {
+                "name": f["name"],
+                "list": f"Rural Solutions: {f['name'].lower()}",
+                "items": [p for p in doc["products"] if p["family"] == f["slug"]]}
+    return _RS
+
+
 COLLECTIONS = {
     "projects/1990s-archive.html": "Projects delivered in the 1990s",
     "projects/2000s-archive.html": "Projects delivered in the 2000s",
@@ -277,6 +301,26 @@ def blocks_for(page: str, s: str) -> list:
         out.append({"@context": "https://schema.org", "@type": "CollectionPage",
                     "name": title_of(s), "description": COLLECTIONS[page], "url": url(page),
                     "isPartOf": {"@id": ORG_ID}})
+
+    rs = rural_solutions().get(page)
+    if rs and "CollectionPage" not in have:
+        # Names and what each covers, nothing more. There is no Product or
+        # Offer here on purpose: not one of these has opened, so there is no
+        # availability, no price and nothing to put in a rich result.
+        # No BreadcrumbList here: the generic one above already builds the
+        # trail from the navigation, and two on a page is one too many.
+        out.append({"@context": "https://schema.org", "@type": "CollectionPage",
+                    "name": title_of(s), "description": meta(s, "description"),
+                    "url": url(page), "isPartOf": {"@id": ORG_ID},
+                    "publisher": {"@id": ORG_ID},
+                    "mainEntity": {
+                        "@type": "ItemList",
+                        "name": rs["list"],
+                        "numberOfItems": len(rs["items"]),
+                        "itemListElement": [
+                            {"@type": "ListItem", "position": i,
+                             "name": p["name"], "description": p["covers"]}
+                            for i, p in enumerate(rs["items"], 1)]}})
 
     if page in ABOUT and "AboutPage" not in have:
         out.append({"@context": "https://schema.org", "@type": "AboutPage",

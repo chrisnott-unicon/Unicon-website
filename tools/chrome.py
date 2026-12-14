@@ -79,6 +79,12 @@ MENU = [
         ("Agricultural EPC", "build/agricultural-engineering.html"),
         ("General Building", "build/general-building.html"),
     ]),
+    ("Solutions", "solutions.html", [
+        ("Rural Solutions", "solutions.html"),
+        ("Community", "solutions/community.html"),
+        ("Infrastructure", "solutions/infrastructure.html"),
+        ("Agri-engineering", "solutions/agri-engineering.html"),
+    ]),
     ("Manage", "manage.html", [
         ("Project Management", "manage/project-management.html"),
         ("Facility Management", "manage/facility-management.html"),
@@ -131,8 +137,15 @@ FOOTER_COMPANY = [
 # should not depend on a third party being up. The black file is pixel for
 # pixel what the site was already loading; the white one is new, and it
 # replaces the CSS trick that used to invert the black one for the dark nav.
-LOGO = "/assets/logo/unicon-black.webp"
-LOGO_WHITE = "/assets/logo/unicon-white.webp"
+# The master logo, as the design system issues it: SVG, one colour, the
+# faceted mark joined to UNICON above a letter-spaced AFRICA. It replaces the
+# previous wordmark, which still carried the old second word, and the live
+# "Africa" the site used to set beside it. Never recolour it, stretch it,
+# retype AFRICA, split the mark off the wordmark or lay it on a busy photo.
+LOGO = "/assets/logo/unicon-africa-black.svg"
+LOGO_WHITE = "/assets/logo/unicon-africa-white.svg"
+# The drawing's own proportions, so the box is reserved before it loads.
+LOGO_W, LOGO_H = 607, 210
 # Name, address, phone, email and map come from tools/company.py so the
 # office can move in one edit instead of four.
 MAP = company.MAP
@@ -173,8 +186,7 @@ def nav(page: str) -> str:
         f'    <nav id="navbar" class="fixed top-0 left-0 w-full z-[100] transition-all duration-300 bg-[#0a0a0a]/95 backdrop-blur-md border-b border-gray-800 py-3 sm:py-4">',
         '        <div class="max-w-[90rem] mx-auto px-6 sm:px-8 lg:px-12 flex justify-between items-center">',
         f'            <a href="{u("index.html")}" target="_top" class="flex items-center gap-3 group relative z-[110]">',
-        f'                <img src="{LOGO_WHITE}" alt="{company.MARK_ALT}" width="292" height="96" class="h-6 sm:h-8 w-auto transition-opacity group-hover:opacity-80">',
-        '                <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-unicon-ochre-on-dark">Africa</span>',
+        f'                <img src="{LOGO_WHITE}" alt="{company.LOGO_ALT}" width="{LOGO_W}" height="{LOGO_H}" class="h-7 sm:h-9 w-auto transition-opacity group-hover:opacity-80">',
         '                <div class="h-4 w-[1px] bg-gray-700"></div>',
         '                <span class="text-[8px] sm:text-[10px] font-mono text-unicon-green-on-dark tracking-[0.2em] uppercase font-bold hidden sm:inline-block">EST. 1991</span>',
         '            </a>',
@@ -447,8 +459,7 @@ def footer(page: str) -> str:
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-16 mb-16">
                 <div class="lg:col-span-4">
                     <div class="flex items-center gap-4 mb-8">
-                        <img src="{LOGO}" alt="{company.MARK_ALT}" width="292" height="96" class="h-10 md:h-12 w-auto" loading="lazy" decoding="async">
-                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-unicon-ochre">Africa</span>
+                        <img src="{LOGO}" alt="{company.LOGO_ALT}" width="{LOGO_W}" height="{LOGO_H}" class="h-11 md:h-14 w-auto" loading="lazy" decoding="async">
                         <div class="h-6 w-[1px] bg-unicon-border ml-2"></div>
                         <span class="text-[10px] font-mono text-unicon-green tracking-[0.2em] uppercase font-bold">EST. 1991</span>
                     </div>
