@@ -253,7 +253,7 @@ def hub_body(doc: dict) -> str:
             </a>""")
 
     total = len(doc["products"])
-    return f"""{hero('Rural Solutions', 'Rural solutions', f'{total} products for rural districts and farms.',
+    return f"""{hero('Rural Solutions', 'Rural Solutions', f'{total} products for rural districts and farms.',
                      'A defined range for the places where a clinic, a reservoir and a dairy are often the '
                      'same procurement. Three families, each product with its own scope and specification, '
                      f'being prepared for {launch}.',
@@ -297,8 +297,8 @@ def hub_body(doc: dict) -> str:
                 <h3 class="text-lg font-bold uppercase tracking-tight text-unicon-black">What is already delivered</h3>
                 <p class="mt-4 text-sm font-light leading-relaxed text-unicon-muted">
                     The range is drawn from work the company has been doing for decades. That work is on this
-                    site in full, with contract numbers, clients and dates, and it is the honest answer to what
-                    we can build today.
+                    site in full, with clients, places and dates, and it is the honest answer to what we can
+                    build today.
                 </p>
                 <ul class="mt-6 space-y-3">
                     <li><a href="{BASE}/projects.html" target="_top" class="link-underline text-sm font-bold uppercase tracking-tight text-unicon-black hover:text-unicon-green">The project database</a></li>
@@ -323,7 +323,7 @@ def family_body(doc: dict, f: dict) -> str:
                 </a>"""
         for o in doc["families"] if o["slug"] != f["slug"])
 
-    return f"""{hero('Rural Solutions', e(f['title']), f'{n} products.', f['lead'],
+    return f"""{hero('Rural Solutions', f['title'], f'{n} products.', f['lead'],
                      f['photo'], f['photo_alt'], f'Opening {launch} · {n} products')}
 
 {status_band(doc, f'All {n} {f["name"].lower()} products open in {launch}.')}
