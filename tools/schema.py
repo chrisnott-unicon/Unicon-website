@@ -307,14 +307,8 @@ def blocks_for(page: str, s: str) -> list:
         # Names and what each covers, nothing more. There is no Product or
         # Offer here on purpose: not one of these has opened, so there is no
         # availability, no price and nothing to put in a rich result.
-        crumbs = [{"@type": "ListItem", "position": 1, "name": "Home", "item": f"{BASE}/"},
-                  {"@type": "ListItem", "position": 2, "name": "Rural Solutions",
-                   "item": url("solutions.html")}]
-        if page != "solutions.html":
-            crumbs.append({"@type": "ListItem", "position": 3, "name": rs["name"],
-                           "item": url(page)})
-        out.append({"@context": "https://schema.org", "@type": "BreadcrumbList",
-                    "itemListElement": crumbs})
+        # No BreadcrumbList here: the generic one above already builds the
+        # trail from the navigation, and two on a page is one too many.
         out.append({"@context": "https://schema.org", "@type": "CollectionPage",
                     "name": title_of(s), "description": meta(s, "description"),
                     "url": url(page), "isPartOf": {"@id": ORG_ID},
