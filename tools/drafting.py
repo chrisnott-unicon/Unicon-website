@@ -33,11 +33,16 @@ from __future__ import annotations
 import sys
 
 # Palette, from tools/theme.py. Change one, change both.
+#
+# These were an ochre wash with an ochre accent until the design system
+# dropped ochre and gave drafted graphics their own pens. The wash is now
+# green-tint, which is the brand green at a tenth on white, and the accent is
+# the drafting blue the system names for dimension and grid lines. On a black
+# slab the linework is that same blue at its dark value, which is the pen the
+# system gives for drafting on a dark ground.
 INK = "#0a0a0a"          # unicon-black
-WASH = "#f6e9dc"         # ochre-tint
-OCHRE = "#a35a1c"        # ochre
-MOTIF = "#d9924a"        # motif-line, for a dark slab
-HAIR = "#9ca3af"         # line-construction
+WASH = "#edefed"         # green-tint
+MOTIF = "#7fb6d6"        # line-drafting on a dark ground
 
 HEAVY, MEDIUM, FINE, HAIRLINE = 2, 1.5, 1, 0.75
 PITCH = 32               # space-8, the module everything is built on
@@ -155,7 +160,7 @@ def _lum(h: str) -> float:
 
 def check() -> int:
     """Motif linework has to clear 3:1 on its ground, as a graphic."""
-    pairs = [("ink on surface", INK, "#ffffff"), ("ink on ochre-tint", INK, WASH),
+    pairs = [("ink on surface", INK, "#ffffff"), ("ink on green-tint", INK, WASH),
              ("motif-line on unicon-black", MOTIF, INK)]
     bad = 0
     for label, fg, bg in pairs:

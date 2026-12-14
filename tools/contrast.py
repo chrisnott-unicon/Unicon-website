@@ -50,10 +50,12 @@ PALETTE = {
     "unicon-green": "#475c4d", "unicon-green-on-dark": "#7f9c87",
     "unicon-green-tint": "#edefed", "unicon-nav-hover": "#161a17",
     "unicon-border": "#e5e7eb", "unicon-line-dark": "#1f2937",
+    "unicon-ink-soft": "#374151",
     "unicon-muted": "#4b5563", "unicon-subtle": "#6b7280",
-    "unicon-ochre": "#a35a1c", "unicon-ochre-on-dark": "#d9924a",
-    "unicon-ochre-tint": "#f6e9dc",
-    "unicon-annotation": "#8a4a14",
+    "unicon-on-dark-muted": "#9ca3af",
+    "unicon-line-drafting": "#1f5a7a", "unicon-hatch-line": "#56697a",
+    "unicon-hatch-on-dark": "#c5d0d6", "unicon-annotation": "#8a4a14",
+    "unicon-line-construction": "#9ca3af",
 }
 
 # Only a breakpoint prefix still describes how the element rests. A class

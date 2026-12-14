@@ -32,7 +32,10 @@ REQUIRED = {
     r'id="cookie-banner"': "POPIA consent banner",
     r'class="whatsapp-fab"': "WhatsApp button",
     r'<link rel="canonical"': "canonical tag",
-    r'rel="icon"': "favicon",
+    # Two rel="icon" links ship together, SVG first and a PNG behind it for
+    # browsers that take no SVG, so the SVG is what gets counted.
+    r'rel="icon" href="/assets/logo/favicon\.svg"': "favicon",
+    r'rel="apple-touch-icon"': "home screen icon",
     r'property="og:title"': "Open Graph title",
     # GA is loaded only after a human interacts (tools/chrome.py analytics()).
     # An ungated snippet would start counting bots again the moment it shipped.

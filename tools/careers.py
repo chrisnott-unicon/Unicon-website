@@ -161,7 +161,7 @@ def schema_html(items: list[dict]) -> str:
             "employmentType": o["type"],
             "hiringOrganization": {
                 "@type": "Organization", "name": company.BRAND, "sameAs": BASE + "/",
-                "logo": "https://www.uniconsa.co.za/assets/logo/unicon-black.png"},
+                "logo": "https://www.uniconsa.co.za/assets/logo/unicon-africa-black.png"},
             "jobLocation": {"@type": "Place", "address": {
                 "@type": "PostalAddress", "addressLocality": o["location"],
                 "addressCountry": "ZA"}},

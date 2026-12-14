@@ -79,6 +79,12 @@ jobs:
       - name: Check the design tokens have not drifted
         run: python3 tools/theme.py check
 
+      - name: Check the webfonts and their licences are in place
+        run: python3 tools/fonts.py check
+
+      - name: Check the Rural Solutions product pages have not drifted
+        run: python3 tools/products.py check
+
       - name: Check the Build capability pages match the project database
         run: python3 tools/build_pages.py check
 
