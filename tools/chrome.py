@@ -683,9 +683,12 @@ def enquiry(page: str) -> str:
     if pair is None:
         return ""
     key, words = pair
+    # "a" was hardcoded here, which read fine for every sector until one
+    # began with a vowel: "a agricultural project".
+    article = "an" if words[:1].lower() in "aeiou" else "a"
     line = (f"Tell us what you are planning and we will come back within one business day."
             if not words else
-            f"If you have a {words} project coming up, tell us what you are planning. "
+            f"If you have {article} {words} project coming up, tell us what you are planning. "
             f"We reply within one business day.")
     projects = article_projects(page) if page.startswith("communications/insights/") else ""
     return f"""    <section class="bg-unicon-black text-white" aria-labelledby="enquiry-heading">
