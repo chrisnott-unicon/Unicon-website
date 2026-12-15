@@ -81,6 +81,14 @@ RULES: list[tuple[str, str]] = [
 ]
 COMPILED = [(re.compile(p), r) for p, r in RULES]
 
+# A name is spelled the way its owner spells it. An American institution
+# cited in an article keeps its American spelling, and "correcting" it would
+# make the citation wrong. These phrases are matched first and anything
+# inside one is left alone.
+PROPER_NOUNS = re.compile("|".join(re.escape(n) for n in (
+    "Feinstein International Center",
+)))
+
 
 class Prose(HTMLParser):
     """Collects the spans of a page that hold prose, as (start, end) offsets."""
@@ -159,11 +167,15 @@ def scan(text: str) -> list[tuple[int, int, str, str]]:
     hits = []
     for a, b in Prose(text).spans:
         chunk = text[a:b]
+        kept = [(m.start(), m.end()) for m in PROPER_NOUNS.finditer(chunk)]
         for rx, rep in COMPILED:
             for m in rx.finditer(chunk):
                 new = m.expand(rep)
-                if new != m.group(0):
-                    hits.append((a + m.start(), a + m.end(), m.group(0), new))
+                if new == m.group(0):
+                    continue
+                if any(s < m.end() and m.start() < e for s, e in kept):
+                    continue            # inside a name, so not ours to respell
+                hits.append((a + m.start(), a + m.end(), m.group(0), new))
     # Later edits first, so applying them cannot shift the earlier offsets.
     return sorted(set(hits), reverse=True)
 
