@@ -82,11 +82,12 @@ def resolve(ref: str) -> str | None:
     return None
 
 
-# Anything the site loads from its own /assets, whether written root-relative
-# in a src, or absolute in an og:image. These cost nothing to check and need
-# no network, so unlike the hosted images they can run in CI.
+# Anything the site serves itself, whether written root-relative in a src or
+# absolute in an og:image: the brand files and fonts under /assets, and the
+# article images under /communications/insights/img. These cost nothing to
+# check and need no network, so unlike the hosted images they run in CI.
 LOCAL = re.compile(r'(?:src|content|href)="(?:https://www\.uniconsa\.co\.za)?'
-                   r'(/assets/[^"#?]+)"')
+                   r'((?:/assets/|/communications/insights/img/)[^"#?]+)"')
 
 
 def local_targets() -> dict[str, set[str]]:
@@ -104,7 +105,7 @@ def check_local() -> int:
     found = local_targets()
     missing = {p: pages for p, pages in found.items()
                if not os.path.isfile(os.path.join(ROOT, p.lstrip("/")))}
-    print(f"{len(found)} file(s) referenced from this site's own /assets")
+    print(f"{len(found)} file(s) the site loads from its own domain")
     if not missing:
         print(f"  all {len(found)} are in the repository")
         return 0
@@ -131,7 +132,7 @@ def main() -> int:
     bad_local = check_local()
     if "local" in sys.argv[1:]:
         if not bad_local:
-            print("\nEvery file the site loads from its own /assets is present.")
+            print("\nEvery file the site loads from its own domain is present.")
         return 1 if bad_local else 0
 
     print()
