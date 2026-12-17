@@ -271,7 +271,7 @@ def render_insights(d: dict) -> str:
 # as the project record.
 FORM_FIELDS = {
     "type": ("What is it", ["Bulk water or wastewater", "Civils or earthworks",
-                            "Building work", "Agricultural or industrial",
+                            "Building work", "Agricultural or industrial", "Mining infrastructure",
                             "Cross-border, in SADC", "Something else"]),
     "value": ("Rough value", ["Not sure yet", "Under R5M", "R5\u201320M",
                               "R20\u201350M", "R50M+"]),

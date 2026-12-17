@@ -566,7 +566,7 @@ ENQUIRY_KEYS = {
     "build/water-engineering.html": ("water", "bulk water or wastewater"),
     "build/civil-engineering.html": ("civil", "civil engineering"),
     "build/structural-engineering.html": ("civil", "structural"),
-    "build/mining-infrastructure.html": ("civil", "mining construction"),
+    "build/mining-infrastructure.html": ("mining", "mining construction"),
     "build/renewable-energy.html": ("civil", "renewable energy civils"),
     "build/general-building.html": ("building", "building"),
     "build/agricultural-engineering.html": ("agri", "agricultural"),

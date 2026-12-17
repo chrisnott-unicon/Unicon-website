@@ -1137,8 +1137,8 @@
       "Mines do not usually need a contractor to mine. They need a mining construction company that can build the water storage, the pipelines, the heavy foundations and the platforms that keep the operation running &mdash; and will work to the mine's permit system without argument.",
       "That is where Unicon fits. The 10ML post-tensioned reservoir with a dome roof at Thabazimbi for Anglo American is the same structure type we have built repeatedly for water boards and municipalities, delivered to a mining client's standards and audit regime."
     ],
-    "scope_heading": "What We Build On A Mine.",
-    "scope_intro": "Water, concrete and earthworks &mdash; the infrastructure around the operation.",
+    "scope_heading": "What We Can Build On A Mine.",
+    "scope_intro": "Water, concrete and earthworks &mdash; the infrastructure around the operation. This is scope we will take on, not a record of mines we have worked on. Two projects in our database have a mining or heavy-industry client and they are set out further down; the rest of this list is the same engineering delivered on other sites, which is the honest basis for it: post-tensioned reservoirs with dome roofs, the lined treatment cells at Tinley Manor, and the machine bases and effluent plant at Safal Steel.",
     "scope": [
       {
         "icon": "fa-database",
@@ -1156,7 +1156,7 @@
         "icon": "fa-recycle",
         "title": "Water Management & Compliance",
         "items": [
-          "Dirty water containment, pollution control dams and cut-off drains",
+          "Dirty water containment, geomembrane-lined dams and cut-off drains",
           "Silt traps, settlers and sediment control structures",
           "Effluent handling and treatment structures",
           "Separation of clean and dirty water systems",
