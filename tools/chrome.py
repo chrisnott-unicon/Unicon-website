@@ -229,34 +229,48 @@ def nav(page: str) -> str:
         '                </button>',
         '            </div>',
         '        </div>',
+        '    </nav>',
         '',
-        '        <!-- Mobile menu -->',
-        '        <div id="mobile-menu" class="fixed inset-y-0 right-0 w-80 max-w-[85vw] bg-[#0a0a0a] z-[10000] transform translate-x-full transition-transform duration-300 overflow-y-auto xl:hidden pt-24 pb-12 px-6 border-l border-gray-800 shadow-2xl flex flex-col justify-between">',
-        '            <div class="flex flex-col space-y-6">',
+    ]
+
+    # The drawer is a SIBLING of <nav>, never a child of it.
+    #
+    # nav#navbar carries backdrop-blur-md, and an element with backdrop-filter
+    # becomes the containing block for its fixed descendants. Inside the nav
+    # this panel was therefore sized to the header instead of the viewport:
+    # 320 x 144, parked over the right of the bar, scrolling inside itself and
+    # covering its own close button, so a visitor who opened it on a phone had
+    # no way out. It was wrong at every width that uses it.
+    #
+    # Anything between this and <body> that sets transform, filter,
+    # backdrop-filter, perspective or contain brings the bug straight back.
+    drawer = [
+        '    <!-- Mobile menu. Sibling of the nav on purpose - see tools/chrome.py -->',
+        '    <div id="mobile-menu" class="fixed inset-y-0 right-0 w-80 max-w-[85vw] bg-[#0a0a0a] z-[10000] transform translate-x-full transition-transform duration-300 overflow-y-auto overscroll-contain xl:hidden pt-24 pb-[calc(3rem+env(safe-area-inset-bottom))] px-6 border-l border-gray-800 shadow-2xl flex flex-col justify-between">',
+        '        <div class="flex flex-col space-y-6">',
     ]
     for label, hub, subs in MENU:
-        out += [
-            f'                <!-- {label} -->',
-            '                <div>',
-            f'                    <a href="{u(hub)}" target="_top" class="block text-unicon-green-on-dark text-[10px] uppercase font-mono tracking-widest border-b border-gray-800 pb-2 mb-3 hover:text-white transition-colors">{label}</a>',
+        drawer += [
+            f'            <!-- {label} -->',
+            '            <div>',
+            f'                <a href="{u(hub)}" target="_top" class="block text-unicon-green-on-dark text-[10px] uppercase font-mono tracking-widest border-b border-gray-800 pb-2 mb-3 hover:text-white transition-colors">{label}</a>',
         ]
         if subs:
-            out.append('                    <div class="flex flex-col space-y-3 pl-2">')
+            drawer.append('                <div class="flex flex-col space-y-3 pl-2">')
             for sl, sp in subs:
                 c = ("text-unicon-green-on-dark" if sp == page
                      else "text-white hover:text-unicon-green-on-dark")
-                out.append(f'                        <a href="{u(sp)}" target="_top" class="text-sm font-bold uppercase tracking-wide {c}">{sl}</a>')
-            out.append('                    </div>')
-        out.append('                </div>')
-    out += [
-        '            </div>',
-        '            <div class="mt-8 border-t border-gray-800 pt-6">',
-        f'                <a href="{u("contact.html")}" target="_top" class="block rounded-sm bg-unicon-green py-4 text-center text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-unicon-black">Contact Us</a>',
-        '            </div>',
+                drawer.append(f'                    <a href="{u(sp)}" target="_top" class="text-sm font-bold uppercase tracking-wide {c}">{sl}</a>')
+            drawer.append('                </div>')
+        drawer.append('            </div>')
+    drawer += [
         '        </div>',
-        '    </nav>',
+        '        <div class="mt-8 border-t border-gray-800 pt-6">',
+        f'            <a href="{u("contact.html")}" target="_top" class="block rounded-sm bg-unicon-green py-4 text-center text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-unicon-black">Contact Us</a>',
+        '        </div>',
+        '    </div>',
     ]
-    return "\n".join(out)
+    return "\n".join(out + drawer)
 
 
 def links(items, page):
