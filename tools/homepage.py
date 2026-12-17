@@ -42,7 +42,7 @@ EMAIL = company.EMAIL
 FORMSPREE = "https://formspree.io/f/xpqoanel"
 PRIVACY = "legal/privacy-policy.html"
 
-BLOCKS = ("HERO_MOBILE", "HERO_DESKTOP", "STATS", "CLIENTS", "SECTORS",
+BLOCKS = ("HERO_DESKTOP", "STATS", "CLIENTS", "SECTORS",
           "FLAGSHIP", "INSIGHTS", "FORM")
 
 
@@ -81,10 +81,6 @@ def hero_figures(d: dict, size: str) -> str:
                             <p class="{big} font-black text-unicon-black{tight}">{e(v)}</p>
                             <p class="text-[9px] text-unicon-subtle uppercase tracking-widest font-bold{gap}">{e(k)}</p>
                         </div>""" for v, k in cells)
-
-
-def render_hero_mobile(d: dict) -> str:
-    return hero_figures(d, "mobile")
 
 
 def render_hero_desktop(d: dict) -> str:
@@ -426,7 +422,7 @@ def render_form(d: dict) -> str:
 
 # ----------------------------------------------------------------- driver
 
-RENDERERS = {"HERO_MOBILE": render_hero_mobile, "HERO_DESKTOP": render_hero_desktop,
+RENDERERS = {"HERO_DESKTOP": render_hero_desktop,
              "STATS": render_stats, "CLIENTS": render_clients, "SECTORS": render_sectors,
              "FLAGSHIP": render_flagship, "INSIGHTS": render_insights,
              "FORM": render_form}

@@ -138,7 +138,12 @@ function world() {
     'mobile-menu-backdrop': back, 'mobile-menu-close': shut,
   };
   const doc = {
-    documentElement: { style: { overflow: '' } },   // as a browser reports it
+    documentElement: {
+      style: { overflow: '' },                    // as a browser reports it
+      attrs: {},
+      setAttribute(k, v) { this.attrs[k] = v; },
+      getAttribute(k) { return this.attrs[k] ?? null; },
+    },
     activeElement: null,
     listeners: {},
     getElementById: (id) => nodes[id] || null,
@@ -168,7 +173,12 @@ function world() {
   assert.equal(w.back.classList.contains('opacity-0'), false, 'the backdrop shows');
   assert.equal(w.doc.documentElement.style.overflow, 'hidden', 'the page behind is locked');
   assert.ok(w.shut.focused > 0, 'focus moves into the drawer');
-  console.log('  ok  opens: backdrop up, page locked, focus moved, aria-expanded true');
+  assert.equal(w.doc.documentElement.getAttribute('data-menu'), 'open',
+    'the WhatsApp button is told to get out of the way');
+  w.shut.fire('click');
+  assert.equal(w.doc.documentElement.getAttribute('data-menu'), 'closed',
+    'and to come back when the drawer closes');
+  console.log('  ok  opens: backdrop up, page locked, focus moved, button stood down');
 }
 {
   const w = world();

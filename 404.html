@@ -97,11 +97,62 @@
         .link-underline { position: relative; }
         .link-underline::after { content: ''; position: absolute; width: 0; height: 1px; bottom: -2px; left: 0; background-color: #475c4d; transition: width 0.3s ease; }
         .link-underline:hover::after { width: 100%; }
-        /* The consent banner is full width at the bottom and the WhatsApp
-           button is bottom-right, so they collided. --fab-lift raises the
-           button clear; this hides it outright while a choice is open, which
-           is the only arrangement that cannot overlap at some width. */
-        html[data-consent="open"] .whatsapp-fab { opacity: 0; pointer-events: none; }
+        /* The WhatsApp button. This lived in each page's own <style> block,
+           byte for byte the same on all sixty, so a change to it could not be
+           made in one place - which is why it kept its desktop size on
+           phones. It is generated here now.
+
+           At 60px, 30px from each edge, it sat over the ends of text lines,
+           over select arrows and over buttons as the page scrolled. Under
+           640px it is 48px at 16px, which clears them. env(safe-area-inset-
+           bottom) keeps it above the iPhone home indicator and --fab-lift
+           raises it over the consent banner. */
+        .whatsapp-fab { position: fixed; bottom: calc(30px + env(safe-area-inset-bottom) + var(--fab-lift, 0px)); right: 30px; background-color: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 9998; transition: transform 0.3s ease, bottom 0.3s ease; text-decoration: none; }
+        .whatsapp-fab:hover { transform: scale(1.1); }
+        @keyframes pulse-dot { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); } 70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(37, 211, 102, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+        .whatsapp-fab::after { content: ''; position: absolute; top: -5px; left: -5px; right: -5px; bottom: -5px; border-radius: 50%; border: 2px solid #25D366; animation: pulse-dot 2s infinite; opacity: 0; }
+        @media (max-width: 639px) {
+            .whatsapp-fab { width: 48px; height: 48px; font-size: 26px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom) + var(--fab-lift, 0px)); }
+            /* So the last footer line is not sitting under the button. */
+            footer { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+            /* Safari on iPhone zooms the whole page when a field smaller than
+               16px takes focus, and it does not zoom back out. The forms are
+               set in text-sm and text-xs, so every one of them did it. This
+               is the floor on phones only; the desktop sizes are untouched.
+               Done here rather than per field so a new form cannot
+               reintroduce it, and without maximum-scale or user-scalable=no,
+               which would take pinch zoom away from everyone. */
+            :is(input, select, textarea):not([type="hidden"]) { font-size: 16px; }
+        }
+        /* The button is fixed and near the top of the stack, so it has to get
+           out of the way of anything that covers the page: the consent
+           banner, the menu drawer and an enlarged photograph. Hiding it
+           outright is the only arrangement that cannot overlap at some
+           viewport width. */
+        html[data-consent="open"] .whatsapp-fab,
+        html[data-menu="open"] .whatsapp-fab,
+        html[data-lightbox="open"] .whatsapp-fab { opacity: 0; pointer-events: none; }
+        /* The consent banner is parked off screen with translate-y-full when
+           it is closed, but a shadow is painted outside the box and fell back
+           into the viewport as a dark strip along the bottom of every page.
+           It is drawn only while the banner is actually up. */
+        html[data-consent="open"] #cookie-banner { box-shadow: 0 -10px 30px rgba(0,0,0,0.5); }
+        /* A cue that a row scrolls sideways, for the strips that carry
+           .no-scrollbar and so show nothing at all. The two 'local' layers
+           scroll with the content and sit over the two fixed ones, so each
+           shadow appears only while there is more to see in that direction
+           and goes when the row is at its end. No script involved. */
+        .scroll-cue-dark {
+            background:
+                linear-gradient(to right, #0a0a0a 30%, rgba(10,10,10,0)) left center / 36px 100% no-repeat local,
+                linear-gradient(to left, #0a0a0a 30%, rgba(10,10,10,0)) right center / 36px 100% no-repeat local,
+                linear-gradient(to right, rgba(255,255,255,0.22), rgba(255,255,255,0)) left center / 20px 100% no-repeat scroll,
+                linear-gradient(to left, rgba(255,255,255,0.22), rgba(255,255,255,0)) right center / 20px 100% no-repeat scroll;
+        }
+        /* A dropdown opened by tap on a touch screen, where there is no
+           hover for the markup's group-hover rules to use. The script in
+           tools/chrome.py sets .is-open on the first tap. */
+        .nav-item.is-open > .nav-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
         /* The honeypot field. Off-screen rather than display:none, because a
            bot that reads the CSS skips a hidden field and fills this one. */
         .hp-gate { position: absolute; left: -5000px; top: -5000px; opacity: 0; pointer-events: none; }
@@ -127,19 +178,40 @@
     <script>
     (function () {
         var ID = 'G-TWWS9BQM18';
+        var KEY = 'unicon_consent';
         var referrer = document.referrer;
         var ua = navigator.userAgent || '';
-        var automated = navigator.webdriver === true || /HeadlessChrome|PhantomJS|Puppeteer|Playwright|Lighthouse|bot|crawl|spider|slurp/i.test(ua);
+        var automated = navigator.webdriver === true || /HeadlessChrome|PhantomJS|Puppeteer|Playwright|Lighthouse|bot|crawl|spider|slurp/i.test(ua);
 
         window.dataLayer = window.dataLayer || [];
+        var push = function () { dataLayer.push(arguments); };
+
+        // Consent Mode v2 defaults. This is the first thing in the queue, so
+        // any tag that loads later reads denied before it does anything.
+        push('consent', 'default', {
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            analytics_storage: 'denied',
+            functionality_storage: 'granted',
+            security_storage: 'granted',
+            wait_for_update: 500
+        });
+
         var queue = [];
-        // Collects calls without sending anything until GA is loaded.
+        // Collects key events without sending anything until consent.
         window.gtag = function () { queue.push(arguments); };
-        if (automated) return;
+
+        var read = function () {
+            try { return localStorage.getItem(KEY); } catch (e) { return null; }
+        };
+        var write = function (v) {
+            try { localStorage.setItem(KEY, v); } catch (e) {}
+        };
 
         var loaded = false;
         var start = function () {
-            if (loaded) return;
+            if (loaded || automated) return;
             loaded = true;
 
             var s = document.createElement('script');
@@ -147,10 +219,11 @@
             s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
             document.head.appendChild(s);
 
-            window.gtag = function () { dataLayer.push(arguments); };
-            gtag('js', new Date());
-            gtag('config', ID, { send_page_view: false });
-            gtag('event', 'page_view', {
+            window.gtag = push;
+            push('consent', 'update', { analytics_storage: 'granted' });
+            push('js', new Date());
+            push('config', ID, { send_page_view: false });
+            push('event', 'page_view', {
                 page_location: location.href,
                 page_referrer: referrer,
                 page_title: document.title
@@ -159,27 +232,224 @@
             queue.length = 0;
         };
 
-        var opts = { passive: true, once: true, capture: true };
-        var events = ['scroll', 'mousemove', 'pointerdown', 'touchstart', 'keydown'];
-        for (var i = 0; i < events.length; i++) { window.addEventListener(events[i], start, opts); }
+        window.__uniconConsent = {
+            state: read,
+            grant: function () { write('granted'); start(); },
+            deny: function () {
+                write('denied');
+                // Nothing was sent and nothing will be. The queue is dropped
+                // rather than held, so a later page view cannot replay it.
+                queue.length = 0;
+                window.gtag = function () {};
+            }
+        };
+
+        if (read() === 'granted') { start(); }
     })();
     </script>
     <!-- CHROME:ANALYTICS:END -->
 </head>
-<body class="font-sans selection:bg-unicon-green selection:text-white h-screen flex flex-col">
-    <!-- NATIVE NAVIGATION BAR (Simplified for 404) -->
-    <nav class="w-full z-50 bg-[#0a0a0a]/95 border-b border-gray-800 py-4 absolute top-0">
-        <div class="max-w-[90rem] mx-auto px-6 sm:px-8 lg:px-12 flex justify-between items-center">
-            <a href="https://www.uniconsa.co.za/" target="_top" class="flex items-center gap-3">
-                <img src="/assets/logo/unicon-africa-white.svg" alt="Unicon Africa" width="607" height="210" class="h-7 sm:h-9 w-auto transition-opacity">
-                <div class="h-4 w-[1px] bg-gray-700"></div>
-                <span class="text-[8px] sm:text-[10px] font-mono text-unicon-green-on-dark tracking-[0.2em] uppercase font-bold hidden sm:inline-block">EST. 1991</span>
+<body class="font-sans selection:bg-unicon-green selection:text-white min-h-screen flex flex-col">
+    <!-- CHROME:NAV:START - generated by tools/chrome.py, do not edit by hand -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-[100] transition-all duration-300 bg-[#0a0a0a]/95 backdrop-blur-md border-b border-gray-800 py-3 sm:py-4">
+        <div class="max-w-[90rem] mx-auto px-6 sm:px-8 lg:px-12 flex justify-between items-center gap-6">
+            <a href="https://www.uniconsa.co.za/" target="_top" class="flex items-center gap-3 group relative z-[110]">
+                <img src="/assets/logo/unicon-africa-white.svg" alt="Unicon Africa" width="607" height="210" class="h-7 sm:h-9 w-auto transition-opacity group-hover:opacity-80">
+                <div class="h-4 w-[1px] bg-gray-700 hidden sm:block"></div>
+                <span class="text-[8px] sm:text-[10px] font-mono text-unicon-green-on-dark tracking-[0.2em] uppercase font-bold hidden sm:inline-block whitespace-nowrap">EST. 1991</span>
             </a>
-            <a href="https://www.uniconsa.co.za/contact.html" target="_top" class="px-5 py-2.5 bg-unicon-green text-white text-[10px] font-bold uppercase tracking-widest hover:bg-white hover:text-unicon-black transition-colors rounded-sm shadow-lg">
-                Secure Terminal
-            </a>
+
+            <!-- Desktop menu -->
+            <div class="hidden xl:flex items-center gap-5 2xl:gap-7">
+                <div class="relative group nav-item">
+                    <a href="https://www.uniconsa.co.za/home/about.html" target="_top" class="text-xs font-bold uppercase tracking-widest transition-colors py-2 flex items-center gap-1 text-white hover:text-unicon-green-on-dark">Company <i class="fa-solid fa-chevron-down text-[9px] opacity-70"></i></a>
+                    <div class="nav-dropdown absolute top-full left-0 mt-4 w-52 bg-[#0a0a0a] border border-gray-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0">
+                        <div class="absolute -top-4 left-0 w-full h-4 bg-transparent"></div>
+                        <a href="https://www.uniconsa.co.za/home/about.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Profile</a>
+                        <a href="https://www.uniconsa.co.za/home/history.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">History & Legacy</a>
+                        <a href="https://www.uniconsa.co.za/home/team.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Workforce</a>
+                        <a href="https://www.uniconsa.co.za/home/ethos.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20">Core Ethos</a>
+                    </div>
+                </div>
+                <div class="relative group nav-item">
+                    <a href="https://www.uniconsa.co.za/design.html" target="_top" class="text-xs font-bold uppercase tracking-widest transition-colors py-2 flex items-center gap-1 text-white hover:text-unicon-green-on-dark">Design <i class="fa-solid fa-chevron-down text-[9px] opacity-70"></i></a>
+                    <div class="nav-dropdown absolute top-full left-0 mt-4 w-52 bg-[#0a0a0a] border border-gray-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0">
+                        <div class="absolute -top-4 left-0 w-full h-4 bg-transparent"></div>
+                        <a href="https://www.uniconsa.co.za/design/architecture.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Architectural Plan</a>
+                        <a href="https://www.uniconsa.co.za/design/civil-engineering.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Civil Profiling</a>
+                        <a href="https://www.uniconsa.co.za/design/structural-engineering.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Structural Design</a>
+                        <a href="https://www.uniconsa.co.za/design/mechanical-electrical-engineering-mep.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Mechanical & Electrical</a>
+                        <a href="https://www.uniconsa.co.za/design/constructability.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20">BIM & Constructability</a>
+                    </div>
+                </div>
+                <div class="relative group nav-item">
+                    <a href="https://www.uniconsa.co.za/build.html" target="_top" class="text-xs font-bold uppercase tracking-widest transition-colors py-2 flex items-center gap-1 text-white hover:text-unicon-green-on-dark">Build <i class="fa-solid fa-chevron-down text-[9px] opacity-70"></i></a>
+                    <div class="nav-dropdown absolute top-full left-0 mt-4 w-56 bg-[#0a0a0a] border border-gray-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0">
+                        <div class="absolute -top-4 left-0 w-full h-4 bg-transparent"></div>
+                        <a href="https://www.uniconsa.co.za/build/water-engineering.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Bulk Water</a>
+                        <a href="https://www.uniconsa.co.za/build/civil-engineering.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Heavy Civils</a>
+                        <a href="https://www.uniconsa.co.za/build/structural-engineering.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Structural Concrete</a>
+                        <a href="https://www.uniconsa.co.za/build/mining-infrastructure.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Mining Construction</a>
+                        <a href="https://www.uniconsa.co.za/build/renewable-energy.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Renewable Energy BoP</a>
+                        <a href="https://www.uniconsa.co.za/build/industrial-logistics.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Ports & Logistics</a>
+                        <a href="https://www.uniconsa.co.za/build/agricultural-engineering.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Agricultural EPC</a>
+                        <a href="https://www.uniconsa.co.za/build/general-building.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20">General Building</a>
+                    </div>
+                </div>
+                <div class="relative group nav-item">
+                    <a href="https://www.uniconsa.co.za/solutions.html" target="_top" class="text-xs font-bold uppercase tracking-widest transition-colors py-2 flex items-center gap-1 text-white hover:text-unicon-green-on-dark">Solutions <i class="fa-solid fa-chevron-down text-[9px] opacity-70"></i></a>
+                    <div class="nav-dropdown absolute top-full left-0 mt-4 w-52 bg-[#0a0a0a] border border-gray-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0">
+                        <div class="absolute -top-4 left-0 w-full h-4 bg-transparent"></div>
+                        <a href="https://www.uniconsa.co.za/solutions.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Rural Solutions</a>
+                        <a href="https://www.uniconsa.co.za/solutions/community.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Community</a>
+                        <a href="https://www.uniconsa.co.za/solutions/infrastructure.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Infrastructure</a>
+                        <a href="https://www.uniconsa.co.za/solutions/agri-engineering.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20">Agri-engineering</a>
+                    </div>
+                </div>
+                <div class="relative group nav-item">
+                    <a href="https://www.uniconsa.co.za/manage.html" target="_top" class="text-xs font-bold uppercase tracking-widest transition-colors py-2 flex items-center gap-1 text-white hover:text-unicon-green-on-dark">Manage <i class="fa-solid fa-chevron-down text-[9px] opacity-70"></i></a>
+                    <div class="nav-dropdown absolute top-full left-0 mt-4 w-52 bg-[#0a0a0a] border border-gray-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0">
+                        <div class="absolute -top-4 left-0 w-full h-4 bg-transparent"></div>
+                        <a href="https://www.uniconsa.co.za/manage/project-management.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Project Management</a>
+                        <a href="https://www.uniconsa.co.za/manage/facility-management.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20">Facility Management</a>
+                    </div>
+                </div>
+                <div class="relative group nav-item">
+                    <a href="https://www.uniconsa.co.za/projects.html" target="_top" class="text-xs font-bold uppercase tracking-widest transition-colors py-2 flex items-center gap-1 text-white hover:text-unicon-green-on-dark">Portfolio <i class="fa-solid fa-chevron-down text-[9px] opacity-70"></i></a>
+                    <div class="nav-dropdown absolute top-full left-0 mt-4 w-56 bg-[#0a0a0a] border border-gray-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0">
+                        <div class="absolute -top-4 left-0 w-full h-4 bg-transparent"></div>
+                        <a href="https://www.uniconsa.co.za/projects.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Project Database</a>
+                        <a href="https://www.uniconsa.co.za/locations/pietermaritzburg-midlands.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Pietermaritzburg & Midlands</a>
+                        <a href="https://www.uniconsa.co.za/locations/kwazulu-natal.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">KwaZulu-Natal By District</a>
+                        <a href="https://www.uniconsa.co.za/locations/sadc-region.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">SADC & Cross-Border</a>
+                        <a href="https://www.uniconsa.co.za/projects/2020s-&-active-projects.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">2020s & Active</a>
+                        <a href="https://www.uniconsa.co.za/projects/2010s-archive.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">2010s Archive</a>
+                        <a href="https://www.uniconsa.co.za/projects/2000s-archive.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">2000s Archive</a>
+                        <a href="https://www.uniconsa.co.za/projects/1990s-archive.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">1990s Archive</a>
+                        <a href="https://www.uniconsa.co.za/projects/photo-gallery.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20">Photo Gallery</a>
+                    </div>
+                </div>
+                <div class="relative group">
+                    <a href="https://www.uniconsa.co.za/communications/insights.html" target="_top" class="text-xs font-bold uppercase tracking-widest transition-colors py-2 flex items-center gap-1 text-white hover:text-unicon-green-on-dark">Insights</a>
+                </div>
+                <div class="relative group nav-item">
+                    <a href="https://www.uniconsa.co.za/contact.html" target="_top" class="text-xs font-bold uppercase tracking-widest transition-colors py-2 flex items-center gap-1 text-white hover:text-unicon-green-on-dark">Contact <i class="fa-solid fa-chevron-down text-[9px] opacity-70"></i></a>
+                    <div class="nav-dropdown absolute top-full right-0 mt-4 w-52 bg-[#0a0a0a] border border-gray-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0">
+                        <div class="absolute -top-4 right-0 w-full h-4 bg-transparent"></div>
+                        <a href="https://www.uniconsa.co.za/contact.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Get In Touch</a>
+                        <a href="https://www.uniconsa.co.za/contact/olive-cpm-overview.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Olive CPM</a>
+                        <a href="https://www.uniconsa.co.za/contact/supplier-network.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Vendor Network</a>
+                        <a href="https://www.uniconsa.co.za/contact/join-unicon.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20">Careers</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4 relative z-[110]">
+                <a href="tel:+27664834709" class="hidden md:inline-flex items-center gap-2 whitespace-nowrap font-mono text-[11px] font-bold tracking-tight text-white transition-colors hover:text-unicon-green-on-dark" aria-label="Phone Unicon on +27 66 483 4709"><i class="fa-solid fa-phone text-[10px] text-unicon-green-on-dark" aria-hidden="true"></i>+27 66 483 4709</a>
+                <a href="tel:+27664834709" class="md:hidden p-2 text-white transition-colors hover:text-unicon-green-on-dark" aria-label="Phone Unicon on +27 66 483 4709"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
+                <a href="https://www.uniconsa.co.za/contact.html" target="_top" class="hidden sm:inline-block xl:hidden 2xl:inline-block rounded-sm bg-unicon-green px-5 py-2.5 text-[10px] font-bold uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-unicon-black">Enquire</a>
+                <button id="mobile-menu-btn" class="xl:hidden text-white hover:text-unicon-green-on-dark transition-colors p-2 focus:outline-none" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="mobile-menu">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
         </div>
     </nav>
+
+    <!-- Mobile menu. Sibling of the nav on purpose - see tools/chrome.py -->
+    <div id="mobile-menu-backdrop" class="fixed inset-0 z-[10000] bg-black/60 opacity-0 pointer-events-none transition-opacity duration-300 xl:hidden" aria-hidden="true"></div>
+    <div id="mobile-menu" class="fixed inset-y-0 right-0 w-80 max-w-[85vw] bg-[#0a0a0a] z-[10001] transform translate-x-full transition-transform duration-300 overflow-y-auto overscroll-contain xl:hidden pt-24 pb-[calc(3rem+env(safe-area-inset-bottom))] px-6 border-l border-gray-800 shadow-2xl flex flex-col justify-between">
+        <button id="mobile-menu-close" type="button" class="absolute right-4 top-4 flex h-11 w-11 items-center justify-center text-white transition-colors hover:text-unicon-green-on-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-unicon-green-on-dark" aria-label="Close menu">
+            <i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i>
+        </button>
+        <div class="flex flex-col space-y-6">
+            <!-- Company -->
+            <div>
+                <a href="https://www.uniconsa.co.za/home/about.html" target="_top" class="block text-unicon-green-on-dark text-[10px] uppercase font-mono tracking-widest border-b border-gray-800 pb-2 mb-3 hover:text-white transition-colors">Company</a>
+                <div class="flex flex-col space-y-3 pl-2">
+                    <a href="https://www.uniconsa.co.za/home/about.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">Profile</a>
+                    <a href="https://www.uniconsa.co.za/home/history.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">History & Legacy</a>
+                    <a href="https://www.uniconsa.co.za/home/team.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">Workforce</a>
+                    <a href="https://www.uniconsa.co.za/home/ethos.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">Core Ethos</a>
+                </div>
+            </div>
+            <!-- Design -->
+            <div>
+                <a href="https://www.uniconsa.co.za/design.html" target="_top" class="block text-unicon-green-on-dark text-[10px] uppercase font-mono tracking-widest border-b border-gray-800 pb-2 mb-3 hover:text-white transition-colors">Design</a>
+                <div class="flex flex-col space-y-3 pl-2">
+                    <a href="https://www.uniconsa.co.za/design/architecture.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">Architectural Plan</a>
+                    <a href="https://www.uniconsa.co.za/design/civil-engineering.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">Civil Profiling</a>
+                    <a href="https://www.uniconsa.co.za/design/structural-engineering.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">Structural Design</a>
+                    <a href="https://www.uniconsa.co.za/design/mechanical-electrical-engineering-mep.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">Mechanical & Electrical</a>
+                    <a href="https://www.uniconsa.co.za/design/constructability.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">BIM & Constructability</a>
+                </div>
+            </div>
+            <!-- Build -->
+            <div>
+                <a href="https://www.uniconsa.co.za/build.html" target="_top" class="block text-unicon-green-on-dark text-[10px] uppercase font-mono tracking-widest border-b border-gray-800 pb-2 mb-3 hover:text-white transition-colors">Build</a>
+                <div class="flex flex-col space-y-3 pl-2">
+                    <a href="https://www.uniconsa.co.za/build/water-engineering.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">Bulk Water</a>
+                    <a href="https://www.uniconsa.co.za/build/civil-engineering.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">Heavy Civils</a>
+                    <a href="https://www.uniconsa.co.za/build/structural-engineering.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">Structural Concrete</a>
+                    <a href="https://www.uniconsa.co.za/build/mining-infrastructure.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">Mining Construction</a>
+                    <a href="https://www.uniconsa.co.za/build/renewable-energy.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">Renewable Energy BoP</a>
+                    <a href="https://www.uniconsa.co.za/build/industrial-logistics.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">Ports & Logistics</a>
+                    <a href="https://www.uniconsa.co.za/build/agricultural-engineering.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">Agricultural EPC</a>
+                    <a href="https://www.uniconsa.co.za/build/general-building.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">General Building</a>
+                </div>
+            </div>
+            <!-- Solutions -->
+            <div>
+                <a href="https://www.uniconsa.co.za/solutions.html" target="_top" class="block text-unicon-green-on-dark text-[10px] uppercase font-mono tracking-widest border-b border-gray-800 pb-2 mb-3 hover:text-white transition-colors">Solutions</a>
+                <div class="flex flex-col space-y-3 pl-2">
+                    <a href="https://www.uniconsa.co.za/solutions.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">Rural Solutions</a>
+                    <a href="https://www.uniconsa.co.za/solutions/community.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">Community</a>
+                    <a href="https://www.uniconsa.co.za/solutions/infrastructure.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">Infrastructure</a>
+                    <a href="https://www.uniconsa.co.za/solutions/agri-engineering.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">Agri-engineering</a>
+                </div>
+            </div>
+            <!-- Manage -->
+            <div>
+                <a href="https://www.uniconsa.co.za/manage.html" target="_top" class="block text-unicon-green-on-dark text-[10px] uppercase font-mono tracking-widest border-b border-gray-800 pb-2 mb-3 hover:text-white transition-colors">Manage</a>
+                <div class="flex flex-col space-y-3 pl-2">
+                    <a href="https://www.uniconsa.co.za/manage/project-management.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">Project Management</a>
+                    <a href="https://www.uniconsa.co.za/manage/facility-management.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">Facility Management</a>
+                </div>
+            </div>
+            <!-- Portfolio -->
+            <div>
+                <a href="https://www.uniconsa.co.za/projects.html" target="_top" class="block text-unicon-green-on-dark text-[10px] uppercase font-mono tracking-widest border-b border-gray-800 pb-2 mb-3 hover:text-white transition-colors">Portfolio</a>
+                <div class="flex flex-col space-y-3 pl-2">
+                    <a href="https://www.uniconsa.co.za/projects.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">Project Database</a>
+                    <a href="https://www.uniconsa.co.za/locations/pietermaritzburg-midlands.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">Pietermaritzburg & Midlands</a>
+                    <a href="https://www.uniconsa.co.za/locations/kwazulu-natal.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">KwaZulu-Natal By District</a>
+                    <a href="https://www.uniconsa.co.za/locations/sadc-region.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">SADC & Cross-Border</a>
+                    <a href="https://www.uniconsa.co.za/projects/2020s-&-active-projects.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">2020s & Active</a>
+                    <a href="https://www.uniconsa.co.za/projects/2010s-archive.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">2010s Archive</a>
+                    <a href="https://www.uniconsa.co.za/projects/2000s-archive.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">2000s Archive</a>
+                    <a href="https://www.uniconsa.co.za/projects/1990s-archive.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">1990s Archive</a>
+                    <a href="https://www.uniconsa.co.za/projects/photo-gallery.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">Photo Gallery</a>
+                </div>
+            </div>
+            <!-- Insights -->
+            <div>
+                <a href="https://www.uniconsa.co.za/communications/insights.html" target="_top" class="block text-unicon-green-on-dark text-[10px] uppercase font-mono tracking-widest border-b border-gray-800 pb-2 mb-3 hover:text-white transition-colors">Insights</a>
+            </div>
+            <!-- Contact -->
+            <div>
+                <a href="https://www.uniconsa.co.za/contact.html" target="_top" class="block text-unicon-green-on-dark text-[10px] uppercase font-mono tracking-widest border-b border-gray-800 pb-2 mb-3 hover:text-white transition-colors">Contact</a>
+                <div class="flex flex-col space-y-3 pl-2">
+                    <a href="https://www.uniconsa.co.za/contact.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">Get In Touch</a>
+                    <a href="https://www.uniconsa.co.za/contact/olive-cpm-overview.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">Olive CPM</a>
+                    <a href="https://www.uniconsa.co.za/contact/supplier-network.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">Vendor Network</a>
+                    <a href="https://www.uniconsa.co.za/contact/join-unicon.html" target="_top" class="text-sm font-bold uppercase tracking-wide text-white hover:text-unicon-green-on-dark">Careers</a>
+                </div>
+            </div>
+        </div>
+        <div class="mt-8 border-t border-gray-800 pt-6">
+            <a href="https://www.uniconsa.co.za/contact.html" target="_top" class="block rounded-sm bg-unicon-green py-4 text-center text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-unicon-black">Contact Us</a>
+        </div>
+    </div>
+    <!-- CHROME:NAV:END -->
 
     <!-- ERROR CONTENT -->
     <main class="flex-grow flex items-center justify-center bg-blueprint-dark relative">
@@ -211,6 +481,344 @@
             </div>
         </div>
     </main>
+    <!-- CHROME:FOOTER:START - generated by tools/chrome.py, do not edit by hand -->
+    <footer class="footer-container text-unicon-black pt-20 pb-10 border-t border-unicon-border relative overflow-hidden bg-white">
+        <div class="max-w-[90rem] mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-16 mb-16">
+                <div class="lg:col-span-4">
+                    <div class="flex items-center gap-4 mb-8">
+                        <img src="/assets/logo/unicon-africa-black.svg" alt="Unicon Africa" width="607" height="210" class="h-11 md:h-14 w-auto" loading="lazy" decoding="async">
+                        <div class="h-6 w-[1px] bg-unicon-border ml-2"></div>
+                        <span class="text-[10px] font-mono text-unicon-green tracking-[0.2em] uppercase font-bold">EST. 1991</span>
+                    </div>
+                    <p class="text-gray-500 text-sm font-light leading-relaxed mb-10 max-w-sm">
+                        Uncompromising quality and engineering excellence in South Africa. Specialists in water retaining structures, civils, and turnkey construction.
+                    </p>
+                    <div class="bg-unicon-slate border border-unicon-border p-5 rounded-sm shadow-sm relative overflow-hidden group">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 bg-unicon-green rounded-full"></div>
+                                <span class="text-[10px] font-mono text-unicon-green uppercase tracking-widest font-bold">Head Office</span>
+                            </div>
+                            <span class="text-[8px] text-unicon-muted font-mono tracking-widest uppercase">KWAZULU-NATAL</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 border-t border-white pt-4">
+                            <div>
+                                <p class="text-[8px] text-unicon-muted uppercase font-mono mb-1">Completed Works</p>
+                                <p class="text-xs font-bold text-unicon-black uppercase">91 Projects</p>
+                            </div>
+                            <div>
+                                <p class="text-[8px] text-unicon-muted uppercase font-mono mb-1">Established</p>
+                                <p class="text-xs font-bold text-unicon-black uppercase">1991</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-2">
+                    <h4 class="text-[10px] font-bold uppercase tracking-[0.2em] text-unicon-green mb-8 border-l-2 border-unicon-green pl-3">Sectors</h4>
+                    <ul class="space-y-4 text-xs font-light text-gray-500">
+                        <li><a href="https://www.uniconsa.co.za/build/water-engineering.html" target="_top" class="hover:text-unicon-green transition-colors link-underline">Bulk Water</a></li>
+                        <li><a href="https://www.uniconsa.co.za/build/civil-engineering.html" target="_top" class="hover:text-unicon-green transition-colors link-underline">Civils & Earthworks</a></li>
+                        <li><a href="https://www.uniconsa.co.za/build/general-building.html" target="_top" class="hover:text-unicon-green transition-colors link-underline">Commercial Building</a></li>
+                        <li><a href="https://www.uniconsa.co.za/build/agricultural-engineering.html" target="_top" class="hover:text-unicon-green transition-colors link-underline">Agricultural Build</a></li>
+                        <li><a href="https://www.uniconsa.co.za/build/mining-infrastructure.html" target="_top" class="hover:text-unicon-green transition-colors link-underline">Mining Construction</a></li>
+                    </ul>
+                </div>
+                <div class="lg:col-span-2">
+                    <h4 class="text-[10px] font-bold uppercase tracking-[0.2em] text-unicon-green mb-8 border-l-2 border-unicon-green pl-3">Company</h4>
+                    <ul class="space-y-4 text-xs font-light text-gray-500">
+                        <li><a href="https://www.uniconsa.co.za/projects.html" target="_top" class="hover:text-unicon-green transition-colors link-underline">Our Projects</a></li>
+                        <li><a href="https://www.uniconsa.co.za/locations/pietermaritzburg-midlands.html" target="_top" class="hover:text-unicon-green transition-colors link-underline">Pietermaritzburg & Midlands</a></li>
+                        <li><a href="https://www.uniconsa.co.za/locations/kwazulu-natal.html" target="_top" class="hover:text-unicon-green transition-colors link-underline">KwaZulu-Natal By District</a></li>
+                        <li><a href="https://www.uniconsa.co.za/locations/sadc-region.html" target="_top" class="hover:text-unicon-green transition-colors link-underline">SADC & Cross-Border</a></li>
+                        <li><a href="https://www.uniconsa.co.za/home/history.html" target="_top" class="hover:text-unicon-green transition-colors link-underline">Company History</a></li>
+                        <li><a href="https://www.uniconsa.co.za/design/constructability.html" target="_top" class="hover:text-unicon-green transition-colors link-underline">Construction Tech</a></li>
+                        <li><a href="https://www.uniconsa.co.za/communications/insights.html" target="_top" class="hover:text-unicon-green transition-colors link-underline">Insights & News</a></li>
+                        <li><a href="https://www.uniconsa.co.za/contact/supplier-network.html" target="_top" class="hover:text-unicon-green transition-colors link-underline">Vendor Network</a></li>
+                        <li><a href="https://www.uniconsa.co.za/contact/join-unicon.html" target="_top" class="hover:text-unicon-green transition-colors link-underline">Careers</a></li>
+                        <li><a href="https://www.uniconsa.co.za/contact.html" target="_top" class="hover:text-unicon-green transition-colors link-underline">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="lg:col-span-4">
+                    <h4 class="text-[10px] font-bold uppercase tracking-[0.2em] text-unicon-green mb-8 border-l-2 border-unicon-green pl-3">Head Office</h4>
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <i class="fa-solid fa-location-crosshairs text-unicon-green mt-1 text-sm opacity-70"></i>
+                            <div>
+                                <p class="text-xs font-bold text-unicon-black tracking-tight">Office 2 Level, One Offices</p>
+                                <p class="text-xs font-bold text-unicon-black tracking-tight">10 Hilton Ave, Leonard</p>
+                                <p class="text-[10px] text-gray-500 font-light mt-1">Hilton, 3245</p>
+                                <p class="text-[10px] text-gray-500 font-light">KwaZulu-Natal, South Africa</p>
+                                <a href="https://maps.app.goo.gl/CYPtcrXV1PaPb5Zh9" target="_blank" rel="noopener noreferrer" class="text-[9px] font-bold text-unicon-green uppercase tracking-widest mt-2 block hover:underline">View Map Location</a>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i class="fa-solid fa-phone-volume text-unicon-green mt-1 text-sm opacity-70"></i>
+                            <div>
+                                <p class="text-[10px] text-unicon-subtle uppercase tracking-widest font-mono mb-1">Direct Contact</p>
+                                <a href="tel:+27664834709" class="text-xs font-bold text-unicon-black hover:text-unicon-green transition-colors font-mono tracking-tighter">+27 66 483 4709</a>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i class="fa-solid fa-envelope text-unicon-green mt-1 text-sm opacity-70"></i>
+                            <div>
+                                <p class="text-[10px] text-unicon-subtle uppercase tracking-widest font-mono mb-1">Enquiries</p>
+                                <a href="mailto:info@uniconsa.co.za" class="text-xs font-bold text-unicon-black hover:text-unicon-green transition-colors tracking-tight">info@uniconsa.co.za</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-unicon-border flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex flex-wrap justify-center md:justify-start items-center gap-6">
+                    <p class="text-[10px] text-unicon-subtle uppercase tracking-widest">&copy; <span id="year-footer"></span> Unicon Construction SA (Pty) Ltd</p>
+                    <p class="text-[10px] uppercase tracking-widest">
+                        <a href="https://www.uniconsa.co.za/legal/privacy-policy.html" target="_top" class="text-unicon-subtle hover:text-unicon-green transition-colors">Privacy notice</a>
+                        <span class="mx-3 inline-block h-3 w-px bg-unicon-border align-middle" aria-hidden="true"></span>
+                        <a href="https://www.uniconsa.co.za/legal/paia-manual.html" target="_top" class="text-unicon-subtle hover:text-unicon-green transition-colors">PAIA manual</a>
+                        <span class="mx-3 inline-block h-3 w-px bg-unicon-border align-middle" aria-hidden="true"></span>
+                        <a href="#cookie-settings" class="text-unicon-subtle hover:text-unicon-green transition-colors">Cookie settings</a>
+                    </p>
+                </div>
+                <div class="flex gap-6 items-center">
+                    <div class="flex gap-4 items-center">
+                        <a href="https://www.linkedin.com/company/unicon-construction" target="_blank" rel="noopener noreferrer" class="text-unicon-subtle hover:text-[#0a66c2] transition-colors" aria-label="Unicon Africa on LinkedIn">
+                            <i class="fa-brands fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="https://www.facebook.com/uniconconstruction" target="_blank" rel="noopener noreferrer" class="text-unicon-subtle hover:text-[#1877f2] transition-colors" aria-label="Unicon Africa on Facebook">
+                            <i class="fa-brands fa-facebook text-xl"></i>
+                        </a>
+                    </div>
+                    <div class="w-[1px] h-6 bg-gray-300 hidden sm:block"></div>
+                    <p class="text-[9px] font-mono text-unicon-subtle uppercase tracking-tighter">
+                        Quality <span class="text-unicon-green font-bold">Construction</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- CHROME:FOOTER:END -->
+
+    <!-- CHROME:CONSENT:START - generated by tools/chrome.py, do not edit by hand -->
+    <div id="cookie-banner" role="region" aria-label="Cookies and analytics" class="fixed bottom-0 left-0 w-full bg-[#0a0a0a]/95 backdrop-blur-md border-t border-unicon-green z-[9999] transform translate-y-full transition-transform duration-500 p-4 sm:px-8">
+        <div class="mx-auto flex max-w-[90rem] flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
+            <div class="flex items-start gap-4">
+                <i class="fa-solid fa-shield-halved text-unicon-green-on-dark text-xl mt-1 hidden sm:block" aria-hidden="true"></i>
+                <div>
+                    <h4 class="text-white text-xs font-bold uppercase tracking-widest mb-1">Cookies and analytics</h4>
+                    <p class="text-gray-300 text-[11px] sm:text-xs font-light leading-relaxed max-w-3xl">
+                        This site sets the cookies it needs to work. We would also like to measure
+                        how the site is used, with Google Analytics. That part is optional and is
+                        switched off until you choose it. You can change your mind at any time.
+                        Read our <a href="https://www.uniconsa.co.za/legal/privacy-policy.html" target="_top" class="text-unicon-green-on-dark underline underline-offset-2 hover:text-white">privacy notice</a>
+                        and <a href="https://www.uniconsa.co.za/legal/paia-manual.html" target="_top" class="text-unicon-green-on-dark underline underline-offset-2 hover:text-white">PAIA manual</a>.
+                    </p>
+                    <div id="consent-settings" class="mt-4 space-y-3 border-t border-gray-700 pt-4" hidden>
+                        <label class="flex items-start gap-3 text-[11px] font-light text-gray-300">
+                            <input type="checkbox" checked disabled class="mt-0.5 h-4 w-4 shrink-0 accent-[#7f9c87]">
+                            <span><span class="font-bold text-white">Essential.</span> Needed for the
+                            site to work and for your choice here to be remembered. Always on.</span>
+                        </label>
+                        <label class="flex items-start gap-3 text-[11px] font-light text-gray-300">
+                            <input type="checkbox" id="consent-analytics" class="mt-0.5 h-4 w-4 shrink-0 accent-[#7f9c87]">
+                            <span><span class="font-bold text-white">Analytics.</span> Google
+                            Analytics, so we can see which pages are read and which are not. No
+                            advertising and no profiling.</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="flex shrink-0 flex-col gap-3 sm:flex-row">
+                <button type="button" id="consent-accept" class="rounded-sm bg-unicon-green px-6 py-2.5 text-[10px] font-bold uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-unicon-black whitespace-nowrap">
+                    Accept analytics
+                </button>
+                <button type="button" id="consent-decline" class="rounded-sm border border-gray-500 px-6 py-2.5 text-[10px] font-bold uppercase tracking-widest text-white transition-colors hover:border-white whitespace-nowrap">
+                    Decline
+                </button>
+                <button type="button" id="consent-settings-btn" aria-expanded="false" aria-controls="consent-settings" class="rounded-sm px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest text-gray-300 transition-colors hover:text-white whitespace-nowrap">
+                    Settings
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (function () {
+        var banner = document.getElementById('cookie-banner');
+        if (!banner) return;
+        var accept = document.getElementById('consent-accept');
+        var decline = document.getElementById('consent-decline');
+        var settingsBtn = document.getElementById('consent-settings-btn');
+        var settings = document.getElementById('consent-settings');
+        var analytics = document.getElementById('consent-analytics');
+        var api = window.__uniconConsent || {};
+
+        // The WhatsApp button is bottom-right and the banner is full width, so
+        // the two collide. The button is lifted clear and hidden while a
+        // choice is open, which is the only arrangement that cannot overlap at
+        // some viewport width.
+        var lift = function () {
+            var open = !banner.classList.contains('translate-y-full');
+            document.documentElement.style.setProperty(
+                '--fab-lift', open ? banner.offsetHeight + 16 + 'px' : '0px');
+            document.documentElement.setAttribute('data-consent', open ? 'open' : 'closed');
+        };
+        var close = function () {
+            banner.classList.add('translate-y-full');
+            lift();
+        };
+        var open = function () {
+            banner.classList.remove('translate-y-full');
+            lift();
+        };
+
+        if (!api.state || api.state() === null) {
+            setTimeout(open, 1200);
+        }
+        accept.addEventListener('click', function () {
+            // With the settings panel open the checkbox is the answer; with it
+            // closed the button says what it does.
+            var wants = settings.hidden ? true : !!(analytics && analytics.checked);
+            if (wants && api.grant) { api.grant(); } else if (api.deny) { api.deny(); }
+            close();
+        });
+        decline.addEventListener('click', function () {
+            if (api.deny) { api.deny(); }
+            close();
+        });
+        settingsBtn.addEventListener('click', function () {
+            var showing = !settings.hidden;
+            settings.hidden = showing;
+            settingsBtn.setAttribute('aria-expanded', String(!showing));
+            accept.textContent = showing ? 'Accept analytics' : 'Save choices';
+            lift();
+        });
+        window.addEventListener('resize', lift);
+        // So a visitor can change their mind: any link to #cookie-settings
+        // reopens this, which is what the privacy notice points at.
+        document.addEventListener('click', function (ev) {
+            var a = ev.target && ev.target.closest ? ev.target.closest('a[href$="#cookie-settings"]') : null;
+            if (!a) return;
+            ev.preventDefault();
+            settings.hidden = false;
+            settingsBtn.setAttribute('aria-expanded', 'true');
+            accept.textContent = 'Save choices';
+            if (analytics) { analytics.checked = api.state && api.state() === 'granted'; }
+            open();
+        });
+    })();
+    </script>
+    <!-- CHROME:CONSENT:END -->
+
+<!-- CHROME:MENU:START - generated by tools/chrome.py, do not edit by hand -->
+    <script>
+    (function () {
+        var btn = document.getElementById('mobile-menu-btn');
+        var menu = document.getElementById('mobile-menu');
+        if (!btn || !menu) return;
+        var back = document.getElementById('mobile-menu-backdrop');
+        var shut = document.getElementById('mobile-menu-close');
+        var icon = btn.querySelector('i');
+        var root = document.documentElement;
+        var heldOverflow = '';
+
+        function isOpen() { return !menu.classList.contains('translate-x-full'); }
+
+        function setMenu(closed) {
+            if (closed === !isOpen()) return;      // already there; do not stack state
+            menu.classList.toggle('translate-x-full', closed);
+            btn.setAttribute('aria-expanded', String(!closed));
+            if (icon) {
+                icon.classList.toggle('fa-xmark', !closed);
+                icon.classList.toggle('fa-bars', closed);
+            }
+            if (back) {
+                back.classList.toggle('opacity-0', closed);
+                back.classList.toggle('pointer-events-none', closed);
+            }
+            // The WhatsApp button is fixed at z-9998 and would otherwise
+            // float over the panel. tools/theme.py hides it on this flag.
+            root.setAttribute('data-menu', closed ? 'closed' : 'open');
+            // The page behind a modal panel must not scroll under it.
+            if (closed) {
+                root.style.overflow = heldOverflow;
+            } else {
+                heldOverflow = root.style.overflow || '';
+                root.style.overflow = 'hidden';
+            }
+            // Focus follows the panel, so a keyboard or screen reader is not
+            // left behind it with no way back.
+            if (!closed) {
+                (shut || menu.querySelector('a') || menu).focus();
+            } else if (document.activeElement && menu.contains(document.activeElement)) {
+                btn.focus();
+            }
+        }
+
+        btn.addEventListener('click', function (e) { e.stopPropagation(); setMenu(isOpen()); });
+        if (shut) shut.addEventListener('click', function (e) { e.stopPropagation(); setMenu(true); });
+        if (back) back.addEventListener('click', function () { setMenu(true); });
+        Array.prototype.forEach.call(menu.querySelectorAll('a'), function (a) {
+            a.addEventListener('click', function () { setMenu(true); });
+        });
+        document.addEventListener('click', function (e) {
+            if (isOpen() && !menu.contains(e.target) && !btn.contains(e.target)) setMenu(true);
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') setMenu(true);
+        });
+        // The desktop row comes back at 1280. A drawer left open behind it
+        // would keep the page scroll-locked with nothing visible to close.
+        window.addEventListener('resize', function () {
+            if (window.innerWidth >= 1280) setMenu(true);
+        });
+    })();
+
+    // The desktop dropdowns open on hover, which a touch screen does not
+    // have. On an iPad in landscape, or a touch laptop, a tap on Company or
+    // Build simply followed the hub link and the sub-pages below it could
+    // not be reached at all. Here the first tap opens the panel and the
+    // second follows the link. Pointer devices are untouched: the hover
+    // rules in the markup still do the work there.
+    (function () {
+        if (!document.querySelectorAll || !window.matchMedia) return;
+        if (!window.matchMedia('(hover: none)').matches) return;
+        var items = Array.prototype.slice.call(document.querySelectorAll('.nav-item'));
+        if (!items.length) return;
+
+        function close(item) {
+            item.classList.remove('is-open');
+            var a = item.querySelector('a');
+            if (a) a.setAttribute('aria-expanded', 'false');
+        }
+        function closeAll(except) {
+            items.forEach(function (i) { if (i !== except) close(i); });
+        }
+
+        items.forEach(function (item) {
+            var top = item.querySelector('a');
+            if (!top || !item.querySelector('.nav-dropdown')) return;
+            top.setAttribute('aria-haspopup', 'true');
+            top.setAttribute('aria-expanded', 'false');
+            top.addEventListener('click', function (e) {
+                if (item.classList.contains('is-open')) return;   // second tap follows the link
+                e.preventDefault();
+                closeAll(item);
+                item.classList.add('is-open');
+                top.setAttribute('aria-expanded', 'true');
+            });
+        });
+
+        document.addEventListener('click', function (e) {
+            var inside = items.some(function (i) { return i.contains(e.target); });
+            if (!inside) closeAll(null);
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeAll(null);
+        });
+    })();
+    </script>
+    <!-- CHROME:MENU:END -->
 <!-- CHROME:TRACKING:START - generated by tools/chrome.py, do not edit by hand -->
     <script>
     (function () {
