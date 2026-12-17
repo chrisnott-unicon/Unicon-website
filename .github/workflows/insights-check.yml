@@ -130,6 +130,9 @@ jobs:
       - name: Check the mobile drawer
         run: node tools/menu.test.mjs
 
+      - name: Check the copyright year is filled on every page
+        run: node tools/footer_year.test.mjs
+
       - name: Check XML is well formed
         run: |
           python3 - <<'PY'

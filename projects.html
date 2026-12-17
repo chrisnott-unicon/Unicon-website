@@ -4298,6 +4298,17 @@
             </div>
         </div>
     </footer>
+    <script>
+    // The year in the copyright line. This used to be left to each page's own
+    // script, which meant a page could carry the footer and show no year at
+    // all - 404.html did exactly that the moment it was put on the shared
+    // footer. It ships with the markup it fills now, so the two cannot be
+    // separated. tools/footer_year.test.mjs holds that.
+    (function () {
+        var y = document.getElementById('year-footer');
+        if (y) y.textContent = new Date().getFullYear();
+    })();
+    </script>
     <!-- CHROME:FOOTER:END -->
 
     <div id="lightbox" class="fixed inset-0 z-[10001] hidden items-center justify-center bg-black/95 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Enlarged project photograph">
