@@ -65,10 +65,13 @@ REQUIRED = {
 
 
 # Hand-written classes, as opposed to Tailwind utilities. tools/theme.py owns
-# the first four; the rest belong to the page that uses them.
+# the first row and a half - the WhatsApp button, the nav dropdown hooks and
+# the sideways-scroll cue moved there so they could be changed in one place -
+# and the rest belong to the page that uses them.
 CUSTOM_CLASSES = {
     "bg-pattern", "bg-blueprint", "bg-blueprint-dark", "link-underline",
-    "whatsapp-fab", "animate-fade-up", "timeline-line", "no-scrollbar",
+    "whatsapp-fab", "nav-item", "nav-dropdown", "scroll-cue-dark",
+    "animate-fade-up", "timeline-line", "no-scrollbar",
     "hero-img", "hero-img-container", "text-outline",
     "motif-chevron", "motif-chevron-dark", "motif-lozenge", "motif-lozenge-dark",
     "motif-frieze", "motif-frieze-dark",

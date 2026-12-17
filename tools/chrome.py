@@ -193,7 +193,9 @@ def nav(page: str) -> str:
         '        <div class="max-w-[90rem] mx-auto px-6 sm:px-8 lg:px-12 flex justify-between items-center gap-6">',
         f'            <a href="{u("index.html")}" target="_top" class="flex items-center gap-3 group relative z-[110]">',
         f'                <img src="{LOGO_WHITE}" alt="{company.LOGO_ALT}" width="{LOGO_W}" height="{LOGO_H}" class="h-7 sm:h-9 w-auto transition-opacity group-hover:opacity-80">',
-        '                <div class="h-4 w-[1px] bg-gray-700"></div>',
+        # Hidden with the text it divides. On its own under 640px it read as
+        # a stray vertical line beside the logo.
+        '                <div class="h-4 w-[1px] bg-gray-700 hidden sm:block"></div>',
         '                <span class="text-[8px] sm:text-[10px] font-mono text-unicon-green-on-dark tracking-[0.2em] uppercase font-bold hidden sm:inline-block whitespace-nowrap">EST. 1991</span>',
         '            </a>',
         '',
@@ -210,10 +212,13 @@ def nav(page: str) -> str:
             out.append(f'                    <a href="{u(hub)}" target="_top" class="{TOP} {colour}">{label}</a>')
             out.append('                </div>')
             continue
+        # nav-item / nav-dropdown are the hooks the touch script and
+        # tools/theme.py use. group-focus-within opens the panel for a
+        # keyboard, which hover alone never did.
         out += [
-            '                <div class="relative group">',
+            '                <div class="relative group nav-item">',
             f'                    <a href="{u(hub)}" target="_top" class="{TOP} {colour}">{label} <i class="fa-solid fa-chevron-down text-[9px] opacity-70"></i></a>',
-            f'                    <div class="absolute top-full {align} mt-4 {width} bg-[#0a0a0a] border border-gray-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0">',
+            f'                    <div class="nav-dropdown absolute top-full {align} mt-4 {width} bg-[#0a0a0a] border border-gray-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0">',
             f'                        <div class="absolute -top-4 {align} w-full h-4 bg-transparent"></div>',
         ]
         for i, (sl, sp) in enumerate(subs):
@@ -312,7 +317,7 @@ def consent(page: str) -> str:
     old key is deliberately not honoured: an acknowledgement is not an opt-in,
     so anyone who clicked the old button is asked again.
     """
-    return f"""    <div id="cookie-banner" role="region" aria-label="Cookies and analytics" class="fixed bottom-0 left-0 w-full bg-[#0a0a0a]/95 backdrop-blur-md border-t border-unicon-green z-[9999] transform translate-y-full transition-transform duration-500 p-4 sm:px-8 shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
+    return f"""    <div id="cookie-banner" role="region" aria-label="Cookies and analytics" class="fixed bottom-0 left-0 w-full bg-[#0a0a0a]/95 backdrop-blur-md border-t border-unicon-green z-[9999] transform translate-y-full transition-transform duration-500 p-4 sm:px-8">
         <div class="mx-auto flex max-w-[90rem] flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
             <div class="flex items-start gap-4">
                 <i class="fa-solid fa-shield-halved text-unicon-green-on-dark text-xl mt-1 hidden sm:block" aria-hidden="true"></i>
@@ -895,8 +900,8 @@ def pages() -> list[str]:
     for f in sorted(glob.glob(os.path.join(ROOT, "**", "*.html"), recursive=True)):
         rel = os.path.relpath(f, ROOT).replace(os.sep, "/")
         s = open(f, encoding="utf-8").read()
-        if 'http-equiv="refresh"' in s or rel == "404.html":
-            continue                                    # redirect stubs and the 404 keep their own markup
+        if 'http-equiv="refresh"' in s:
+            continue                                    # redirect stubs keep their own markup
         out.append(rel)
     return out
 
@@ -945,6 +950,9 @@ def menu_script() -> str:
                 back.classList.toggle('opacity-0', closed);
                 back.classList.toggle('pointer-events-none', closed);
             }
+            // The WhatsApp button is fixed at z-9998 and would otherwise
+            // float over the panel. tools/theme.py hides it on this flag.
+            root.setAttribute('data-menu', closed ? 'closed' : 'open');
             // The page behind a modal panel must not scroll under it.
             if (closed) {
                 root.style.overflow = heldOverflow;
@@ -977,6 +985,50 @@ def menu_script() -> str:
         // would keep the page scroll-locked with nothing visible to close.
         window.addEventListener('resize', function () {
             if (window.innerWidth >= 1280) setMenu(true);
+        });
+    })();
+
+    // The desktop dropdowns open on hover, which a touch screen does not
+    // have. On an iPad in landscape, or a touch laptop, a tap on Company or
+    // Build simply followed the hub link and the sub-pages below it could
+    // not be reached at all. Here the first tap opens the panel and the
+    // second follows the link. Pointer devices are untouched: the hover
+    // rules in the markup still do the work there.
+    (function () {
+        if (!document.querySelectorAll || !window.matchMedia) return;
+        if (!window.matchMedia('(hover: none)').matches) return;
+        var items = Array.prototype.slice.call(document.querySelectorAll('.nav-item'));
+        if (!items.length) return;
+
+        function close(item) {
+            item.classList.remove('is-open');
+            var a = item.querySelector('a');
+            if (a) a.setAttribute('aria-expanded', 'false');
+        }
+        function closeAll(except) {
+            items.forEach(function (i) { if (i !== except) close(i); });
+        }
+
+        items.forEach(function (item) {
+            var top = item.querySelector('a');
+            if (!top || !item.querySelector('.nav-dropdown')) return;
+            top.setAttribute('aria-haspopup', 'true');
+            top.setAttribute('aria-expanded', 'false');
+            top.addEventListener('click', function (e) {
+                if (item.classList.contains('is-open')) return;   // second tap follows the link
+                e.preventDefault();
+                closeAll(item);
+                item.classList.add('is-open');
+                top.setAttribute('aria-expanded', 'true');
+            });
+        });
+
+        document.addEventListener('click', function (e) {
+            var inside = items.some(function (i) { return i.contains(e.target); });
+            if (!inside) closeAll(null);
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeAll(null);
         });
     })();
     </script>"""

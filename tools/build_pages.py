@@ -161,7 +161,7 @@ def hero(slug, c):
                 <span class="text-gray-400">/</span>
                 <span class="bg-unicon-black px-3 py-1 text-white">{e(c["h1"][0].rstrip("&"))} {e(c["h1"][1].rstrip("."))}</span>
             </div>
-            <h1 class="mb-8 text-5xl font-extrabold uppercase leading-[0.85] tracking-tighter sm:text-7xl lg:text-[7rem]">
+            <h1 class="mb-8 text-4xl font-extrabold uppercase leading-[0.85] tracking-tighter sm:text-7xl lg:text-[7rem]">
                 {c["h1"][0]} <br><span class="text-outline">{c["h1"][1]}</span>
             </h1>
             <div class="grid grid-cols-1 gap-10 border-t border-unicon-border pt-10 lg:grid-cols-12">

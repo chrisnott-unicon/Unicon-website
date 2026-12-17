@@ -146,11 +146,62 @@ UTILITIES = """        /* The brand faces, served from this site rather than fro
         .link-underline { position: relative; }
         .link-underline::after { content: ''; position: absolute; width: 0; height: 1px; bottom: -2px; left: 0; background-color: #475c4d; transition: width 0.3s ease; }
         .link-underline:hover::after { width: 100%; }
-        /* The consent banner is full width at the bottom and the WhatsApp
-           button is bottom-right, so they collided. --fab-lift raises the
-           button clear; this hides it outright while a choice is open, which
-           is the only arrangement that cannot overlap at some width. */
-        html[data-consent="open"] .whatsapp-fab { opacity: 0; pointer-events: none; }
+        /* The WhatsApp button. This lived in each page's own <style> block,
+           byte for byte the same on all sixty, so a change to it could not be
+           made in one place - which is why it kept its desktop size on
+           phones. It is generated here now.
+
+           At 60px, 30px from each edge, it sat over the ends of text lines,
+           over select arrows and over buttons as the page scrolled. Under
+           640px it is 48px at 16px, which clears them. env(safe-area-inset-
+           bottom) keeps it above the iPhone home indicator and --fab-lift
+           raises it over the consent banner. */
+        .whatsapp-fab { position: fixed; bottom: calc(30px + env(safe-area-inset-bottom) + var(--fab-lift, 0px)); right: 30px; background-color: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 9998; transition: transform 0.3s ease, bottom 0.3s ease; text-decoration: none; }
+        .whatsapp-fab:hover { transform: scale(1.1); }
+        @keyframes pulse-dot { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); } 70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(37, 211, 102, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+        .whatsapp-fab::after { content: ''; position: absolute; top: -5px; left: -5px; right: -5px; bottom: -5px; border-radius: 50%; border: 2px solid #25D366; animation: pulse-dot 2s infinite; opacity: 0; }
+        @media (max-width: 639px) {
+            .whatsapp-fab { width: 48px; height: 48px; font-size: 26px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom) + var(--fab-lift, 0px)); }
+            /* So the last footer line is not sitting under the button. */
+            footer { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+            /* Safari on iPhone zooms the whole page when a field smaller than
+               16px takes focus, and it does not zoom back out. The forms are
+               set in text-sm and text-xs, so every one of them did it. This
+               is the floor on phones only; the desktop sizes are untouched.
+               Done here rather than per field so a new form cannot
+               reintroduce it, and without maximum-scale or user-scalable=no,
+               which would take pinch zoom away from everyone. */
+            :is(input, select, textarea):not([type="hidden"]) { font-size: 16px; }
+        }
+        /* The button is fixed and near the top of the stack, so it has to get
+           out of the way of anything that covers the page: the consent
+           banner, the menu drawer and an enlarged photograph. Hiding it
+           outright is the only arrangement that cannot overlap at some
+           viewport width. */
+        html[data-consent="open"] .whatsapp-fab,
+        html[data-menu="open"] .whatsapp-fab,
+        html[data-lightbox="open"] .whatsapp-fab { opacity: 0; pointer-events: none; }
+        /* The consent banner is parked off screen with translate-y-full when
+           it is closed, but a shadow is painted outside the box and fell back
+           into the viewport as a dark strip along the bottom of every page.
+           It is drawn only while the banner is actually up. */
+        html[data-consent="open"] #cookie-banner { box-shadow: 0 -10px 30px rgba(0,0,0,0.5); }
+        /* A cue that a row scrolls sideways, for the strips that carry
+           .no-scrollbar and so show nothing at all. The two 'local' layers
+           scroll with the content and sit over the two fixed ones, so each
+           shadow appears only while there is more to see in that direction
+           and goes when the row is at its end. No script involved. */
+        .scroll-cue-dark {
+            background:
+                linear-gradient(to right, #0a0a0a 30%, rgba(10,10,10,0)) left center / 36px 100% no-repeat local,
+                linear-gradient(to left, #0a0a0a 30%, rgba(10,10,10,0)) right center / 36px 100% no-repeat local,
+                linear-gradient(to right, rgba(255,255,255,0.22), rgba(255,255,255,0)) left center / 20px 100% no-repeat scroll,
+                linear-gradient(to left, rgba(255,255,255,0.22), rgba(255,255,255,0)) right center / 20px 100% no-repeat scroll;
+        }
+        /* A dropdown opened by tap on a touch screen, where there is no
+           hover for the markup's group-hover rules to use. The script in
+           tools/chrome.py sets .is-open on the first tap. */
+        .nav-item.is-open > .nav-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
         /* The honeypot field. Off-screen rather than display:none, because a
            bot that reads the CSS skips a hidden field and fills this one. */
         .hp-gate { position: absolute; left: -5000px; top: -5000px; opacity: 0; pointer-events: none; }"""

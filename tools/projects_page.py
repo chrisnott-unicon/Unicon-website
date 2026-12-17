@@ -450,8 +450,6 @@ HTML = f"""<!DOCTYPE html>
         .clamp-3 {{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }}
         .chip.is-active {{ background-color:#475c4d; border-color:#475c4d; color:#fff; }}
         .search-input:focus {{ box-shadow:0 0 15px rgba(71,92,77,.3); }}
-        .whatsapp-fab {{ position: fixed; bottom: calc(30px + env(safe-area-inset-bottom) + var(--fab-lift, 0px)); right: 30px; background-color: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 9998; transition: transform 0.3s ease, bottom 0.3s ease; text-decoration: none; }}
-        .whatsapp-fab:hover {{ transform: scale(1.1); }}
         @media (prefers-reduced-motion: reduce) {{ .animate-fade-up {{ animation:none; opacity:1; }} * {{ transition-duration:.01ms !important; }} }}
     </style>
 </head>
@@ -672,7 +670,7 @@ HTML = f"""<!DOCTYPE html>
 
     {FOOTER}
 
-    <div id="lightbox" class="fixed inset-0 z-[200] hidden items-center justify-center bg-black/95 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Enlarged project photograph">
+    <div id="lightbox" class="fixed inset-0 z-[10001] hidden items-center justify-center bg-black/95 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Enlarged project photograph">
         <button type="button" id="lightboxClose" class="absolute right-5 top-5 p-3 text-2xl text-white transition-colors hover:text-unicon-green-on-dark" aria-label="Close image viewer"><i class="fa-solid fa-xmark"></i></button>
         <figure class="max-h-full max-w-6xl text-center">
             <img id="lightboxImg" alt="" class="mx-auto max-h-[80vh] w-auto max-w-full rounded-sm object-contain">
@@ -748,11 +746,14 @@ HTML = f"""<!DOCTYPE html>
             lbImg.src = src; lbImg.alt = cap; lbCap.textContent = cap;
             lb.classList.remove('hidden'); lb.classList.add('flex');
             document.body.style.overflow = 'hidden';
+            // The WhatsApp button is fixed and would sit over the caption.
+            document.documentElement.setAttribute('data-lightbox', 'open');
             document.getElementById('lightboxClose').focus();
         }}
         function closeLb() {{
             lb.classList.add('hidden'); lb.classList.remove('flex');
             lbImg.removeAttribute('src'); document.body.style.overflow = '';
+            document.documentElement.setAttribute('data-lightbox', 'closed');
             if (lastFocus) lastFocus.focus();
         }}
         document.querySelectorAll('.gal-item').forEach(function (g) {{

@@ -175,11 +175,62 @@
         .link-underline { position: relative; }
         .link-underline::after { content: ''; position: absolute; width: 0; height: 1px; bottom: -2px; left: 0; background-color: #475c4d; transition: width 0.3s ease; }
         .link-underline:hover::after { width: 100%; }
-        /* The consent banner is full width at the bottom and the WhatsApp
-           button is bottom-right, so they collided. --fab-lift raises the
-           button clear; this hides it outright while a choice is open, which
-           is the only arrangement that cannot overlap at some width. */
-        html[data-consent="open"] .whatsapp-fab { opacity: 0; pointer-events: none; }
+        /* The WhatsApp button. This lived in each page's own <style> block,
+           byte for byte the same on all sixty, so a change to it could not be
+           made in one place - which is why it kept its desktop size on
+           phones. It is generated here now.
+
+           At 60px, 30px from each edge, it sat over the ends of text lines,
+           over select arrows and over buttons as the page scrolled. Under
+           640px it is 48px at 16px, which clears them. env(safe-area-inset-
+           bottom) keeps it above the iPhone home indicator and --fab-lift
+           raises it over the consent banner. */
+        .whatsapp-fab { position: fixed; bottom: calc(30px + env(safe-area-inset-bottom) + var(--fab-lift, 0px)); right: 30px; background-color: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 9998; transition: transform 0.3s ease, bottom 0.3s ease; text-decoration: none; }
+        .whatsapp-fab:hover { transform: scale(1.1); }
+        @keyframes pulse-dot { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); } 70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(37, 211, 102, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+        .whatsapp-fab::after { content: ''; position: absolute; top: -5px; left: -5px; right: -5px; bottom: -5px; border-radius: 50%; border: 2px solid #25D366; animation: pulse-dot 2s infinite; opacity: 0; }
+        @media (max-width: 639px) {
+            .whatsapp-fab { width: 48px; height: 48px; font-size: 26px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom) + var(--fab-lift, 0px)); }
+            /* So the last footer line is not sitting under the button. */
+            footer { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+            /* Safari on iPhone zooms the whole page when a field smaller than
+               16px takes focus, and it does not zoom back out. The forms are
+               set in text-sm and text-xs, so every one of them did it. This
+               is the floor on phones only; the desktop sizes are untouched.
+               Done here rather than per field so a new form cannot
+               reintroduce it, and without maximum-scale or user-scalable=no,
+               which would take pinch zoom away from everyone. */
+            :is(input, select, textarea):not([type="hidden"]) { font-size: 16px; }
+        }
+        /* The button is fixed and near the top of the stack, so it has to get
+           out of the way of anything that covers the page: the consent
+           banner, the menu drawer and an enlarged photograph. Hiding it
+           outright is the only arrangement that cannot overlap at some
+           viewport width. */
+        html[data-consent="open"] .whatsapp-fab,
+        html[data-menu="open"] .whatsapp-fab,
+        html[data-lightbox="open"] .whatsapp-fab { opacity: 0; pointer-events: none; }
+        /* The consent banner is parked off screen with translate-y-full when
+           it is closed, but a shadow is painted outside the box and fell back
+           into the viewport as a dark strip along the bottom of every page.
+           It is drawn only while the banner is actually up. */
+        html[data-consent="open"] #cookie-banner { box-shadow: 0 -10px 30px rgba(0,0,0,0.5); }
+        /* A cue that a row scrolls sideways, for the strips that carry
+           .no-scrollbar and so show nothing at all. The two 'local' layers
+           scroll with the content and sit over the two fixed ones, so each
+           shadow appears only while there is more to see in that direction
+           and goes when the row is at its end. No script involved. */
+        .scroll-cue-dark {
+            background:
+                linear-gradient(to right, #0a0a0a 30%, rgba(10,10,10,0)) left center / 36px 100% no-repeat local,
+                linear-gradient(to left, #0a0a0a 30%, rgba(10,10,10,0)) right center / 36px 100% no-repeat local,
+                linear-gradient(to right, rgba(255,255,255,0.22), rgba(255,255,255,0)) left center / 20px 100% no-repeat scroll,
+                linear-gradient(to left, rgba(255,255,255,0.22), rgba(255,255,255,0)) right center / 20px 100% no-repeat scroll;
+        }
+        /* A dropdown opened by tap on a touch screen, where there is no
+           hover for the markup's group-hover rules to use. The script in
+           tools/chrome.py sets .is-open on the first tap. */
+        .nav-item.is-open > .nav-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
         /* The honeypot field. Off-screen rather than display:none, because a
            bot that reads the CSS skips a hidden field and fills this one. */
         .hp-gate { position: absolute; left: -5000px; top: -5000px; opacity: 0; pointer-events: none; }
@@ -370,15 +421,15 @@
         <div class="max-w-[90rem] mx-auto px-6 sm:px-8 lg:px-12 flex justify-between items-center gap-6">
             <a href="https://www.uniconsa.co.za/" target="_top" class="flex items-center gap-3 group relative z-[110]">
                 <img src="/assets/logo/unicon-africa-white.svg" alt="Unicon Africa" width="607" height="210" class="h-7 sm:h-9 w-auto transition-opacity group-hover:opacity-80">
-                <div class="h-4 w-[1px] bg-gray-700"></div>
+                <div class="h-4 w-[1px] bg-gray-700 hidden sm:block"></div>
                 <span class="text-[8px] sm:text-[10px] font-mono text-unicon-green-on-dark tracking-[0.2em] uppercase font-bold hidden sm:inline-block whitespace-nowrap">EST. 1991</span>
             </a>
 
             <!-- Desktop menu -->
             <div class="hidden xl:flex items-center gap-5 2xl:gap-7">
-                <div class="relative group">
+                <div class="relative group nav-item">
                     <a href="https://www.uniconsa.co.za/home/about.html" target="_top" class="text-xs font-bold uppercase tracking-widest transition-colors py-2 flex items-center gap-1 text-white hover:text-unicon-green-on-dark">Company <i class="fa-solid fa-chevron-down text-[9px] opacity-70"></i></a>
-                    <div class="absolute top-full left-0 mt-4 w-52 bg-[#0a0a0a] border border-gray-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0">
+                    <div class="nav-dropdown absolute top-full left-0 mt-4 w-52 bg-[#0a0a0a] border border-gray-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0">
                         <div class="absolute -top-4 left-0 w-full h-4 bg-transparent"></div>
                         <a href="https://www.uniconsa.co.za/home/about.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Profile</a>
                         <a href="https://www.uniconsa.co.za/home/history.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">History & Legacy</a>
@@ -386,9 +437,9 @@
                         <a href="https://www.uniconsa.co.za/home/ethos.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20">Core Ethos</a>
                     </div>
                 </div>
-                <div class="relative group">
+                <div class="relative group nav-item">
                     <a href="https://www.uniconsa.co.za/design.html" target="_top" class="text-xs font-bold uppercase tracking-widest transition-colors py-2 flex items-center gap-1 text-white hover:text-unicon-green-on-dark">Design <i class="fa-solid fa-chevron-down text-[9px] opacity-70"></i></a>
-                    <div class="absolute top-full left-0 mt-4 w-52 bg-[#0a0a0a] border border-gray-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0">
+                    <div class="nav-dropdown absolute top-full left-0 mt-4 w-52 bg-[#0a0a0a] border border-gray-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0">
                         <div class="absolute -top-4 left-0 w-full h-4 bg-transparent"></div>
                         <a href="https://www.uniconsa.co.za/design/architecture.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Architectural Plan</a>
                         <a href="https://www.uniconsa.co.za/design/civil-engineering.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Civil Profiling</a>
@@ -397,9 +448,9 @@
                         <a href="https://www.uniconsa.co.za/design/constructability.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20">BIM & Constructability</a>
                     </div>
                 </div>
-                <div class="relative group">
+                <div class="relative group nav-item">
                     <a href="https://www.uniconsa.co.za/build.html" target="_top" class="text-xs font-bold uppercase tracking-widest transition-colors py-2 flex items-center gap-1 text-white hover:text-unicon-green-on-dark">Build <i class="fa-solid fa-chevron-down text-[9px] opacity-70"></i></a>
-                    <div class="absolute top-full left-0 mt-4 w-56 bg-[#0a0a0a] border border-gray-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0">
+                    <div class="nav-dropdown absolute top-full left-0 mt-4 w-56 bg-[#0a0a0a] border border-gray-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0">
                         <div class="absolute -top-4 left-0 w-full h-4 bg-transparent"></div>
                         <a href="https://www.uniconsa.co.za/build/water-engineering.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Bulk Water</a>
                         <a href="https://www.uniconsa.co.za/build/civil-engineering.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Heavy Civils</a>
@@ -411,9 +462,9 @@
                         <a href="https://www.uniconsa.co.za/build/general-building.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20">General Building</a>
                     </div>
                 </div>
-                <div class="relative group">
+                <div class="relative group nav-item">
                     <a href="https://www.uniconsa.co.za/solutions.html" target="_top" class="text-xs font-bold uppercase tracking-widest transition-colors py-2 flex items-center gap-1 text-white hover:text-unicon-green-on-dark">Solutions <i class="fa-solid fa-chevron-down text-[9px] opacity-70"></i></a>
-                    <div class="absolute top-full left-0 mt-4 w-52 bg-[#0a0a0a] border border-gray-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0">
+                    <div class="nav-dropdown absolute top-full left-0 mt-4 w-52 bg-[#0a0a0a] border border-gray-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0">
                         <div class="absolute -top-4 left-0 w-full h-4 bg-transparent"></div>
                         <a href="https://www.uniconsa.co.za/solutions.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Rural Solutions</a>
                         <a href="https://www.uniconsa.co.za/solutions/community.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Community</a>
@@ -421,17 +472,17 @@
                         <a href="https://www.uniconsa.co.za/solutions/agri-engineering.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20">Agri-engineering</a>
                     </div>
                 </div>
-                <div class="relative group">
+                <div class="relative group nav-item">
                     <a href="https://www.uniconsa.co.za/manage.html" target="_top" class="text-xs font-bold uppercase tracking-widest transition-colors py-2 flex items-center gap-1 text-white hover:text-unicon-green-on-dark">Manage <i class="fa-solid fa-chevron-down text-[9px] opacity-70"></i></a>
-                    <div class="absolute top-full left-0 mt-4 w-52 bg-[#0a0a0a] border border-gray-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0">
+                    <div class="nav-dropdown absolute top-full left-0 mt-4 w-52 bg-[#0a0a0a] border border-gray-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0">
                         <div class="absolute -top-4 left-0 w-full h-4 bg-transparent"></div>
                         <a href="https://www.uniconsa.co.za/manage/project-management.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Project Management</a>
                         <a href="https://www.uniconsa.co.za/manage/facility-management.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20">Facility Management</a>
                     </div>
                 </div>
-                <div class="relative group">
+                <div class="relative group nav-item">
                     <a href="https://www.uniconsa.co.za/projects.html" target="_top" class="text-xs font-bold uppercase tracking-widest transition-colors py-2 flex items-center gap-1 text-unicon-green-on-dark">Portfolio <i class="fa-solid fa-chevron-down text-[9px] opacity-70"></i></a>
-                    <div class="absolute top-full left-0 mt-4 w-56 bg-[#0a0a0a] border border-gray-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0">
+                    <div class="nav-dropdown absolute top-full left-0 mt-4 w-56 bg-[#0a0a0a] border border-gray-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0">
                         <div class="absolute -top-4 left-0 w-full h-4 bg-transparent"></div>
                         <a href="https://www.uniconsa.co.za/projects.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Project Database</a>
                         <a href="https://www.uniconsa.co.za/locations/pietermaritzburg-midlands.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Pietermaritzburg & Midlands</a>
@@ -447,9 +498,9 @@
                 <div class="relative group">
                     <a href="https://www.uniconsa.co.za/communications/insights.html" target="_top" class="text-xs font-bold uppercase tracking-widest transition-colors py-2 flex items-center gap-1 text-white hover:text-unicon-green-on-dark">Insights</a>
                 </div>
-                <div class="relative group">
+                <div class="relative group nav-item">
                     <a href="https://www.uniconsa.co.za/contact.html" target="_top" class="text-xs font-bold uppercase tracking-widest transition-colors py-2 flex items-center gap-1 text-white hover:text-unicon-green-on-dark">Contact <i class="fa-solid fa-chevron-down text-[9px] opacity-70"></i></a>
-                    <div class="absolute top-full right-0 mt-4 w-52 bg-[#0a0a0a] border border-gray-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0">
+                    <div class="nav-dropdown absolute top-full right-0 mt-4 w-52 bg-[#0a0a0a] border border-gray-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0">
                         <div class="absolute -top-4 right-0 w-full h-4 bg-transparent"></div>
                         <a href="https://www.uniconsa.co.za/contact.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Get In Touch</a>
                         <a href="https://www.uniconsa.co.za/contact/olive-cpm-overview.html" target="_top" class="block px-5 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:text-white hover:bg-unicon-green/20 border-b border-gray-800">Olive CPM</a>
@@ -936,7 +987,7 @@
 
     <!-- POPIA BANNER -->
     <!-- CHROME:CONSENT:START - generated by tools/chrome.py, do not edit by hand -->
-    <div id="cookie-banner" role="region" aria-label="Cookies and analytics" class="fixed bottom-0 left-0 w-full bg-[#0a0a0a]/95 backdrop-blur-md border-t border-unicon-green z-[9999] transform translate-y-full transition-transform duration-500 p-4 sm:px-8 shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
+    <div id="cookie-banner" role="region" aria-label="Cookies and analytics" class="fixed bottom-0 left-0 w-full bg-[#0a0a0a]/95 backdrop-blur-md border-t border-unicon-green z-[9999] transform translate-y-full transition-transform duration-500 p-4 sm:px-8">
         <div class="mx-auto flex max-w-[90rem] flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
             <div class="flex items-start gap-4">
                 <i class="fa-solid fa-shield-halved text-unicon-green-on-dark text-xl mt-1 hidden sm:block" aria-hidden="true"></i>
@@ -1080,6 +1131,9 @@
                 back.classList.toggle('opacity-0', closed);
                 back.classList.toggle('pointer-events-none', closed);
             }
+            // The WhatsApp button is fixed at z-9998 and would otherwise
+            // float over the panel. tools/theme.py hides it on this flag.
+            root.setAttribute('data-menu', closed ? 'closed' : 'open');
             // The page behind a modal panel must not scroll under it.
             if (closed) {
                 root.style.overflow = heldOverflow;
@@ -1112,6 +1166,50 @@
         // would keep the page scroll-locked with nothing visible to close.
         window.addEventListener('resize', function () {
             if (window.innerWidth >= 1280) setMenu(true);
+        });
+    })();
+
+    // The desktop dropdowns open on hover, which a touch screen does not
+    // have. On an iPad in landscape, or a touch laptop, a tap on Company or
+    // Build simply followed the hub link and the sub-pages below it could
+    // not be reached at all. Here the first tap opens the panel and the
+    // second follows the link. Pointer devices are untouched: the hover
+    // rules in the markup still do the work there.
+    (function () {
+        if (!document.querySelectorAll || !window.matchMedia) return;
+        if (!window.matchMedia('(hover: none)').matches) return;
+        var items = Array.prototype.slice.call(document.querySelectorAll('.nav-item'));
+        if (!items.length) return;
+
+        function close(item) {
+            item.classList.remove('is-open');
+            var a = item.querySelector('a');
+            if (a) a.setAttribute('aria-expanded', 'false');
+        }
+        function closeAll(except) {
+            items.forEach(function (i) { if (i !== except) close(i); });
+        }
+
+        items.forEach(function (item) {
+            var top = item.querySelector('a');
+            if (!top || !item.querySelector('.nav-dropdown')) return;
+            top.setAttribute('aria-haspopup', 'true');
+            top.setAttribute('aria-expanded', 'false');
+            top.addEventListener('click', function (e) {
+                if (item.classList.contains('is-open')) return;   // second tap follows the link
+                e.preventDefault();
+                closeAll(item);
+                item.classList.add('is-open');
+                top.setAttribute('aria-expanded', 'true');
+            });
+        });
+
+        document.addEventListener('click', function (e) {
+            var inside = items.some(function (i) { return i.contains(e.target); });
+            if (!inside) closeAll(null);
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeAll(null);
         });
     })();
     </script>
