@@ -412,6 +412,9 @@ ENQUIRY = chrome.ENQ_START + "\n" + chrome.enquiry("projects.html") + "\n    " +
 # GA and the Tag Manager container are both held behind the interaction gate.
 ANALYTICS = chrome.GA_START + "\n" + chrome.analytics("projects.html") + "\n    " + chrome.GA_END
 CONSENT = chrome.CONSENT_START + "\n" + chrome.consent("projects.html") + "\n    " + chrome.CONSENT_END
+# The mobile drawer's behaviour is owned by chrome.py as well. Without this
+# slot the page would carry the drawer markup and no script to work it.
+MENU = chrome.MENU_START + "\n" + chrome.menu_script() + "\n    " + chrome.MENU_END
 
 HTML = f"""<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
@@ -682,20 +685,7 @@ HTML = f"""<!DOCTYPE html>
         var y = document.getElementById('year-footer');
         if (y) y.textContent = new Date().getFullYear();
 
-        // The nav comes from tools/chrome.py and is a slide-in drawer, so this
-        // must toggle the transform the way every other page does.
-        var btn = document.getElementById('mobile-menu-btn');
-        var menu = document.getElementById('mobile-menu');
-        if (btn && menu) {{
-            btn.addEventListener('click', function () {{
-                var closed = menu.classList.toggle('translate-x-full');
-                btn.setAttribute('aria-expanded', String(!closed));
-                var i = btn.querySelector('i');
-                i.classList.toggle('fa-bars', closed);
-                i.classList.toggle('fa-xmark', !closed);
-            }});
-        }}
-
+        // The mobile drawer is worked by the shared CHROME:MENU script.
 
         var cards = Array.prototype.slice.call(document.querySelectorAll('.project-card'));
         var search = document.getElementById('searchInput');
@@ -777,6 +767,8 @@ HTML = f"""<!DOCTYPE html>
     </script>
 
     {CONSENT}
+
+{MENU}
 
     {TRACKING}
 </body>
