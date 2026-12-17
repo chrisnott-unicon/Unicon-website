@@ -64,36 +64,10 @@
             const yearElem = document.getElementById('year-footer');
             if (yearElem) yearElem.textContent = new Date().getFullYear();
 
-            const mobileBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const mobileIcon = mobileBtn ? mobileBtn.querySelector('i') : null;
-            if (mobileBtn && mobileMenu) {
-                const setMenu = (closed) => {
-                    mobileMenu.classList.toggle('translate-x-full', closed);
-                    mobileBtn.setAttribute('aria-expanded', String(!closed));
-                    if (mobileIcon) {
-                        mobileIcon.classList.toggle('fa-xmark', !closed);
-                        mobileIcon.classList.toggle('fa-bars', closed);
-                    }
-                };
-                mobileBtn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    setMenu(!mobileMenu.classList.contains('translate-x-full'));
-                });
-                // Tapping a link or anywhere outside should dismiss the panel;
-                // without this the only way out is finding the hamburger again.
-                mobileMenu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(true)));
-                document.addEventListener('click', (e) => {
-                    if (!mobileMenu.classList.contains('translate-x-full')
-                        && !mobileMenu.contains(e.target) && !mobileBtn.contains(e.target)) {
-                        setMenu(true);
-                    }
-                });
-                document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(true); });
-            }
 
         });
     </script>
+    @@MENU@@
     @@TRACKING@@
 </body>
 </html>
