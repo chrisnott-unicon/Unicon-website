@@ -73,8 +73,6 @@ CUSTOM_CLASSES = {
     "whatsapp-fab", "nav-item", "nav-dropdown", "scroll-cue-dark",
     "animate-fade-up", "timeline-line", "no-scrollbar",
     "hero-img", "hero-img-container", "text-outline",
-    "motif-chevron", "motif-chevron-dark", "motif-lozenge", "motif-lozenge-dark",
-    "motif-frieze", "motif-frieze-dark",
 }
 
 
