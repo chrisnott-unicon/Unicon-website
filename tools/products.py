@@ -213,7 +213,7 @@ def hero(eyebrow: str, h1: str, green: str, lead: str, photo: str,
         <div class="relative mx-auto grid max-w-[90rem] items-center gap-12 px-6 py-20 sm:px-8 md:py-24 lg:grid-cols-2 lg:gap-16 lg:px-12">
             <div>
                 <p class="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-unicon-green">{e(eyebrow)}</p>
-                <h1 class="mt-5 text-4xl font-black uppercase leading-[0.95] tracking-tighter text-unicon-black sm:text-5xl md:text-6xl">
+                <h1 class="mt-5 text-4xl font-black uppercase leading-[0.95] tracking-tighter text-unicon-black sm:text-5xl md:text-5xl xl:text-6xl">
                     {e(h1)}<br><span class="text-unicon-green">{e(green)}</span>
                 </h1>
                 <p class="mt-8 max-w-xl text-lg font-light leading-relaxed text-unicon-ink-soft">{e(lead)}</p>

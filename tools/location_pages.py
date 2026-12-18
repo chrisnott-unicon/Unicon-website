@@ -36,6 +36,7 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import projects_page as pp  # noqa: E402  (reuses its title fixes, sector rules and privacy rules)
+import images  # noqa: E402  (owns the image CDN widths)
 import theme  # noqa: E402  (owns the Tailwind theme block)
 import chrome  # noqa: E402  (owns the consent banner marker)
 
@@ -198,7 +199,7 @@ def hero(slug: str, c: dict) -> str:
     h1 = c["h1"]
     return f'''    <header class="relative overflow-hidden border-b border-unicon-border bg-blueprint pb-16 pt-20 md:pb-24 md:pt-28">
         <div class="absolute inset-0 z-0">
-            <img fetchpriority="high" src="{e(cdn(repo, path))}" alt="{e(alt)}" class="h-full w-full object-cover opacity-10 grayscale" loading="eager" decoding="async">
+            <img fetchpriority="high" src="{e(cdn(repo, path))}" srcset="{e(images.srcset(cdn(repo, path)))}" sizes="100vw" alt="{e(alt)}" class="h-full w-full object-cover opacity-10 grayscale" loading="eager" decoding="async">
             <div class="absolute inset-0 bg-gradient-to-t from-white via-white/85 to-transparent"></div>
         </div>
         <div class="animate-fade-up relative z-10 mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12">
