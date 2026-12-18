@@ -228,11 +228,6 @@ def hero(eyebrow: str, h1: str, green: str, lead: str, photo: str,
     </header>"""
 
 
-def motif(kind: str = "chevron") -> str:
-    return (f'    <div class="motif-{kind} h-6 w-full border-b border-unicon-border" '
-            f'role="presentation" aria-hidden="true"></div>')
-
-
 # --------------------------------------------------------------------- pages
 def hub_body(doc: dict) -> str:
     launch = doc["launch"]
@@ -264,8 +259,6 @@ def hub_body(doc: dict) -> str:
                      f'Opening {launch} · 52 products · 3 families')}
 
 {status_band(doc, f'The Rural Solutions range opens in {launch} and is being prepared now.')}
-
-{motif('chevron')}
 
     <section class="bg-white py-20 md:py-24" aria-labelledby="families-heading">
         <div class="mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12">
@@ -329,8 +322,6 @@ def family_body(doc: dict, f: dict) -> str:
                      f['photo'], f['photo_alt'], f'Opening {launch} · {n} products')}
 
 {status_band(doc, f'All {n} {f["name"].lower()} products open in {launch}.')}
-
-{motif('lozenge')}
 
     <section class="bg-white py-20 md:py-24" aria-labelledby="range-heading">
         <div class="mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12">
