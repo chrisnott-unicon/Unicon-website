@@ -27,6 +27,9 @@ import re
 import sys
 from collections import Counter
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import images  # noqa: E402  (owns the image CDN widths)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://www.uniconsa.co.za"
 DATA = os.path.join(ROOT, "tools", "build_pages.json")
@@ -97,7 +100,7 @@ def img(pair, cls, eager=False):
     src, alt = pair
     cdn = f"https://wsrv.nl/?url=raw.githubusercontent.com/chrisnott-unicon/{src}&w=1400&output=webp&q=75"
     priority = 'fetchpriority="high" ' if eager else ""
-    return (f'<img {priority}src="{cdn}" alt="{e(alt)}" class="{cls}" '
+    return (f'<img {priority}src="{cdn}" srcset="{images.srcset(cdn)}" sizes="100vw" alt="{e(alt)}" class="{cls}" '
             f'loading="{"eager" if eager else "lazy"}" decoding="async">')
 
 

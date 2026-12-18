@@ -88,6 +88,9 @@ jobs:
       - name: Check every image the site serves itself is committed
         run: python3 tools/images.py local
 
+      - name: Check full-bleed images are not served too small
+        run: python3 tools/images.py widths
+
       - name: Check the Build capability pages match the project database
         run: python3 tools/build_pages.py check
 

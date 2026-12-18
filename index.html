@@ -189,8 +189,8 @@
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         /* Hero Image Grid Styles */
-        .hero-img { transition: transform 0.7s ease, filter 0.7s ease; filter: grayscale(40%); }
-        .hero-img-container:hover .hero-img { transform: scale(1.05); filter: grayscale(0%); }
+        .hero-img { transition: transform 0.7s ease; }
+        .group:hover .hero-img { transform: scale(1.04); }
     </style>
     <script>
     // GitHub Pages serves static files and cannot issue a 301, so /index.html
@@ -548,17 +548,17 @@
         <div class="max-w-[90rem] mx-auto px-6 sm:px-8 lg:px-12 w-full relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
                 <div class="lg:col-span-6 animate-fade-up">
-                    <div class="mb-8 inline-flex items-center gap-3 py-2 px-5 border border-unicon-green bg-unicon-green/10 text-unicon-green rounded-sm shadow-sm">
+                    <div class="mb-8 lg:mb-6 inline-flex items-center gap-3 py-2 px-5 border border-unicon-green bg-unicon-green/10 text-unicon-green rounded-sm shadow-sm">
                         <i class="fa-solid fa-award text-lg"></i>
                         <span class="text-[10px] md:text-xs font-bold uppercase tracking-widest">35 Years of Engineering Excellence</span>
                     </div>
-                    <h1 class="text-[12vw] sm:text-[9vw] lg:text-[6.5rem] xl:text-[7.5rem] font-extrabold tracking-tighter leading-[0.85] mb-8 text-unicon-black uppercase">
+                    <h1 class="text-[12vw] sm:text-[9vw] lg:text-[clamp(2.5rem,5.2vw,5rem)] font-extrabold tracking-tighter leading-[0.85] mb-8 lg:mb-6 text-unicon-black uppercase">
                         Civil <br>
                         Engineering <br>
                         Contractor In <br>
                         <span class="text-unicon-green">KwaZulu-Natal.</span>
                     </h1>
-                    <p class="text-lg sm:text-xl font-light leading-relaxed text-gray-700 max-w-2xl mb-10">
+                    <p class="text-lg sm:text-xl font-light leading-relaxed text-gray-700 max-w-2xl mb-10 lg:mb-8">
                         Unicon is a civil engineering and construction company based in Hilton, near Pietermaritzburg. Since 1991 we have worked across KwaZulu-Natal, including Durban, building the reservoirs, water networks, bridges and buildings that communities and industry depend on.
                     </p>
                     <div class="flex flex-col sm:flex-row gap-4">
@@ -569,40 +569,45 @@
                             Explore Our Projects
                         </a>
                     </div>
-                </div>
-                <div class="hidden lg:block lg:col-span-6 h-full min-h-[600px] animate-fade-up" style="animation-delay: 200ms;">
-                    <div class="grid grid-cols-2 grid-rows-2 gap-4 h-full">
-                        <a href="https://www.uniconsa.co.za/build/civil-engineering.html" target="_top" class="row-span-2 col-span-1 rounded-sm overflow-hidden border border-gray-200 shadow-xl hero-img-container relative block">
-                            <img fetchpriority="high" decoding="async" src="https://wsrv.nl/?url=raw.githubusercontent.com/chrisnott-unicon/Unicon-earthworks/main/unicon-construction-aerial-excavation-earthmoving-site-IMG_5067.JPG&w=800&output=webp&q=80" alt="Aerial view of mass earthworks and bulk excavation on a Unicon site" class="hero-img w-full h-full object-cover">
-                            <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 border border-gray-200 shadow-sm">
-                                <span class="text-[9px] font-bold uppercase tracking-widest text-unicon-black">Mass Earthworks</span>
-                            </div>
-                        </a>
-                        <a href="https://www.uniconsa.co.za/build/structural-engineering.html" target="_top" class="row-span-1 col-span-1 rounded-sm overflow-hidden border border-gray-200 shadow-xl hero-img-container relative block">
-                            <img loading="lazy" decoding="async" src="https://wsrv.nl/?url=raw.githubusercontent.com/chrisnott-unicon/bestphotos/main/Concrete%20Bridge%20Construction%20-%20Unicon%20SA.jpg&w=600&output=webp&q=80" alt="A reinforced concrete bridge deck under construction by Unicon" class="hero-img w-full h-full object-cover">
-                            <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 border border-gray-200 shadow-sm">
-                                <span class="text-[9px] font-bold uppercase tracking-widest text-unicon-black">Civil Infrastructure</span>
-                            </div>
-                        </a>
-                        <a href="https://www.uniconsa.co.za/build/water-engineering.html" target="_top" class="row-span-1 col-span-1 rounded-sm overflow-hidden border border-gray-200 shadow-xl hero-img-container relative block">
-                            <img loading="lazy" decoding="async" src="https://wsrv.nl/?url=raw.githubusercontent.com/chrisnott-unicon/bestphotos/main/Circular_Concrete_Reservoir_Construction_20161123.jpg&w=600&output=webp&q=80" alt="A circular concrete reservoir under construction, seen from above" class="hero-img w-full h-full object-cover">
-                            <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 border border-gray-200 shadow-sm">
-                                <span class="text-[9px] font-bold uppercase tracking-widest text-unicon-black">Bulk Water</span>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="flex justify-end gap-8 mt-6">
+                    <!-- The two counts sat under the photographs, which put them off the
+                         first screen at every desktop height below 1080. -->
+                    <div class="mt-10 hidden lg:flex gap-12 border-t border-unicon-border pt-6">
                         <!-- HOME:HERO_DESKTOP:START - generated by tools/homepage.py, do not edit by hand -->
-                        <div class="text-right">
+                        <div>
                             <p class="text-3xl font-black text-unicon-black tracking-tighter">91</p>
                             <p class="text-[9px] text-unicon-subtle uppercase tracking-widest font-bold mt-1">Projects Completed</p>
                         </div>
-                        <div class="text-right">
+                        <div>
                             <p class="text-3xl font-black text-unicon-black tracking-tighter">35</p>
                             <p class="text-[9px] text-unicon-subtle uppercase tracking-widest font-bold mt-1">Years In Business</p>
                         </div>
                         <!-- HOME:HERO_DESKTOP:END -->
                     </div>
+                </div>
+                <div class="hidden lg:flex lg:col-span-6 flex-col gap-4 animate-fade-up" style="animation-delay: 200ms;">
+                    <!-- The three photographs are panoramas: the bridge is 3.24:1 and the
+                         reservoir 3.41:1. They used to be drawn into tall portrait tiles,
+                         which meant object-cover scaled them about 1.9x up and threw most
+                         of each frame away. The tiles are shaped to the photographs now,
+                         and each is requested at the size it is drawn with a 2x set. -->
+                    <a href="https://www.uniconsa.co.za/build/civil-engineering.html" target="_top" class="group relative block aspect-[16/6] overflow-hidden rounded-sm border border-gray-200 shadow-xl">
+                        <img fetchpriority="high" decoding="async" src="https://wsrv.nl/?url=raw.githubusercontent.com/chrisnott-unicon/Unicon-earthworks/main/unicon-construction-aerial-excavation-earthmoving-site-IMG_5067.JPG&w=640&h=240&fit=cover&output=webp&q=80" srcset="https://wsrv.nl/?url=raw.githubusercontent.com/chrisnott-unicon/Unicon-earthworks/main/unicon-construction-aerial-excavation-earthmoving-site-IMG_5067.JPG&w=640&h=240&fit=cover&output=webp&q=80 1x, https://wsrv.nl/?url=raw.githubusercontent.com/chrisnott-unicon/Unicon-earthworks/main/unicon-construction-aerial-excavation-earthmoving-site-IMG_5067.JPG&w=1280&h=480&fit=cover&output=webp&q=80 2x" alt="Aerial view of mass earthworks and bulk excavation on a Unicon site" class="hero-img h-full w-full object-cover">
+                        <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 border border-gray-200 shadow-sm">
+                            <span class="text-[9px] font-bold uppercase tracking-widest text-unicon-black">Mass Earthworks</span>
+                        </div>
+                    </a>
+                    <a href="https://www.uniconsa.co.za/build/structural-engineering.html" target="_top" class="group relative block aspect-[16/5] overflow-hidden rounded-sm border border-gray-200 shadow-xl">
+                        <img decoding="async" src="https://wsrv.nl/?url=raw.githubusercontent.com/chrisnott-unicon/bestphotos/main/Concrete%20Bridge%20Construction%20-%20Unicon%20SA.jpg&w=640&h=200&fit=cover&output=webp&q=80" srcset="https://wsrv.nl/?url=raw.githubusercontent.com/chrisnott-unicon/bestphotos/main/Concrete%20Bridge%20Construction%20-%20Unicon%20SA.jpg&w=640&h=200&fit=cover&output=webp&q=80 1x, https://wsrv.nl/?url=raw.githubusercontent.com/chrisnott-unicon/bestphotos/main/Concrete%20Bridge%20Construction%20-%20Unicon%20SA.jpg&w=1280&h=400&fit=cover&output=webp&q=80 2x" alt="A reinforced concrete bridge deck under construction by Unicon" class="hero-img h-full w-full object-cover">
+                        <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 border border-gray-200 shadow-sm">
+                            <span class="text-[9px] font-bold uppercase tracking-widest text-unicon-black">Civil Infrastructure</span>
+                        </div>
+                    </a>
+                    <a href="https://www.uniconsa.co.za/build/water-engineering.html" target="_top" class="group relative block aspect-[16/5] overflow-hidden rounded-sm border border-gray-200 shadow-xl">
+                        <img decoding="async" src="https://wsrv.nl/?url=raw.githubusercontent.com/chrisnott-unicon/bestphotos/main/Circular_Concrete_Reservoir_Construction_20161123.jpg&w=640&h=200&fit=cover&output=webp&q=80" srcset="https://wsrv.nl/?url=raw.githubusercontent.com/chrisnott-unicon/bestphotos/main/Circular_Concrete_Reservoir_Construction_20161123.jpg&w=640&h=200&fit=cover&output=webp&q=80 1x, https://wsrv.nl/?url=raw.githubusercontent.com/chrisnott-unicon/bestphotos/main/Circular_Concrete_Reservoir_Construction_20161123.jpg&w=1280&h=400&fit=cover&output=webp&q=80 2x" alt="A circular concrete reservoir under construction, seen from above" class="hero-img h-full w-full object-cover">
+                        <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 border border-gray-200 shadow-sm">
+                            <span class="text-[9px] font-bold uppercase tracking-widest text-unicon-black">Bulk Water</span>
+                        </div>
+                    </a>
                 </div>
             </div>
         </div>

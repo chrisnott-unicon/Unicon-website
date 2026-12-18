@@ -398,6 +398,7 @@ sector_counts = Counter(r["sector"] for r in recs)
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chrome
+import images
 import theme
 
 # The nav and footer are owned by tools/chrome.py so this page cannot drift
@@ -463,7 +464,7 @@ HTML = f"""<!DOCTYPE html>
 
     <header class="relative overflow-hidden border-b border-gray-800 bg-blueprint-dark pb-16 pt-32 md:pb-24 md:pt-40">
         <div class="absolute inset-0 opacity-[0.13]">
-            <img src="{img(B,'unicon-construction-bridge-installation-crane-lift.jpg',1600)}" alt="" aria-hidden="true" class="h-full w-full object-cover grayscale">
+            <img src="{img(B,'unicon-construction-bridge-installation-crane-lift.jpg',1600)}" srcset="{images.srcset(img(B,'unicon-construction-bridge-installation-crane-lift.jpg',1600))}" sizes="100vw" alt="" aria-hidden="true" class="h-full w-full object-cover grayscale">
         </div>
         <div class="relative z-10 mx-auto max-w-[90rem] animate-fade-up px-6 sm:px-8 lg:px-12">
             <div class="mb-6">
@@ -502,7 +503,7 @@ HTML = f"""<!DOCTYPE html>
 
     <section class="relative overflow-hidden border-b border-gray-800 bg-unicon-black py-20 md:py-24">
         <div class="absolute inset-0 opacity-10">
-            <img src="{img(B,'Construction-Workers-Building-Roof-Structure-Scaffolding-UniconSA.jpg',1600)}" alt="" aria-hidden="true" class="h-full w-full object-cover grayscale">
+            <img src="{img(B,'Construction-Workers-Building-Roof-Structure-Scaffolding-UniconSA.jpg',1600)}" srcset="{images.srcset(img(B,'Construction-Workers-Building-Roof-Structure-Scaffolding-UniconSA.jpg',1600))}" sizes="100vw" alt="" aria-hidden="true" class="h-full w-full object-cover grayscale">
         </div>
         <div class="relative z-10 mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12">
             <div class="mx-auto max-w-4xl border-l-2 border-unicon-green pl-6 sm:pl-10">

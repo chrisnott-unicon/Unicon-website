@@ -73,7 +73,7 @@ def hero_figures(d: dict, size: str) -> str:
     big = "text-2xl" if size == "mobile" else "text-3xl"
     tight = "" if size == "mobile" else " tracking-tighter"
     gap = "" if size == "mobile" else " mt-1"
-    align = "" if size == "mobile" else ' class="text-right"'
+    align = ""
     cells = [(str(t["completed"]), "Projects Completed"),
              (str(t["years_active"]), "Years In Business")]
     return "".join(f"""
