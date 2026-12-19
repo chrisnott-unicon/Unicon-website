@@ -522,7 +522,7 @@
     "plant": [
       "Circular, curved, panel and climbing formwork systems",
       "Concrete pumps, placing booms, skips and poker vibrators",
-      "Mobile and tower cranes, telehandlers and material hoists",
+      "Mobile cranes, telehandlers and material hoists",
       "Rebar fixing, cutting and bending equipment",
       "Curing equipment, covers and temperature monitoring",
       "Survey and setting-out instruments for tolerance control"
@@ -698,7 +698,7 @@
       }
     ],
     "plant": [
-      "Mobile cranes, tower cranes and telehandlers",
+      "Mobile cranes and telehandlers",
       "Scaffolding, access towers and edge protection",
       "Concrete placing plant and formwork systems",
       "Earthmoving and compaction plant for platform works",
@@ -876,7 +876,7 @@
       {
         "n": "03",
         "t": "Foundations and floors",
-        "d": "Founding, machine bases and slabs, with the load cases and tolerances confirmed against the equipment supplier's data rather than assumed."
+        "d": "Founding, equipment plinths and slabs, with the load cases and tolerances confirmed against the equipment supplier's data rather than assumed."
       },
       {
         "n": "04",
@@ -890,7 +890,7 @@
       }
     ],
     "plant": [
-      "Concrete placing plant, laser screeds and power floats for industrial floors",
+      "Concrete placing plant and power floats for industrial floors",
       "Mobile cranes and telehandlers for structure and equipment setting",
       "Earthmoving and compaction plant for platforms and hardstands",
       "Survey equipment for floor flatness and equipment setting-out",
@@ -1154,7 +1154,7 @@
       "The same teams, plant and contract discipline are offered across <a href=\"https://www.uniconsa.co.za/locations/sadc-region.html\" target=\"_top\" class=\"font-bold text-unicon-green hover:underline\">the SADC region</a>: South Africa, Lesotho, Namibia, Botswana, Zimbabwe, Zambia and Tanzania, mobilised by road from Hilton in KwaZulu-Natal."
     ],
     "scope_heading": "What We Can Build On A Mine.",
-    "scope_intro": "Water, concrete and earthworks: the infrastructure around the operation. It rests on engineering we have already delivered, from post-tensioned reservoirs with dome roofs to the lined treatment cells at Tinley Manor and the machine bases and effluent plant at Safal Steel. We now offer the same work to mining clients, built to the mine's own standards.",
+    "scope_intro": "Water, concrete and earthworks: the infrastructure around the operation. It rests on engineering we have already delivered, from post-tensioned reservoirs with dome roofs to the reed beds and HDPE geomembrane lining at Tinley Manor and the civil works for the industrial effluent treatment plant at Safal Steel, its reverse osmosis building, feed tank, bulk acid storage, sewer treatment plant and substation. We now offer the same work to mining clients, built to the mine's own standards.",
     "scope": [
       {
         "icon": "fa-database",
@@ -1185,7 +1185,6 @@
         "title": "Heavy Concrete & Foundations",
         "items": [
           "Plant, crusher, mill and conveyor foundations",
-          "Machine bases, plinths and vibration-critical structures",
           "Retaining walls, bunds and containment structures",
           "Silos, bins and hopper support structures",
           "Workshop, store and change-house buildings",
@@ -1299,7 +1298,7 @@
       "articles": []
     },
     "record_heading": "Proven Work, New Sector.",
-    "record_intro": "Two projects lead our move into mining: the 10 Ml reservoir for Anglo American at Thabazimbi and the heavy-industry works for Safal Steel at Cato Ridge. Behind them stand 49 bulk water projects and three decades of structural concrete, earthworks and turnkey delivery. That is the capability we are bringing to mining clients in South Africa and across the SADC region.",
+    "record_intro": "Two projects lead our move into mining: the 10 Ml reservoir for Anglo American at Thabazimbi and the industrial effluent treatment plant civils for Safal Steel at Cato Ridge. Behind them stand 49 bulk water projects and three decades of structural concrete, earthworks and turnkey delivery. That is the capability we are bringing to mining clients in South Africa and across the SADC region.",
     "record_stat_label": "Comparable contracts"
   },
   "renewable-energy": {

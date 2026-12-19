@@ -667,7 +667,7 @@
     {
       "no": 42,
       "name": "Safal Steel Cato Ridge",
-      "description": "Cooling towers, Effluent TP, Sewer TP, Machine Bases",
+      "description": "Civil works for the industrial effluent treatment plant, including the reverse osmosis building, feed tank and bulk acid storage, plus the sewer treatment plant and substation.",
       "start": "2009-08-01",
       "complete": "2010-10-01",
       "duration_months": "14",
@@ -676,7 +676,7 @@
       "status": "Complete",
       "employer": "Safal Steel",
       "consultant": "Safal Steel",
-      "keywords": "Safal Steel, Cooling towers, Effluent TP, Sewer TP, Machine Bases, Cato Ridge",
+      "keywords": "Safal Steel, Effluent treatment plant, Reverse osmosis building, Feed tank, Bulk acid storage, Sewer treatment plant, Substation, Cato Ridge",
       "materials": "Concrete, steel, pipework, mechanical equipment",
       "band": "R5–20M"
     },
@@ -1435,7 +1435,7 @@
     {
       "no": 90,
       "name": "Tinley Manor WWTW (Club Med Resort)",
-      "description": "Construction of proposed new Wastewater Treatment Works for the Club Med Hotel development",
+      "description": "New wastewater treatment works for the Club Med hotel development: gravel reed beds lined with 1 mm HDPE geomembrane between geofabric layers, with the earthworks.",
       "start": "2024-10-01",
       "complete": "2025-03-30",
       "duration_months": "5",
@@ -1444,7 +1444,7 @@
       "status": "Complete",
       "employer": "Tinley Leisure (Pty) Ltd",
       "consultant": "Nozaic & Westgate Consulting (Pty) Ltd",
-      "keywords": "Tinley Manor, WWTW, Club Med Resort, Construction, Wastewater Treatment Works, Hotel, Development",
+      "keywords": "Tinley Manor, WWTW, Club Med Resort, Reed beds, HDPE geomembrane, Geofabric, Earthworks, Wastewater Treatment Works, Ballito",
       "materials": "Concrete, pipework, valves, pumps, steel",
       "band": "R5–20M"
     },
