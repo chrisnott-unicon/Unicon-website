@@ -200,7 +200,8 @@
         "water-treatment-works-upgrade",
         "el-nino-dry-season-water-infrastructure"
       ]
-    }
+    },
+    "record_heading": "Track Record: Water Projects."
   },
   "civil-engineering": {
     "eyebrow": "Build Division",
@@ -220,7 +221,7 @@
     ],
     "intro": [
       "Heavy civils is the discipline where the site dictates the method. A river bridge is governed by the flood season, a road widening by the traffic accommodation, a canal by the irrigation calendar. Our long relationship with the KZN Department of Transport has been built on getting those constraints right before the first machine moves.",
-      "Road construction, for Unicon, means the structures and works that make a road: three provincial road bridges on the Lower Loteni Road near Impendle, the Inanda Road bridge widening over the railway line and 8km services relocation between Hillcrest and Waterfall, and access roads and road works inside larger contracts. In the project database, road works appear inside bridge, services and larger contracts rather than as stand-alone road-building contracts.",
+      "Road construction, for Unicon, means the structures and works that make a road: three provincial road bridges on the Lower Loteni Road near Impendle, the Inanda Road bridge widening over the railway line and 8km services relocation between Hillcrest and Waterfall, and access roads and road works inside larger contracts.",
       "The scope runs from bulk earthworks and layerworks through to the finished deck: substructure, superstructure, approach works, guardrails and rehabilitation. We work almost entirely under the GCC suite, priced to SANS 1200 and constructed to the provincial standard specifications."
     ],
     "scope_heading": "What Our Civils Teams Build.",
@@ -380,7 +381,8 @@
         "rural-bridges-and-drainage",
         "municipal-elections-and-the-long-record"
       ]
-    }
+    },
+    "record_heading": "Track Record: Heavy Civils Projects."
   },
   "structural-engineering": {
     "eyebrow": "Build Division",
@@ -561,7 +563,8 @@
       "articles": [
         "40ml-reservoirs"
       ]
-    }
+    },
+    "record_heading": "Track Record: Structural Concrete Projects."
   },
   "general-building": {
     "eyebrow": "Build Division",
@@ -743,7 +746,8 @@
       "articles": [
         "facility-management"
       ]
-    }
+    },
+    "record_heading": "Track Record: Building Projects."
   },
   "industrial-logistics": {
     "eyebrow": "Build Division",
@@ -768,7 +772,7 @@
         "Nestle SA (Pty) Ltd"
       ]
     },
-    "evidence_note": "Industrial work is a smaller part of our record than water and civils. The projects below are the ones the database actually shows, and the capability behind them is the same heavy-civil and structural capability that has delivered the rest of the portfolio.",
+    "evidence_note": "The industrial projects below are the ones the database actually shows, and the capability behind them is the same heavy-civil and structural capability that has delivered the rest of the portfolio.",
     "intro_heading": [
       "Plants That Have To Run,",
       "In KwaZulu-Natal."
@@ -928,7 +932,8 @@
       "articles": [
         "facility-management"
       ]
-    }
+    },
+    "record_heading": "Track Record: Industrial Projects."
   },
   "agricultural-engineering": {
     "eyebrow": "Build Division",
@@ -950,7 +955,7 @@
       ],
       "limit": 10
     },
-    "evidence_note": "Agricultural work is a specialised, smaller part of our record. The projects below are what the database shows, and they range from a high-throughput abattoir to farm infrastructure and irrigation canal work.",
+    "evidence_note": "Agricultural work is a specialist discipline for us. The projects below are what the database shows, and they range from a high-throughput abattoir to farm infrastructure and irrigation canal work.",
     "intro_heading": [
       "A Regulated Build,",
       "In KZN And The Eastern Cape."
@@ -1108,7 +1113,8 @@
         "mnqumashe-high-throughput-abattoir"
       ],
       "articles": []
-    }
+    },
+    "record_heading": "Track Record: Agricultural Projects."
   },
   "mining-infrastructure": {
     "eyebrow": "Build Division",

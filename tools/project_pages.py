@@ -219,7 +219,7 @@ def overview(c, r):
     if c["image"]["verified"]:
         cap = "Photograph taken on this project."
     else:
-        cap = "Representative image of this type of work, not a photograph of this project."
+        cap = "Illustrative image."
     return f'''    <section class="border-b border-unicon-border bg-white py-16 md:py-24">
         <div class="mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12">
             <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
