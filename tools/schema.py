@@ -70,9 +70,11 @@ AREA_SERVED_NODES = (
 # belongs to says so in as many words. It is declared on that page alone so it
 # cannot blur the local signal on the rest of the site.
 SERVICE_AREAS = {
-    "locations/sadc-region.html": ["Zimbabwe", "Zambia", "Botswana", "Namibia", "Mozambique",
-                                   "Eswatini", "Lesotho", "Malawi", "Tanzania",
-                                   "Democratic Republic of the Congo", "South Africa"],
+    # The seven the coverage map fills, settled by Chris on 19 December. The
+    # page and the map used to name different sets, which put two answers to
+    # the same question one click apart on the site.
+    "locations/sadc-region.html": ["South Africa", "Lesotho", "Namibia", "Botswana",
+                                   "Zimbabwe", "Zambia", "Tanzania"],
 }
 
 # Capability pages -> the service they describe.
