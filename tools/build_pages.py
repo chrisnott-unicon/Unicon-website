@@ -541,7 +541,9 @@ def hub(content, rows) -> str:
                 <p class="mt-6 text-base font-light leading-relaxed text-gray-600 md:text-lg">
                     {total} projects delivered since 1991. Each page below sets out the scope our teams
                     execute, the method we use and the projects behind it &mdash; drawn from the project
-                    database rather than written for a brochure.
+                    database rather than written for a brochure. All eight disciplines are offered across
+                    <a href="{BASE}/locations/sadc-region.html" target="_top" class="font-bold text-unicon-green hover:underline">the SADC region</a>:
+                    South Africa, Lesotho, Namibia, Botswana, Zimbabwe, Zambia and Tanzania.
                 </p>
             </div>
             <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">{cards}

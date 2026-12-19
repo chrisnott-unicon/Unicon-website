@@ -252,7 +252,8 @@ def hub_body(doc: dict) -> str:
     total = len(doc["products"])
     return f"""{hero('Rural Solutions', 'Rural Solutions', f'{total} products for rural districts and farms.',
                      'Off-the-shelf built-environment products, engineered from scratch for rural needs '
-                     'across Africa. Three families, each product with a defined scope and specification, '
+                     'across South Africa, Lesotho, Namibia, Botswana, Zimbabwe, Zambia and Tanzania. '
+                     'Three families, each product with a defined scope and specification, '
                      f'opening in {launch}.',
                      'river-bridge-rural-kzn',
                      'A concrete bridge over a river in rural KwaZulu-Natal',
