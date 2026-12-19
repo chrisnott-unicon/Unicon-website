@@ -359,7 +359,7 @@ def capacity(c, all_rows):
                     <h2 class="mb-6 text-3xl font-extrabold uppercase leading-none tracking-tight sm:text-4xl">Plant &amp; Teams.</h2>
                     <p class="mb-8 text-base font-light leading-relaxed text-gray-600">
                         We self-perform the work that carries the risk and subcontract the rest to an approved
-                        vendor list. What follows is the plant and capability this discipline draws on.
+                        vendor list. The earthmoving plant is our own; the rest is what this discipline draws on.
                     </p>
                     <ul class="space-y-3 border-t border-unicon-border pt-6 text-sm font-light text-gray-600">{plant}</ul>
                     <a href="{BASE}/contact/supplier-network.html" target="_top" class="mt-8 inline-block border border-unicon-black px-6 py-3 text-[10px] font-bold uppercase tracking-widest text-unicon-black transition-colors hover:bg-unicon-black hover:text-white">
