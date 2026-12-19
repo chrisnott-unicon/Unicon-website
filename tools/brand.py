@@ -3,11 +3,12 @@
 
 The Unicon Africa design system makes Unicon Africa the group's public
 identity from 2027, and the word Construction falls out of the wordmark then.
-The registered entity does not follow: the same system keeps Unicon
-Construction KZN (Pty) Ltd and Unicon Construction SA (Pty) Ltd contracting
-South African work. So the site will read Unicon Africa and still contract as
-Unicon Construction SA (Pty) Ltd, and a rename that cannot tell those apart
-would quietly rewrite the company that signs the contracts.
+The registered entity is now Unicon Africa (Pty) Ltd, confirmed on
+19 December 2026. The older names, Unicon Construction KZN (Pty) Ltd and
+Unicon Construction SA (Pty) Ltd, stay classified as entities so that a past
+project record naming the company that held a past contract is never rewritten
+by a brand rename: it is a statement about who signed then, not about who
+signs now.
 
 That is what this is for. It reads the prose only - the text between tags plus
 the title, meta description, Open Graph and alt text - the same way
@@ -41,6 +42,7 @@ import english  # noqa: E402  (reuses its prose-span parser)
 # Longest first: each is masked out before the brand is looked for, so
 # "Unicon Construction SA (Pty) Ltd" never reads as the brand plus "SA".
 PROTECTED = [
+    ("entity", re.compile(r"Unicon Africa \(Pty\) Ltd")),
     ("entity", re.compile(r"Unicon Construction (?:SA|KZN) \(Pty\) Ltd")),
     ("entity", re.compile(r"Unicon Construction SA\b")),
     ("handle", re.compile(r"unicon-construction|uniconconstruction")),
