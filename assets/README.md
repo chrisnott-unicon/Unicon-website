@@ -17,33 +17,25 @@ to re-import rather than to edit in place.
 The favicons are the one place the mark is used without the wordmark; see
 `tools/theme.py` for why.
 
-## The two coverage maps, and what they disagree with
+## The two coverage maps
 
-`maps/africa-coverage.svg` and `maps/sadc-coverage-map.svg` both fill seven
-countries in brand green: South Africa, Lesotho, Namibia, Botswana,
+`maps/africa-coverage.svg` and `maps/sadc-coverage-map.svg` both fill the
+seven countries Unicon serves: South Africa, Lesotho, Namibia, Botswana,
 Zimbabwe, Zambia and Tanzania.
 
-`sadc-coverage-map.svg` is **live** on the home page, in the "Where We Will
-Mobilise" band, at Chris's instruction: the plain outline did not show which
-countries Unicon aims to serve. The `HILTON, KZN` marker on it was added
-here, not by the design system; it is placed from the map's own Durban and
-Maseru markers, not estimated by eye.
+`sadc-coverage-map.svg` is live on the home page, in the "Where We Will
+Mobilise" band. `locations/sadc-region.html` names the same seven, in its
+visible list and in its Service `areaServed`, so the map and the page agree.
+Change one and change the others, or the site will state its reach two ways
+again.
 
-**It does not agree with `locations/sadc-region.html`.** That page lists ten
-countries under the same heading:
+The `HILTON, KZN` marker on that map was added here, not by the design
+system. It is placed from the map's own Durban and Maseru markers rather
+than by eye, so if the map is ever re-exported the marker has to be put back
+the same way.
 
-| | |
-|---|---|
-| on the page, not filled on the map | Mozambique, Eswatini, Malawi, DRC |
-| filled on the map, not on the page | South Africa |
-
-So a visitor who reads the home page band and then opens the SADC page sees
-two different answers to the same question. The page was left as it is on
-instruction. Reconciling the two is a question about the business, not about
-the markup, and until it is settled the site states its reach two ways.
-
-`maps/africa-drafted.svg` makes no coverage claim at all - it marks only the
-yard at Hilton - and is no longer used.
+`maps/africa-drafted.svg` marks only the yard at Hilton and makes no
+coverage claim. It is not used.
 
 ## Photography
 
