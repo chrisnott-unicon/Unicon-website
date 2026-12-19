@@ -256,6 +256,10 @@ def explore(slug: str, c: dict, all_content: dict) -> str:
     other = all_content[c["see_also"]]
     links += (f'\n                <a href="{url(c["see_also"])}" target="_top" class="border border-unicon-border bg-white p-5 text-sm font-bold uppercase tracking-tight transition-colors hover:border-unicon-green hover:text-unicon-green">'
               f'{e(other["title"].split(" | ")[0])} <i class="fa-solid fa-arrow-right ml-1 text-unicon-green"></i></a>')
+    # A reader who lands on a district page is one click from the cross-border
+    # offer, which is where the company is going next.
+    links += (f'\n                <a href="{BASE}/locations/sadc-region.html" target="_top" class="border border-unicon-border bg-white p-5 text-sm font-bold uppercase tracking-tight transition-colors hover:border-unicon-green hover:text-unicon-green">'
+              f'Cross-border work in the SADC region <i class="fa-solid fa-arrow-right ml-1 text-unicon-green"></i></a>')
     links += (f'\n                <a href="{BASE}/projects.html" target="_top" class="border border-unicon-border bg-white p-5 text-sm font-bold uppercase tracking-tight transition-colors hover:border-unicon-green hover:text-unicon-green">'
               f'The full project database <i class="fa-solid fa-arrow-right ml-1 text-unicon-green"></i></a>')
     return f'''    <section class="border-b border-unicon-border bg-white py-16 md:py-20">
