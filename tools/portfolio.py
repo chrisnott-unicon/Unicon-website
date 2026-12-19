@@ -63,7 +63,7 @@ def _pp():
 SECTOR_GROUPS = [
     ("Bulk Water", "build/water-engineering.html", "fa-water",
      ["Bulk Water", "Wastewater"],
-     "Reservoirs up to 40 Ml, water and wastewater treatment works, pump stations and pipelines."),
+     "Reservoirs up to 10 Ml, water and wastewater treatment works, pump stations and pipelines."),
     ("Heavy Civils", "build/civil-engineering.html", "fa-bridge-water",
      ["Bridges & Heavy Civils"],
      "River bridges, highway culverts, canals, drainage and cut-to-fill platform terracing."),
