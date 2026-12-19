@@ -275,7 +275,7 @@ def record(slug, c, picked, all_rows):
     return f'''    <section id="record" class="scroll-mt-24 border-b border-unicon-border bg-white py-16 md:py-24">
         <div class="mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12">
             <div class="mb-12 max-w-3xl">
-                <p class="mb-3 font-mono text-[10px] uppercase tracking-widest text-unicon-green">Track Record</p>
+                <p class="mb-3 font-mono text-[10px] uppercase tracking-widest text-unicon-green">From The Project Database</p>
                 <h2 class="text-3xl font-extrabold uppercase leading-none tracking-tight sm:text-4xl md:text-5xl">{c.get("record_heading", "What We Have Actually Built.")}</h2>
                 <p class="mt-6 text-base font-light leading-relaxed text-gray-600 md:text-lg">
                     {c.get("record_intro", "Straight from our project database, not a brochure. Contract values are shown as bands.")}
@@ -539,8 +539,7 @@ def hub(content, rows) -> str:
                 <p class="mt-6 text-base font-light leading-relaxed text-gray-600 md:text-lg">
                     {total} projects delivered since 1991. Each page below sets out the scope our teams
                     execute, the method we use and the projects behind it &mdash; drawn from the project
-                    database rather than written for a brochure. Where we have not built in a sector yet,
-                    the page says so.
+                    database rather than written for a brochure.
                 </p>
             </div>
             <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">{cards}
