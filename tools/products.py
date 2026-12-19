@@ -251,14 +251,14 @@ def hub_body(doc: dict) -> str:
 
     total = len(doc["products"])
     return f"""{hero('Rural Solutions', 'Rural Solutions', f'{total} products for rural districts and farms.',
-                     'A defined range for the places where a clinic, a reservoir and a dairy are often the '
-                     'same procurement. Three families, each product with its own scope and specification, '
-                     f'being prepared for {launch}.',
+                     'Off-the-shelf built-environment products, engineered from scratch for rural needs '
+                     'across Africa. Three families, each product with a defined scope and specification, '
+                     f'opening in {launch}.',
                      'river-bridge-rural-kzn',
                      'A concrete bridge over a river in rural KwaZulu-Natal',
                      f'Opening {launch} · 52 products · 3 families')}
 
-{status_band(doc, f'The Rural Solutions range opens in {launch} and is being prepared now.')}
+{status_band(doc, f'The Rural Solutions range opens in {launch} and is in engineering now.')}
 
     <section class="bg-white py-20 md:py-24" aria-labelledby="families-heading">
         <div class="mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12">
@@ -279,21 +279,22 @@ def hub_body(doc: dict) -> str:
             <div>
                 <h2 id="what-heading" class="text-3xl font-extrabold uppercase tracking-tight text-unicon-black md:text-4xl">What a product will be</h2>
                 <p class="mt-6 text-base font-light leading-relaxed text-unicon-ink-soft">
-                    A product, rather than a tender response. Each one will set out a defined scope, a
+                    A product, not a tender response. Each one will set out a defined scope, a
                     specification, a delivery method and a programme, so that a municipality, a department or a
                     farm can compare like with like instead of comparing six differently worded bills.
                 </p>
                 <p class="mt-4 text-base font-light leading-relaxed text-unicon-ink-soft">
-                    That is the work in hand for {launch}. Until it is published, nothing here is quotable as a
-                    product and no page on this site will pretend otherwise.
+                    We are engineering all {total} of them from scratch for {launch}, so that a district can
+                    order a clinic, a reservoir or a dairy the way it orders anything else: off the shelf, to a
+                    scope and a specification that are already settled.
                 </p>
             </div>
             <div class="border border-unicon-border bg-white p-8">
-                <h3 class="text-lg font-bold uppercase tracking-tight text-unicon-black">What is already delivered</h3>
+                <h3 class="text-lg font-bold uppercase tracking-tight text-unicon-black">The experience behind the range</h3>
                 <p class="mt-4 text-sm font-light leading-relaxed text-unicon-muted">
-                    The range is drawn from work the company has been doing for decades. That work is on this
-                    site in full, with clients, places and dates, and it is the honest answer to what we can
-                    build today.
+                    Thirty-five years of building clinics, reservoirs, bridges and agri-plant is the
+                    engineering behind them. That record is on this site in full, with clients, places and
+                    dates.
                 </p>
                 <ul class="mt-6 space-y-3">
                     <li><a href="{BASE}/projects.html" target="_top" class="link-underline text-sm font-bold uppercase tracking-tight text-unicon-black hover:text-unicon-green">The project database</a></li>
@@ -337,11 +338,11 @@ def family_body(doc: dict, f: dict) -> str:
 
     <section class="border-y border-unicon-border bg-unicon-slate py-20 md:py-24" aria-labelledby="behind-heading">
         <div class="mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12">
-            <h2 id="behind-heading" class="text-3xl font-extrabold uppercase tracking-tight text-unicon-black md:text-4xl">The work behind it</h2>
+            <h2 id="behind-heading" class="text-3xl font-extrabold uppercase tracking-tight text-unicon-black md:text-4xl">The experience behind it</h2>
             <p class="mt-4 max-w-3xl text-base font-light leading-relaxed text-unicon-ink-soft">
-                These products are being drawn out of contracts the company has already built. Nothing in the
-                list above has been delivered as a packaged product, but the construction behind it has been,
-                and that record is published in full.
+                Unicon is designing and engineering these as off-the-shelf built-environment products, for
+                rural needs across Africa. Thirty-five years of {sector} work is the engineering they are
+                built on, and that record is published in full.
             </p>
             <!-- Not whitespace-nowrap: "Agricultural EPC projects" on a 390px
                  screen pushed the page 11px wider than the viewport. -->
@@ -403,9 +404,9 @@ def targets(doc: dict) -> list[tuple[str, dict, str]]:
     launch, total = doc["launch"], len(doc["products"])
     out = [(HUB, {
         "title": "Rural Solutions for districts and farms | Unicon Africa",
-        "description": (f"Rural Solutions is a range of {total} construction products in three "
-                        f"families: community buildings, infrastructure and agri-engineering. "
-                        f"Opening {launch}."),
+        "description": (f"Off-the-shelf construction products for rural needs across Africa. "
+                        f"{total} in three families: community buildings, infrastructure, "
+                        f"agri-engineering. Opening {launch}."),
         "url": f"{BASE}/{HUB}",
         "ogimg": f"{BASE}{PHOTOS}/og/river-bridge-rural-kzn.jpg",
         "wa": "Hi Unicon, I would like to know more about Rural Solutions.",
