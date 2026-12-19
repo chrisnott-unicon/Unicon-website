@@ -194,7 +194,7 @@ def hero(slug, c, r):
                 <span class="text-gray-400">/</span>
                 <span class="bg-unicon-black px-3 py-1 text-white">{e(c["eyebrow"])}</span>
             </div>
-            <h1 class="mb-8 text-5xl font-extrabold uppercase leading-[0.85] tracking-tighter sm:text-6xl lg:text-[6rem]">
+            <h1 class="mb-8 text-[8vw] font-extrabold uppercase leading-[0.9] tracking-tighter sm:text-[6vw] lg:text-[clamp(2.75rem,4.6vw,4.5rem)]">
                 {e(h1[0])} <br><span class="text-outline">{e(h1[1])}</span>
             </h1>
             <div class="grid grid-cols-1 gap-10 border-t border-unicon-border pt-10 lg:grid-cols-12">

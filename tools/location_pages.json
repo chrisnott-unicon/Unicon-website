@@ -1,7 +1,7 @@
 {
   "_comment": "Content for the place pages in locations/. Every project is named by its 'no' in tools/projects.json and the generator checks each one exists, is Complete or In Progress, and is not a private residence. A place is only named when the project's own name, description or keywords (or its municipal employer) place it there. Nothing here is a claim of an office: the office is in Hilton.",
   "pietermaritzburg-midlands": {
-    "title": "Construction Company in Pietermaritzburg and KZN Midlands",
+    "title": "Construction Company, Pietermaritzburg Midlands | Unicon",
     "description": "Construction company based in Hilton, near Pietermaritzburg. Reservoirs, treatment works, bridges and buildings in Pietermaritzburg, Howick and the Midlands.",
     "eyebrow": "Where We Work",
     "section": "Pietermaritzburg & Midlands",
