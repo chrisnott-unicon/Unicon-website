@@ -618,7 +618,9 @@ ENQUIRY_KEYS = {
     "build/industrial-logistics.html": ("agri", "industrial"),
     "build.html": ("tender", "construction"),
     "design.html": ("turnkey", "design and build"),
-    "manage.html": ("manage", "project management"),
+    "manage.html": ("manage", "construction management"),
+    "manage/project-management.html": ("manage", "construction management"),
+    "manage/facility-management.html": ("manage", "facility management"),
     "projects.html": ("tender", ""),
     "locations/pietermaritzburg-midlands.html": ("tender", "Pietermaritzburg or Midlands construction"),
     "locations/kwazulu-natal.html": ("tender", "KwaZulu-Natal construction"),
@@ -660,7 +662,7 @@ ARTICLE_KEYS = {
     "Water Engineering": ("water", "bulk water"),
     "Heavy Civils": ("civil", "heavy civils"),
     "Public Infrastructure": ("tender", ""),
-    "Technology": ("manage", "project management"),
+    "Technology": ("manage", "facility management"),
     "Strategic Alliance": ("tender", ""),
     "Our People": ("tender", ""),
     "Community": ("tender", ""),
@@ -703,7 +705,7 @@ def enquiry_key(page: str) -> tuple[str, str] | None:
     if page.startswith("design/"):
         return ("turnkey", "design and build")
     if page.startswith("manage/"):
-        return ("manage", "project management")
+        return ("manage", "construction management")
     if page.startswith("communications/insights/"):
         cat = article_category(page)
         if cat and cat not in ARTICLE_KEYS:

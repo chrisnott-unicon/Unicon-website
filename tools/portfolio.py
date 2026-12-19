@@ -70,9 +70,9 @@ SECTOR_GROUPS = [
     ("Turnkey Building", "build/general-building.html", "fa-building",
      ["Commercial & Retail", "Education", "Healthcare", "Residential & Estate"],
      "Retail centres, medical suites, schools and multi-storey commercial work, designed and built."),
-    ("Agricultural EPC", "build/agricultural-engineering.html", "fa-tractor",
+    ("Agricultural & Industrial", "build/agricultural-engineering.html", "fa-tractor",
      ["Industrial & Agri-Processing"],
-     "Abattoirs, dairy parlours, feed and processing plants, effluent works and sheds."),
+     "Abattoirs, dairy parlours, feed and processing plants, saw mills, factory upgrades and effluent works."),
 ]
 
 

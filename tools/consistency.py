@@ -133,8 +133,10 @@ def project_counts(pages: list[str]) -> list[str]:
     import build_pages
     rows = build_pages.load_projects()
     content = json.load(open("tools/build_pages.json", encoding="utf-8"))
-    disciplines = {len(build_pages.select(rows, c["select"]))
-                   for slug, c in content.items() if not slug.startswith("_")}
+    picks = [build_pages.select(rows, c["select"])
+             for slug, c in content.items() if not slug.startswith("_")]
+    disciplines = {len(p) for p in picks}
+    disciplines |= {sum(1 for r in p if r["status"] == "Complete") for p in picks}
     allowed = {total} | {s["count"] for s in want["sectors"]} | disciplines
     allowed.discard(0)
     # A stat tile is a number in one element and its label in the next.

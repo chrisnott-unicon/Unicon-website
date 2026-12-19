@@ -65,7 +65,7 @@ NAME_FIX = {
  "uTugela Water Boards":"uThukela Water Board",
 }
 TITLE_FIX = {
- "Howick Main - New Retail Centre":"Howick Main Retail Centre",
+ "Howick Main - New Retail Centre":"Howick on Main Retail Centre",
  "Mangosuthu University of Technology – New Student Centre":"Mangosuthu University — Student Centre",
  "Nestle Coffee Factory – Upgrade & Additions":"Nestlé Coffee Factory Expansion",
  "Makhathini Drainage Canal near Jozini":"Makhathini Drainage Canal",
@@ -118,11 +118,11 @@ def sector_of(r):
     t = (clean(r.get("Project Name")) + " " + clean(r.get("Project Keywords")) + " " + clean(r.get("Description"))).lower()
     def has(*w): return any(x in t for x in w)
     if has("jwe africa"): return "Commercial & Retail" if "showroom" in t else "Industrial & Agri-Processing"
-    if has("wwtw","sewer","sewerage","effluent","waste water","wastewater","medical waste"): return "Wastewater"
+    if has("wwtw","sewer","sewerage","effluent","waste water","wastewater"): return "Wastewater"
     if has("school","college","university","student centre","media centre","classroom"):     return "Education"
     if has("clinic","hospital","medical suite","veterinary","mri","ct scanner","x-ray"):      return "Healthcare"
     if has("bridge","canal","drainage","road bridge","services relocation","rti lot"):        return "Bridges & Heavy Civils"
-    if has("abattoir","factory","steel","saw mill","depot","dairy","milking"):                return "Industrial & Agri-Processing"
+    if has("abattoir","factory","safal","saw mill","depot","dairy","milking"):                return "Industrial & Agri-Processing"
     if has("mall","retail","shopping","fitout","fuel station","restaurant","shop","woolworths","service station"): return "Commercial & Retail"
     if has("reservoir","water scheme","wtw","water treatment","pipeline","abstraction","filter",
            "waterworks","storage dam","bpt","water storage","water supply","chambers","pump station"): return "Bulk Water"

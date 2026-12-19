@@ -33,10 +33,10 @@
       "count": 27
     },
     {
-      "label": "Agricultural EPC",
+      "label": "Agricultural & Industrial",
       "href": "build/agricultural-engineering.html",
       "icon": "fa-tractor",
-      "note": "Abattoirs, dairy parlours, feed and processing plants, effluent works and sheds.",
+      "note": "Abattoirs, dairy parlours, feed and processing plants, saw mills, factory upgrades and effluent works.",
       "count": 6
     }
   ],

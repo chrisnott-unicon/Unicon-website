@@ -245,7 +245,9 @@ def record(slug, c, picked, all_rows):
 
     span = f"{years[0]}&ndash;{years[-1]}" if len(years) > 1 else (years[0] if years else "&mdash;")
     longest = max((int(r["months"]) for r in picked if str(r["months"]).isdigit()), default=0)
-    stats = [(str(n), "Projects in this sector"), (span, "Years active"),
+    done = sum(1 for r in picked if r["status"] == "Complete")
+    stats = [(str(done), c.get("record_stat_label", "Completed projects")),
+             (span, "Years active"),
              (str(len(clients)), "Client organisations"),
              (f"{longest} months" if longest else "&mdash;", "Longest contract")]
     stat_html = "".join(f'''
