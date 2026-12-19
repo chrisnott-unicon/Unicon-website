@@ -31,11 +31,12 @@ from __future__ import annotations
 # Unicon Africa the group's public identity from 2027, and the word
 # Construction falls out of the wordmark then.
 #
-# LEGAL_NAME is the entity that signs a contract. It does not change with the
-# brand: the same design system says Unicon Construction KZN (Pty) Ltd and
-# Unicon Construction SA (Pty) Ltd carry on contracting South African work.
-# So from 2027 the site reads Unicon Africa and still contracts as the
-# company below.
+# LEGAL_NAME is the entity that signs a contract. Chris confirmed on
+# 19 December 2026 that the contracting entity is now Unicon Africa (Pty) Ltd,
+# registration 2026/802982/07, so the brand and the entity have converged and
+# the site says the same name in both places. Past project records that name
+# the company that held a past contract are left alone: they are a statement
+# about who signed then, not about who signs now.
 #
 # tools/brand.py does the changeover: it knows which occurrences are the
 # brand and which are the entity, a social handle or a file name, and it
@@ -47,7 +48,7 @@ BRAND = "Unicon Africa"
 # deliberate - which is what happened to every article's JSON-LD, in the one
 # place a search engine reads.
 BRAND_PREVIOUS = "Unicon Construction"
-LEGAL_NAME = "Unicon Construction SA (Pty) Ltd"
+LEGAL_NAME = "Unicon Africa (Pty) Ltd"
 
 # Kept as the old name for the generators that already import it.
 NAME = BRAND
@@ -64,9 +65,11 @@ LOGO_ALT = BRAND
 # Split where it breaks for reading. STREET_FULL rejoins them for the
 # structured data, which has to match the Google listing character for
 # character.
-BUILDING = "Office 2 Level, One Offices"
-STREET = "10 Hilton Ave, Leonard"
-STREET_FULL = f"{BUILDING}, {STREET}"
+# The old value read "Office 2 Level, One Offices, 10 Hilton Ave, Leonard",
+# which was garbled. Chris gave the correct form on 19 December 2026.
+BUILDING = ""
+STREET = "10 Hilton Avenue, Leonard"
+STREET_FULL = STREET
 SUBURB = "Hilton"
 PROVINCE = "KwaZulu-Natal"
 POSTCODE = "3245"
@@ -84,7 +87,7 @@ EMAIL = "info@uniconsa.co.za"
 
 # ------------------------------------------------- legal identifiers, if held
 # Fill a value in and it appears; leave it blank and nothing is claimed.
-REGISTRATION = ""        # company registration number, e.g. 1991/000000/07
+REGISTRATION = "2026/802982/07"   # confirmed by Chris, 19 December 2026
 VAT = ""                 # VAT registration number
 CIDB = ""                # CIDB grading, e.g. 7CE PE
 ISO_9001 = ""            # certificate number; the footer badge waits on this
@@ -101,11 +104,12 @@ _PENDING = {
 def address_lines() -> list[str]:
     """The address over four lines, which is how it reads properly. On one
     line and in capitals it reads as a garble."""
-    return [BUILDING, STREET, f"{SUBURB}, {POSTCODE}", f"{PROVINCE}, {COUNTRY}"]
+    lines = [BUILDING, STREET, f"{SUBURB}, {POSTCODE}", f"{PROVINCE}, {COUNTRY}"]
+    return [x for x in lines if x]
 
 
 def address_one_line() -> str:
-    return ", ".join([STREET_FULL, SUBURB, PROVINCE, POSTCODE, COUNTRY])
+    return ", ".join(x for x in [STREET_FULL, SUBURB, PROVINCE, POSTCODE, COUNTRY] if x)
 
 
 def postal_address() -> dict:
