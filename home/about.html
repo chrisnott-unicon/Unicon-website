@@ -184,6 +184,7 @@
   "@type": "GeneralContractor",
   "@id": "https://www.uniconsa.co.za#organization",
   "name": "Unicon Africa (Pty) Ltd",
+  "legalName": "Unicon Africa (Pty) Ltd",
   "alternateName": "Unicon Africa",
   "url": "https://www.uniconsa.co.za/",
   "logo": "https://www.uniconsa.co.za/assets/logo/unicon-africa-black.png",
@@ -191,6 +192,15 @@
   "telephone": "+27664834709",
   "email": "info@uniconsa.co.za",
   "foundingDate": "1991",
+  "founder": {
+    "@type": "Person",
+    "name": "Tony Nott"
+  },
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "Company registration number (South Africa)",
+    "value": "2026/802982/07"
+  },
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "10 Hilton Avenue, Leonard",
@@ -608,20 +618,20 @@
                         At Unicon, we do not view construction as a simple transaction of raw materials. We view it as the physical realisation of civil, structural, and architectural blueprints designed to survive the harshest topographies and climates.
                     </p>
                     <p class="text-gray-600 font-light leading-relaxed mb-8 text-base md:text-lg">
-                        Our internal teams control the entire execution lifecycle. By directly employing our key artisans, foremen, and machine operators, and maintaining an extensive, wholly-owned fleet of yellow metal plant, we preserve total quality control. We bypass the logistical disruptions that plague traditional brokered contracting.
+                        Our internal teams control the execution. We directly employ our key artisans, foremen and machine operators, and Unicon runs its own earthmoving plant, keeping the programme in its own hands.
                     </p>
                 </div>
 
                 <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div class="bg-white border border-unicon-border p-8 hover:border-unicon-green transition-colors duration-300 shadow-md">
                         <i class="fa-solid fa-helmet-safety text-3xl text-unicon-green mb-5"></i>
-                        <h4 class="font-bold uppercase tracking-tight text-lg mb-3">Primary Contractor</h4>
-                        <p class="text-xs text-gray-600 font-light leading-relaxed">We maintain direct control over our sites. Sourcing materials, administering timelines, and supervising concrete pours under direct, expert management.</p>
+                        <h4 class="font-bold uppercase tracking-tight text-lg mb-3">How We Are Appointed</h4>
+                        <p class="text-xs text-gray-600 font-light leading-relaxed">Unicon works as main contractor, subcontractor or JV partner, with direct control of the work it does with its own people and plant.</p>
                     </div>
                     <div class="bg-white border border-unicon-border p-8 hover:border-unicon-green transition-colors duration-300 shadow-md">
                         <i class="fa-solid fa-truck-moving text-3xl text-unicon-green mb-5"></i>
-                        <h4 class="font-bold uppercase tracking-tight text-lg mb-3">Internal Fleet Control</h4>
-                        <p class="text-xs text-gray-600 font-light leading-relaxed">No third-party rental delays on the earthmoving. We own our earthmoving plant and move it straight to site.</p>
+                        <h4 class="font-bold uppercase tracking-tight text-lg mb-3">Our Own Plant</h4>
+                        <p class="text-xs text-gray-600 font-light leading-relaxed">Unicon runs its own earthmoving plant, keeping the programme in its own hands.</p>
                     </div>
                 </div>
 
@@ -694,11 +704,41 @@
                     <p class="text-xs text-gray-500 font-light mt-2 leading-relaxed">A documented quality management system across design, procurement and site handover, with hold points and sign-off on every project.</p>
                 </div>
                 <div class="p-8 border border-unicon-border bg-white shadow-md">
-                    <p class="text-xs uppercase text-unicon-subtle font-mono mb-2">Site Safety</p>
+                    <p class="text-xs uppercase text-unicon-subtle font-mono mb-2">Safety Code</p>
                     <p class="text-3xl font-black text-unicon-green">Site safety</p>
                     <p class="text-xs text-gray-500 font-light mt-2 leading-relaxed">Compliance with OHS Act protocols. Protecting our personnel on every active site.</p>
                 </div>
             </div>
+
+            <!-- The registered details, in one place. The address is laid out
+                 over three lines because tools/company.py holds it and
+                 tools/consistency.py checks the street line against it. -->
+            <dl class="mt-12 grid max-w-4xl grid-cols-1 gap-px overflow-hidden rounded-sm border border-unicon-border bg-unicon-border mx-auto sm:grid-cols-2">
+                <div class="bg-white p-6">
+                    <dt class="font-mono text-[10px] uppercase tracking-widest text-unicon-subtle">Registered name</dt>
+                    <dd class="mt-2 text-sm font-bold uppercase tracking-tight text-unicon-black">Unicon Africa (Pty) Ltd</dd>
+                </div>
+                <div class="bg-white p-6">
+                    <dt class="font-mono text-[10px] uppercase tracking-widest text-unicon-subtle">Registration number</dt>
+                    <dd class="mt-2 text-sm font-bold uppercase tracking-tight text-unicon-black">2026/802982/07</dd>
+                </div>
+                <div class="bg-white p-6">
+                    <dt class="font-mono text-[10px] uppercase tracking-widest text-unicon-subtle">Registered address</dt>
+                    <dd class="mt-2 text-sm font-light leading-relaxed text-unicon-black">10 Hilton Avenue, Leonard<br>Hilton, 3245<br>KwaZulu-Natal</dd>
+                </div>
+                <div class="bg-white p-6">
+                    <dt class="font-mono text-[10px] uppercase tracking-widest text-unicon-subtle">Leadership</dt>
+                    <dd class="mt-2 text-sm font-light leading-relaxed text-unicon-black">Christopher Nott, Managing Director</dd>
+                </div>
+                <div class="bg-white p-6">
+                    <dt class="font-mono text-[10px] uppercase tracking-widest text-unicon-subtle">Group</dt>
+                    <dd class="mt-2 text-sm font-light leading-relaxed text-unicon-black">Founded in 1991 by Tony Nott as Notts Projects CC t/a Unicon, with Unicon Construction KZN (Pty) Ltd as the KwaZulu-Natal operating company.</dd>
+                </div>
+                <div class="bg-white p-6">
+                    <dt class="font-mono text-[10px] uppercase tracking-widest text-unicon-subtle">B-BBEE</dt>
+                    <dd class="mt-2 text-sm font-light leading-relaxed text-unicon-black">Exempted Micro Enterprise. Affidavit on request.</dd>
+                </div>
+            </dl>
 
         </div>
     </section>
