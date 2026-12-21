@@ -596,7 +596,7 @@ HTML = f"""<!DOCTYPE html>
     <section class="border-y border-gray-800 bg-[#0a0a0a] py-20" aria-labelledby="portfolio-heading">
         <div class="mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12">
             <h2 id="portfolio-heading" class="mb-3 text-3xl font-extrabold uppercase tracking-tight sm:text-4xl">Where the Work Sits</h2>
-            <p class="mb-10 max-w-2xl text-base font-light text-gray-400">Bulk water and wastewater make up the core of the portfolio — the disciplines where zero-leakage tolerances leave no margin for error.</p>
+            <p class="mb-10 max-w-2xl text-base font-light text-gray-400">Bulk water and wastewater make up the core of the portfolio — reservoirs and tanks designed with registered engineers to the water-retaining codes, and tested before handover.</p>
             <div class="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-8">
                 {''.join(f'''<div class="rounded-sm border border-gray-800 bg-[#111111] p-5 text-center">
                   <i class="fa-solid {ICON[s]} mb-3 text-xl text-unicon-green-on-dark"></i>
