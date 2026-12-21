@@ -219,7 +219,7 @@
     {
       "no": 14,
       "name": "Makhabeleni PH1 Water Scheme",
-      "description": "Abstraction works, treatment & storage",
+      "description": "Water treatment works with river intake, raw and clear water rising mains, pre-settlement tank and mixing chamber, clarifier and filter unit, chlorine houses, sludge sump and sludge dam, reinforced concrete reservoirs, pump house, office and control building, works pipework, domestic reticulation and site roads",
       "start": "2003-06-01",
       "complete": "2004-09-01",
       "duration_months": "15",
@@ -235,7 +235,7 @@
     {
       "no": 15,
       "name": "Makhabeleni PH 1B",
-      "description": "50 Kl concrete reservoir",
+      "description": "Reinforced concrete 50 kl reservoir with galvanised inlet and outlet pipework and valves, valve chamber, access ladder, ventilators, subsoil and roof drainage",
       "start": "2004-02-01",
       "complete": "2004-12-01",
       "duration_months": "10",
@@ -251,7 +251,7 @@
     {
       "no": 16,
       "name": "Makhabeleni PH 2B",
-      "description": "50 Kl Reservoir , 32km Reticulation & 48 Standpipes",
+      "description": "Domestic water reticulation with standpipes and water meters, bulk potable water gravity main, 50 kl reinforced concrete reticulation reservoir with inlet, outlet, overflow and scour pipework and security fencing, and pipe-bridge stream crossings",
       "start": "2003-05-01",
       "complete": "2004-04-01",
       "duration_months": "11",
@@ -267,7 +267,7 @@
     {
       "no": 17,
       "name": "Umbumbulu Water Scheme",
-      "description": "2 of 500 Kl concrete reservoirs",
+      "description": "Two reinforced concrete reservoirs, each with a pump station and plant room, inlet, outlet, scour and pump discharge pipework, site pipework, manholes and security fencing",
       "start": "2003-10-01",
       "complete": "2004-04-01",
       "duration_months": "6",
@@ -283,7 +283,7 @@
     {
       "no": 18,
       "name": "Niavini Water Scheme",
-      "description": "200 Kl reservoir & Pump Station",
+      "description": "Reinforced concrete reservoir and pump station, with associated pipe trenching",
       "start": "2002-11-01",
       "complete": "2003-08-01",
       "duration_months": "9",
@@ -299,7 +299,7 @@
     {
       "no": 19,
       "name": "Kwa-eye Water Scheme",
-      "description": "500 Kl concrete Reservoir & 3 break-pressure tanks of 5 kl",
+      "description": "500 kl reinforced concrete reservoir founded on drilled and dowelled rock, with three 5 kl break-pressure tanks",
       "start": "2002-10-01",
       "complete": "2003-10-01",
       "duration_months": "12",
@@ -571,7 +571,7 @@
     {
       "no": 36,
       "name": "Invesco Shopping Mall – PMB",
-      "description": "New 3 story building retail centre with an approximate floor area of 17000m². Consists of basement parking, ground floor shop space and first-floor office/restaurant space. Unicon constructed all concrete structure works and undertook the contract in a joint venture with Carlos Da Costa Building.",
+      "description": "Reinforced concrete structure for a three-storey retail centre with basement parking, in joint venture: site preparation and layer works, piled foundations with pile caps and ground beams, surface beds, suspended and coffered slabs, columns, retaining walls and stairs, with masonry and waterproofing",
       "start": "2008-04-01",
       "complete": "2009-12-01",
       "duration_months": "20",
@@ -603,7 +603,7 @@
     {
       "no": 38,
       "name": "Dududu Reservoirs - KZN South Coast",
-      "description": "Construction of two one megalitre concrete Reservoirs in the Dududu area of KZN South Coast",
+      "description": "Two 1 Ml reinforced concrete reservoirs, in joint venture: site clearance and demolition of an old reservoir, earthworks, outlet and scour chambers, inlet, outlet and scour pipework, roof fittings and ventilators, lightning protection, telemetry cubicle and security fencing",
       "start": "2008-01-01",
       "complete": "2008-09-01",
       "duration_months": "8",
@@ -619,7 +619,7 @@
     {
       "no": 39,
       "name": "St Helen's Rock abstraction works",
-      "description": "Construction of two new Retractable low lift Pump station and winch houses running at a 35º slope for 45m into uMzimkhulu river. Construction of large grit removal channels and screen as well as installation and upgrade of new high lift pumps.",
+      "description": "Alterations and extensions to a river abstraction pump station, in joint venture: retractable low-lift pump installation with winch house, inclined rail sleepers and sloping channels on the rock ramp, collecting channel, gantry columns and beams, cable duct manhole, and new grit removal channels with walkway",
       "start": "2008-04-01",
       "complete": "2009-09-01",
       "duration_months": "17",
@@ -651,7 +651,7 @@
     {
       "no": 41,
       "name": "Nestle Coffee Factory – Upgrade & Additions",
-      "description": "Demolish existing and construct a new parking lot, new switch control rooms, extend tin can manufacturing room, build evaporator building, new waste storage tanks, cooling tower tanks, create new terraces and external works, all associated pipework Inc. 900 NB stormwater pipes and large retention tanks. Work Inc. other upgrades, extensions and restorations.",
+      "description": "Factory upgrade, in joint venture: demolition and new parking with carports, walkway and canopy, substation building, warehouse canopy extensions, waste water plant, evaporator building, standby boiler base, retention tank, service and electrical cable trenches, and roads, stormwater and external works",
       "start": "2008-03-01",
       "complete": "2010-03-01",
       "duration_months": "24",
@@ -667,7 +667,7 @@
     {
       "no": 42,
       "name": "Safal Steel Cato Ridge",
-      "description": "Civil works for the industrial effluent treatment plant, including the reverse osmosis building, feed tank and bulk acid storage, plus the sewer treatment plant and substation.",
+      "description": "Civil works at a steel coating plant: reinforced concrete cooling tower bases, fume exhaust structure and roll grinder machine foundations; effluent treatment plant with boiler house, chemical and oxide storage buildings, reverse osmosis building and tank farms, including structural steel, cladding and drainage; sewage treatment plant; and civil works for an Eskom substation",
       "start": "2009-08-01",
       "complete": "2010-10-01",
       "duration_months": "14",
@@ -683,7 +683,7 @@
     {
       "no": 43,
       "name": "Makhabeleni WTW – Upgrades",
-      "description": "New Abstraction Pipework, Pre-Settling tank, Floc Mix Channel, 2x Clarifiers, 4x Rapid Gravity sand filters, 500kl Clear Water Reservoir & new High lift Pump Station",
+      "description": "Water treatment works upgrade: pre-settlement tank and channels with renovation of the existing tank and dosing house, clarifiers with inlet, draw-off and sludge pipework and launders, rapid gravity sand filters, 500 kl reservoir, clear water pump house, interconnecting pipework, and raw and clear water rising mains",
       "start": "2010-01-01",
       "complete": "2011-08-01",
       "duration_months": "19",
@@ -699,7 +699,7 @@
     {
       "no": 44,
       "name": "Umgeni Water 61 Pipeline augmentation – chambers",
-      "description": "Construction of concrete chambers along the 61 Pipeline,",
+      "description": "Reinforced concrete valve and scour chambers along a bulk water pipeline, with precast air valve chambers, pipework cast through walls, benching, air vents, access platforms, manhole covers, chamber steelwork and water tightness testing",
       "start": "2011-08-01",
       "complete": "2012-04-01",
       "duration_months": "8",
@@ -715,7 +715,7 @@
     {
       "no": 45,
       "name": "Bayonne Dairy Farm",
-      "description": "Complete construction of milking dairy to suit 500 cattle. Located near Mooi River KZN. Including the construction of dams, silage pits and pump station for irrigation.",
+      "description": "New dairy parlour for 500 cows: bulk earthworks and slurry lagoon, steel shed structure with polycarbonate roofing, parlour concrete works with operator pit and cow passages, drainage and service ducts, bulk tank room, office complex, store and feed rooms",
       "start": "2012-01-01",
       "complete": "2012-12-01",
       "duration_months": "11",
@@ -747,7 +747,7 @@
     {
       "no": 47,
       "name": "Shorts Retreat Factory: Eco-Cycle Medical Waste Management Facility",
-      "description": "Construction of factory building and associated external works at Shorts Retreat in the Pietermaritzburg area.",
+      "description": "Masonry package for a factory building: blockwork walls, plastering, brickforce, damp-proof course, lintels and built-in steel door frames",
       "start": "2012-02-01",
       "complete": "2012-11-01",
       "duration_months": "9",
@@ -779,7 +779,7 @@
     {
       "no": 49,
       "name": "WS6059: Sankontshe 1Meg Concrete Reservoir",
-      "description": "Construction of one 1Meg concrete reservoir and associated steel pipework located at Sankontshe near Cato Ridge KZN.",
+      "description": "Reinforced concrete reservoir with inlet control building, earthworks and site clearance, layerworks under the reservoir floor, medium-pressure pipework, topsoiling and grassing, and security fencing, near Cato Ridge, KZN.",
       "start": "2013-01-01",
       "complete": "2014-01-01",
       "duration_months": "12",
@@ -795,7 +795,7 @@
     {
       "no": 50,
       "name": "T2011-35 Ethembeni WTW",
-      "description": "Construction of 3Meg concrete reservoir, two 100kl concrete tanks, a pump station with attendance house and full Mechanical and Electrical installation of 2 pumps with controls.",
+      "description": "Reinforced concrete reservoir and concrete balancing tanks with earthworks, formwork, joints and pipework, a brick pump station with its pipework, and supply and installation of the mechanical and electrical pumping equipment, at Keates Drift for the Ethembeni water treatment works.",
       "start": "2012-03-01",
       "complete": "2014-01-01",
       "duration_months": "22",
@@ -811,7 +811,7 @@
     {
       "no": 51,
       "name": "CDC 234/10 Isiphosemvelo Secondary School",
-      "description": "Construction of 12 new structures, inclusive of laboratories, media & computer rooms, VIP toilets, Kitchens, new external works and more. Includes full Electrical Installation",
+      "description": "Additions and alterations to a secondary school: new teaching block with computer room and media centre, classroom complex, multi-purpose classrooms, school nutrition (SNP) block, toilet blocks and gate house, alterations to an existing classroom block, demolitions, external works with security fencing and gates, carports and retaining walls, and the electrical installation.",
       "start": "2012-02-01",
       "complete": "2013-10-01",
       "duration_months": "20",
@@ -843,7 +843,7 @@
     {
       "no": 53,
       "name": "Stanger Road 2.5 Meg",
-      "description": "Construction of one 2.5 Megalitre Concrete Reservoir and associated pipework along Durban road outside Greytown KZN.",
+      "description": "Completion contract (Sizabonke/Unicon JV) for a 2.5 megalitre reinforced concrete reservoir: concrete works, earthworks, pipework, sundries and site rehabilitation, on the Greytown bulk water supply scheme, KZN.",
       "start": "2013-03-01",
       "complete": "2014-10-01",
       "duration_months": "19",
@@ -859,7 +859,7 @@
     {
       "no": 54,
       "name": "EEM CWWS Phase 5",
-      "description": "Construction of five reinforced concrete reservoirs, 2 km pipeline and upgrades to treatment & Abstraction works on the Nzinga River near Impendle KZN. Project includes Electrical & Mechanical works, New raw water pumps, grit removal and dosing",
+      "description": "Reinforced concrete reservoirs, break pressure tanks and a river abstraction works on the Nzinga River, with pipe-trench earthworks, medium-pressure pipelines with valves and chambers, reservoir pipework, and gabions and stone pitching.",
       "start": "2013-04-01",
       "complete": "2014-12-01",
       "duration_months": "20",
@@ -907,7 +907,7 @@
     {
       "no": 57,
       "name": "Inanda Road Bridge Widening",
-      "description": "Bridge over railway line for the widening of Inanda Road leading from Hillcrest to Waterfall KZN",
+      "description": "Road-over-rail bridge (subcontract) for the widening of Inanda Road: foundations, falsework and formwork, reinforcement, cast in situ concrete footings, columns, walls, approach slabs and deck, manufacture, transport and erection of precast post-tensioned beams with prestressing, demolition of existing concrete, joints and no-fines concrete.",
       "start": "2013-07-01",
       "complete": "2014-09-01",
       "duration_months": "14",
@@ -939,7 +939,7 @@
     {
       "no": 59,
       "name": "Mkomazi River Bridge",
-      "description": "Construction of a Provincial Road Bridge over the Mkomazi River along the Lower Loteni Road (P127) from Impendle KZN.",
+      "description": "Concrete works subcontract for a provincial road bridge over the Mkomazi River: clearing, earthworks and subsoil drains, excavation and mass-concrete foundations with drilled dowels, formwork, reinforcement and cast in situ concrete to abutments, piers, deck and diaphragms, precast soffit slabs, bearings and joints, precast concrete parapets and in situ end blocks, deck drainage and bitumen painting.",
       "start": "2014-02-01",
       "complete": "2015-07-01",
       "duration_months": "17",
@@ -1003,7 +1003,7 @@
     {
       "no": 63,
       "name": "Mason 10Meg Reservoir & Pipeline",
-      "description": "Construction of 10 megalitre concrete reinforced post-tensioned reservoir with dome roof structure, associated bulk pipeline 300 Dia PVC, Road works, and Building works.",
+      "description": "10 megalitre post-tensioned reinforced concrete reservoir with dome roof, a uPVC bulk water main with valves, valve and air-valve chambers, a railway-line crossing and a provisional directional-drilled section, plus a new manifold and chamber, access road, guard house and electrical installation (variation orders).",
       "start": "2014-10-01",
       "complete": "2015-08-01",
       "duration_months": "10",
@@ -1019,7 +1019,7 @@
     {
       "no": 64,
       "name": "Lynnfield WWTW upgrades",
-      "description": "Upgrades to the existing WWTW via the addition of new inlet, dewatering, aeration tanks.",
+      "description": "Upgrade of an existing wastewater treatment works: demolition of old sludge beds, a reinforced concrete sequencing batch reactor, inlet works, blower house with brick superstructure and acoustic louvres, sludge dewatering slab, valve chamber, pipework and cable ducts, bulk earthworks, access roadworks, generator slab and metalwork.",
       "start": "2014-10-01",
       "complete": "2015-08-01",
       "duration_months": "10",
@@ -1051,7 +1051,7 @@
     {
       "no": 66,
       "name": "Bhobhoyi Water Treatment Upgrade",
-      "description": "The completion contract for the upgrade contract at the Bhobhoyi Port Shepstone. Construction of Clariflocculator, Pump Station, chambers and aux structures.",
+      "description": "Completion contract on a water treatment works extension (subcontract): earthworks, roadworks and site drainage, reinforced concrete structures including clariflocculator works and clarifier repositioning, generator room and operations control room, brickwork and plaster, steel and metalwork, treated-water pump station work and minor plumbing, joinery, glazing and painting.",
       "start": "2015-06-01",
       "complete": "2017-01-01",
       "duration_months": "19",
@@ -1083,7 +1083,7 @@
     {
       "no": 68,
       "name": "Mangosuthu University of Technology – New Student Centre",
-      "description": "Construction of the new Student Centre at the University at Umlazi Durban.",
+      "description": "Multi-level student centre with basement levels (with main contractor Uhlanga Trading): earthworks, reinforced concrete frame, masonry, waterproofing, structural steelwork, plastering and painting, external earthworks, subsoil drainage, roads, parking and paving, a stormwater pipeline, and attendance on specialist piling, post-tensioning, electrical, HVAC, lift, fire protection, glazing, ceiling and plumbing subcontracts.",
       "start": "2016-11-01",
       "complete": "2017-09-01",
       "duration_months": "10",
@@ -1099,7 +1099,7 @@
     {
       "no": 69,
       "name": "Thabazimbi 10ML Reservoir with Dome Roof",
-      "description": "Reinforced concrete reservoir, post-tensioned walls with dome roof without column supports. Includes connecting pipework and chambers.",
+      "description": "Reinforced concrete reservoir with post-tensioned walls and a dome roof without column supports: site clearance, earthworks, floor, wall base and walls, joint sealing, post-tensioning, structural steelwork, medium-pressure pipelines and fittings, and fencing.",
       "start": "2016-06-01",
       "complete": "2018-05-01",
       "duration_months": "23",
@@ -1115,7 +1115,7 @@
     {
       "no": 70,
       "name": "Mnqumashe High Throughput Abattoir",
-      "description": "Demolish existing building, cut to fill platforms and construct a new facility in portal frame steel structures, install all services and mechanical equipment.",
+      "description": "Cattle and sheep abattoir in structural steel portal-frame buildings: foundations, reinforced concrete, masonry, waterproofing, profiled metal roof sheeting, carpentry and joinery, ceilings and partitions, floor coverings and wall linings, ironmongery, metalwork, plastering, tiling, and plumbing and drainage, with services and mechanical equipment installed.",
       "start": "2017-10-01",
       "complete": "2020-03-01",
       "duration_months": "29",
@@ -1131,7 +1131,7 @@
     {
       "no": 71,
       "name": "Mandlakazi Phase 5.1 Bulk Water Supply",
-      "description": "Construction of 9km to 11km bulk gravity mains and reservoirs.",
+      "description": "Bulk water supply works: concrete anchor and thrust blocks and pipe encasement on the bulk gravity mains, reinforced concrete reservoirs with inlet, scour, overflow and meter chambers and pipework, and a piled elevated tank, with site drainage, roadworks, paving and kerbing.",
       "start": "2018-03-01",
       "complete": "2020-01-31",
       "duration_months": "22",
@@ -1147,7 +1147,7 @@
     {
       "no": 72,
       "name": "Zimbane Housing Scheme, Mthatha, Eastern Cape",
-      "description": "RDP Housing Scheme (200 Units)",
+      "description": "Low-cost (RDP) housing units (subcontract): foundations and floor slabs, blockwork superstructure, roof and ceiling kits, doors, windows and glazing, plastering and painting, plumbing, electrical and rainwater goods.",
       "start": "2019-09-01",
       "complete": "2021-07-01",
       "duration_months": "22",
@@ -1179,7 +1179,7 @@
     {
       "no": 74,
       "name": "Private residence, KwaZulu-Natal",
-      "description": "Paved entertainment area at a private farmhouse.",
+      "description": "Farm cottage: clearing weeds and grass and regrouting the existing stone paving.",
       "start": "2021-07-15",
       "complete": "2021-09-15",
       "duration_months": "2",
@@ -1195,7 +1195,7 @@
     {
       "no": 75,
       "name": "Private residence, KwaZulu-Natal",
-      "description": "Earthworks and a concrete driveway to a private farmhouse.",
+      "description": "Reinforced concrete driveway to the main farm house, with a thickened slab at the gate.",
       "start": "2021-09-15",
       "complete": "2021-10-20",
       "duration_months": "1",
@@ -1211,7 +1211,7 @@
     {
       "no": 76,
       "name": "Private residence, KwaZulu-Natal",
-      "description": "Concrete strip road giving access to a private house.",
+      "description": "Driveway restoration at a farm: levelling and compaction, grass-paver tandem strips up the driveway, approach and garage apron, and a stormwater dish drain, manhole and pipe culvert under the cattle crossing.",
       "start": "2021-10-05",
       "complete": "2022-01-15",
       "duration_months": "3",
@@ -1226,8 +1226,8 @@
     },
     {
       "no": 77,
-      "name": "Private residence, KwaZulu-Natal",
-      "description": "Design and construction of upgrades to a swimming pool and deck at a private house.",
+      "name": "Private residence, Nottingham Road",
+      "description": "New composite deck with a staircase down to the cellar patio, pergola and handrails, with the associated demolition, masonry, concrete, steelwork, waterproofing, plumbing and electrical work.",
       "start": "2021-12-01",
       "complete": "2022-02-28",
       "duration_months": "2",
@@ -1236,14 +1236,14 @@
       "status": "Complete",
       "employer": "Private client",
       "consultant": "Unicon Africa (in-house design)",
-      "keywords": "Private residence, Swimming pool, Deck, Design and construction, KwaZulu-Natal",
+      "keywords": "Private residence, Nottingham Road, Deck, Pergola, Patio, Design and construction",
       "materials": "Concrete, decking, paving",
       "band": "Under R5M"
     },
     {
       "no": 78,
       "name": "Private residence, KwaZulu-Natal",
-      "description": "Design and construction of additions and renovations to an existing thatched house.",
+      "description": "Private cottage additions and renovations: demolition, earthworks, concrete foundations and slabs (including a braai slab), face-brick and plastered brickwork, roof structure, ceilings, plaster and paintwork.",
       "start": "2021-10-01",
       "complete": "2022-05-30",
       "duration_months": "7",
@@ -1259,7 +1259,7 @@
     {
       "no": 79,
       "name": "Coffee Berry Restaurant",
-      "description": "Coffee Berry Restaurant fitout with interior architects Nova Designs",
+      "description": "Project and construction management of the Coffeeberry restaurant fit-out in Hilton, designed by Nova Designs: design review and quantities, appointing and supervising the building, plumbing, electrical, mechanical, refrigeration, network and finishes contractors, and site, programme and quality control.",
       "start": "2021-11-01",
       "complete": "2022-02-28",
       "duration_months": "3",
@@ -1275,7 +1275,7 @@
     {
       "no": 80,
       "name": "Payn Street Medical Suite",
-      "description": "Structural concrete work and wet trades for a medical suite in a three-storey building beside a hospital in Pietermaritzburg.",
+      "description": "Formwork and brickwork for a three-storey medical suite building at 50 Payn Street, Pietermaritzburg: formwork to columns, beams, lift-pit walls and staircases, installing and back-propping precast floor slabs, and superstructure brickwork to the lift shafts and stair walls.",
       "start": "2022-03-01",
       "complete": "2023-04-30",
       "duration_months": "13",
@@ -1291,7 +1291,7 @@
     {
       "no": 81,
       "name": "Woolworths Newcastle Fitout at Amajuba Mall",
-      "description": "Full store fit out on behalf of the mall owners Cenprop for Woolworth Food being 1430 m² in Newcastle KwaZulu-Natal managing all trades to WW Specifications and design by R&L Architects",
+      "description": "Full store fit-out of Woolworths Food at Amajuba Mall, Newcastle, for Cenprop to Woolworths specification: alterations, concrete, masonry, ceilings and partitions, floor and wall finishes, tiling, plumbing and paintwork, managing the shopfront, joinery, racking, coldroom, fire, electrical, HVAC and ventilation subcontractors. Designed by R&L Architects.",
       "start": "2022-06-01",
       "complete": "2022-12-30",
       "duration_months": "6",
@@ -1307,7 +1307,7 @@
     {
       "no": 82,
       "name": "Avenue Residential Estate - Five Units",
-      "description": "Med-spec residential unit on the Avenues estate in Hilton for JT Property group designed by Craft Of Architect",
+      "description": "Five new residential units on the Avenues estate, Hilton, for JT Property Group: piled raft foundations and ground beams, bagged-and-sealed brickwork, timber roof trusses with metal sheeting, ceilings, joinery, plaster, tiling and paintwork, plus paving, site services and an asphalt access road and parking. Designed by Craft of Architecture.",
       "start": "2022-05-01",
       "complete": "2023-02-28",
       "duration_months": "9",
@@ -1339,7 +1339,7 @@
     {
       "no": 84,
       "name": "Private residence, Hilton",
-      "description": "High-spec additions and renovations to a private house in Hilton: changes to the floor plan, a new pool and patio and synthetic decking.",
+      "description": "High-spec alterations and additions: demolition and new openings, foundations, concrete, brickwork, roof, ceilings and insulation, plaster and paint, with a new swimming pool, pool deck, staircase, braai and fireplace, kitchen joinery with stone tops, custom doors and windows, and landscaping.",
       "start": "2022-10-01",
       "complete": "2023-03-30",
       "duration_months": "5",
@@ -1355,7 +1355,7 @@
     {
       "no": 85,
       "name": "Private residence, Hilton",
-      "description": "High-spec renovation of a private house in Hilton, with finishes to an exceptional standard throughout.",
+      "description": "High-spec house renovation: demolitions, concrete, brickwork, waterproofing, new roof coverings, structural steel, carpentry and joinery, tiling, plumbing and paintwork, with new windows and doors, decks, canopies, and suspended timber and parquet floors.",
       "start": "2023-02-01",
       "complete": "2023-12-30",
       "duration_months": "10",
@@ -1371,7 +1371,7 @@
     {
       "no": 86,
       "name": "Private residence, Hilton",
-      "description": "High-spec new house in Hilton with a floor area of 565 m², including a 25 m lap pool built above ground in reinforced concrete.",
+      "description": "New high-spec house from excavation and foundations through superstructure, roof and waterproofing, doors and windows, electrical, plumbing, ceilings, joinery, paintwork and paving, with a raised reinforced concrete lap pool and terrace. Designed by Alan Potter & Associates Architects.",
       "start": "2022-03-01",
       "complete": "2023-04-30",
       "duration_months": "13",
@@ -1403,7 +1403,7 @@
     {
       "no": 88,
       "name": "Howick Main - New Retail Centre",
-      "description": "Howick on Main Shopping Centre consisting of 7600 m² of retail with anchor tenants being Checkers, Dis-Chem, Ocean Basket, Spur, Mugg & Bean and Mr Price with the design from Visi Architects",
+      "description": "Howick on Main shopping centre: new retail centre including bulk earthworks with gabion and retaining walls, civils and services, reinforced concrete, brickwork, roof structure, shopfronts, roller shutters, fire protection, finishes and polished concrete, signage, landscaping and tenant installations for Checkers, Dis-Chem, Mr Price and others. Designed by Visi Architects.",
       "start": "2023-06-01",
       "complete": "2024-11-30",
       "duration_months": "17",
@@ -1419,7 +1419,7 @@
     {
       "no": 89,
       "name": "Majuba TVET College - Additions to Central Admin Building",
-      "description": "Construction of new auditorium and office block with external works",
+      "description": "New central admin block with auditorium and offices at Majuba TVET College (completion subcontract under Uhlanga Trading Enterprise): earthworks, piling, reinforced concrete, brickwork and plaster, taken to structure stage before the project was suspended.",
       "start": "2024-02-01",
       "complete": "2026-03-01",
       "duration_months": "25",
@@ -1435,7 +1435,7 @@
     {
       "no": 90,
       "name": "Tinley Manor WWTW (Club Med Resort)",
-      "description": "New wastewater treatment works for the Club Med hotel development: gravel reed beds lined with 1 mm HDPE geomembrane between geofabric layers, with the earthworks.",
+      "description": "New wastewater treatment works for the Club Med resort at Tinley Manor: earthworks, water-retaining reinforced concrete inlet works and SBR treatment tanks, HDPE-lined gravel reed beds, a sludge dewatering slab, pipework, manholes and valve chambers, a face-brick store and control building, security fencing and an access road.",
       "start": "2024-10-01",
       "complete": "2025-03-30",
       "duration_months": "5",
@@ -1451,7 +1451,7 @@
     {
       "no": 91,
       "name": "Avenue Residential Estate - Phase 3",
-      "description": "Hi-spec residential unit on the Avenues estate in Hilton for JT Property group designed by Axiom Architecture",
+      "description": "Four new high-spec houses on the Avenues estate, Hilton (Phase 3), for Hilton Devco: earthworks, concrete, brickwork, waterproofing and torch-on roof membranes, roof trusses and sheeting, ceilings, structural steel, plaster, tiling, glazing, paintwork and external works. Designed by Axiom Architecture.",
       "start": "2025-09-01",
       "complete": "2026-07-01",
       "duration_months": "10",
@@ -1467,7 +1467,7 @@
     {
       "no": 92,
       "name": "Veterinary clinic, Hilton - Upgrades & New MRI Scanner room",
-      "description": "Upgrade to a veterinary practice in Hilton for a new MRI scanner room, with the associated clinic alterations. Design by Alan Potter & Associates Architects.",
+      "description": "Alterations and additions to a veterinary hospital in Hilton, including a new MRI scanner room: foundations, concrete, brickwork, basement waterproofing, roofing, ceilings and partitions, metalwork, floor finishes, plaster and paint, electrical, plumbing, mechanical, stone cladding, double glazing and external paving. Designed by Alan Potter & Associates Architects.",
       "start": "2026-02-16",
       "complete": "2026-06-30",
       "duration_months": "4",
@@ -1483,7 +1483,7 @@
     {
       "no": 93,
       "name": "Private residence, Hilton",
-      "description": "Renovations and alterations to a private house in Hilton: new ceilings, decorations and flooring.",
+      "description": "Renovations and alterations: new openings, a new en-suite with waterproofing, gypsum ceilings and cornices, self-levelling screed and vinyl flooring, tiling, plumbing, electrical, plaster, PVC windows and doors, timber joinery and shower glass, plus aprons, steps and a tiled walkway.",
       "start": "2026-03-01",
       "complete": "2026-07-01",
       "duration_months": "4",
@@ -1499,7 +1499,7 @@
     {
       "no": 94,
       "name": "Merrivale Shell - Upgrade to Howzit Howick Fuel Station",
-      "description": "Full replacement fuel station forecourts and convenience store of 600m2 and 200m2 drive-through",
+      "description": "Fuel station upgrade and additions at Merrivale, Howick (in progress): demolition and alterations, bulk earthworks and a Terraforce retaining wall, water and sewer reticulation, paved roads and parking, refurbished and extended forecourt canopies with a new truck canopy, a new convenience store and drive-through building, fuel installation (nominated subcontractor) and a car wash.",
       "start": "2026-07-23",
       "complete": "2026-08-02",
       "duration_months": "10",
