@@ -114,20 +114,36 @@ ICON = {"Bulk Water":"fa-water","Wastewater":"fa-recycle","Bridges & Heavy Civil
         "Commercial & Retail":"fa-building","Industrial & Agri-Processing":"fa-industry",
         "Education":"fa-graduation-cap","Healthcare":"fa-house-medical","Residential & Estate":"fa-house"}
 
-def sector_of(r):
-    t = (clean(r.get("Project Name")) + " " + clean(r.get("Project Keywords")) + " " + clean(r.get("Description"))).lower()
+def _classify(t):
+    """The sector rules, run against whatever text is handed in."""
     def has(*w): return any(x in t for x in w)
     if has("jwe africa"): return "Commercial & Retail" if "showroom" in t else "Industrial & Agri-Processing"
     if has("wwtw","sewer","sewerage","effluent","waste water","wastewater"): return "Wastewater"
     if has("school","college","university","student centre","media centre","classroom"):     return "Education"
     if has("clinic","hospital","medical suite","veterinary","mri","ct scanner","x-ray"):      return "Healthcare"
-    if has("bridge","canal","drainage","road bridge","services relocation","rti lot"):        return "Bridges & Heavy Civils"
+    if has("bridge","canal","road bridge","services relocation","rti lot"):                   return "Bridges & Heavy Civils"
     if has("abattoir","factory","safal","saw mill","depot","dairy","milking"):                return "Industrial & Agri-Processing"
     if has("mall","retail","shopping","fitout","fuel station","restaurant","shop","woolworths","service station"): return "Commercial & Retail"
     if has("reservoir","water scheme","wtw","water treatment","pipeline","abstraction","filter",
            "waterworks","storage dam","bpt","water storage","water supply","chambers","pump station"): return "Bulk Water"
-    if has("house","residential","housing","cottage","farm","driveway","estate"):             return "Residential & Estate"
-    return "Bulk Water"
+    if has("house","residential","residence","housing","cottage","farm","driveway","estate"): return "Residential & Estate"
+    return None
+
+
+def sector_of(r):
+    """What kind of project this is.
+
+    The name and the keywords say what a project IS; the description lists
+    everything the contract touched. Once the descriptions were replaced with
+    scope taken from the bills of quantities, the description alone moved a
+    dairy, an abattoir and three reservoirs into heavy civils, because every
+    one of them mentions drainage. So the name and keywords are asked first,
+    and the description is only a fallback for a record too terse to place.
+    """
+    name = (clean(r.get("Project Name")) + " " + clean(r.get("Project Keywords"))).lower()
+    return (_classify(name)
+            or _classify(name + " " + clean(r.get("Description")).lower())
+            or "Bulk Water")
 
 # ---- image pools -----------------------------------------------------------
 B = "bestphotos"; EW = "Unicon-earthworks"; WT = "Unicon-Water-Treatment"; TP = "Unicon-tech-photos"
