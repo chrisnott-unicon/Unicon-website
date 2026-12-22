@@ -18,7 +18,7 @@ a page like this:
     them, or price one. tools/brand.py and tools/english.py will not catch
     this; only reading will.
   - Every product carries the design system's Coming soon state: the drawing
-    in line-construction grey, a dashed tile, and a COMING SOON tag in
+    in line-construction grey, a dashed tile, and an AVAILABLE FROM 2027 tag in
     unicon-black. The grey alone must never be the thing that says it, which
     is why the tag is on every tile and the status is stated in words at the
     top of each page.
@@ -185,7 +185,7 @@ def tag(state: str) -> str:
         return ""
     return ('<span class="mt-3 inline-block border border-unicon-black px-2 py-1 '
             'font-mono text-[9px] font-bold uppercase leading-none tracking-[0.2em] '
-            'text-unicon-black">Coming soon</span>')
+            'text-unicon-black">Available from 2027</span>')
 
 
 def card_picture(p: dict) -> str:
@@ -235,7 +235,7 @@ def status_band(doc: dict, what: str) -> str:
         <div class="mx-auto max-w-[90rem] px-6 py-8 sm:px-8 lg:px-12">
             <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <div>
-                    <p id="status-heading" class="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-unicon-green">Coming soon</p>
+                    <p id="status-heading" class="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-unicon-green">Available from 2027</p>
                     <p class="mt-2 max-w-3xl text-sm font-light leading-relaxed text-unicon-ink-soft">
                         {what} None of it is open to order yet. In the meantime we take this work
                         on as an ordinary contract: tell us what you need built and we will price it.
