@@ -386,7 +386,8 @@
       "family": "community",
       "name": "Fuel stations",
       "covers": "Forecourts, canopies, convenience stores",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "picture": "Concept render of a fuel station: a level canopy over the pumps, a shop behind it and a price sign at the road"
     },
     {
       "slug": "hospitality",
