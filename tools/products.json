@@ -6,7 +6,9 @@
     "if a product here has no icon copied into assets/icons/rural-solutions.",
     "state is 'coming-soon' on every product. Nothing here has been delivered",
     "as a packaged product, so no page may say or imply that it has. When one",
-    "opens, change its state to 'standard' and give it a page of its own."
+    "opens, change its state to 'standard' and give it a page of its own.",
+    "A product with a 'page' object gets a page of its own at solutions/<slug>.html,",
+    "coming soon or not; its images live in assets/images/<slug>."
   ],
   "launch": "2027",
   "families": [
@@ -107,7 +109,241 @@
       "family": "community",
       "name": "Staff housing",
       "covers": "Staff and worker housing",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "title": "Staff housing for rural sites | Unicon Africa",
+        "meta": "Staff housing for schools, clinics, farms and lodges across Africa. Two-bedroom houses and single quarters in projects of 4, 8 or 12 units. Opening 2027.",
+        "h1": "Staff housing",
+        "green": "A home close to work.",
+        "lead": "Family houses and single quarters for the teachers, nurses, managers and workers who keep a rural site running. One project of 4, 8 or 12 units, designed, built and handed over by one team.",
+        "alt": "Concept render of a staff housing project: two single-storey blocks with green steel roofs and shaded verandahs",
+        "wa": "Hi Unicon, I would like to know more about staff housing.",
+        "subject": "Staff housing enquiry (UA-PD-10)",
+        "brochure": "unicon-africa-staff-housing-brochure.pdf",
+        "facts": [
+          [
+            "4, 8 or 12",
+            "units in a project"
+          ],
+          [
+            "48 m²",
+            "two-bedroom family house"
+          ],
+          [
+            "30 m²",
+            "single quarters unit"
+          ],
+          [
+            "6 to 36",
+            "people housed"
+          ]
+        ],
+        "why": {
+          "h2": "Good people stay where they can live well",
+          "text": [
+            "A rural school or clinic can be fully equipped and still stand half staffed, because there is nowhere nearby for a teacher or a nurse to live. The same is true of a farm, a lodge or a remote plant.",
+            "This product puts a small, secure village next to the work: private front doors, shaded verandahs, proper kitchens and bathrooms, and its own rainwater storage."
+          ]
+        },
+        "blocks": {
+          "h2": "Two blocks, many layouts",
+          "intro": "Every project is made from two standard blocks. Both share one section and one set of details, so a site team learns the building once and repeats it.",
+          "items": [
+            {
+              "plan": "plan-family",
+              "name": "Family house pair",
+              "size": "2 houses · 48 m² each",
+              "text": "Two houses under one roof, divided by a party wall. Each has two bedrooms, a living and dining room, a kitchen and a bathroom.",
+              "alt": "Floor plan of a pair of family houses. Each has a living and dining room, kitchen, bathroom and two bedrooms, and opens onto a shared verandah",
+              "w": 864,
+              "h": 430
+            },
+            {
+              "plan": "plan-single",
+              "name": "Single quarters",
+              "size": "Rows of 2, 4 or 6 · 30 m² each",
+              "text": "Self-contained units for one or two people. Each has a bed-living room, a kitchen and a private shower room.",
+              "alt": "Floor plan of two single quarters units. Each has a bed-living room, a kitchen and a shower room, and opens onto a shared verandah",
+              "w": 564,
+              "h": 430
+            }
+          ]
+        },
+        "spec": {
+          "h2": "What is included",
+          "cols": [
+            [
+              "In every unit",
+              [
+                "A private front door on a 1,5 m deep verandah",
+                "A kitchen with worktop, sink and space for a cooker",
+                "A shower, toilet and basin with solar-heated water",
+                "Built-in cupboards and tiled floors",
+                "Burglar bars and a security gate"
+              ]
+            ],
+            [
+              "On the site",
+              [
+                "A 5 000 litre rainwater tank for every two units",
+                "Wash troughs and washing lines",
+                "Ramps to every verandah, paths and paved parking",
+                "A 1,8 m mesh fence with vehicle and pedestrian gates",
+                "Septic tanks and soakaways where there is no sewer"
+              ]
+            ],
+            [
+              "How it is built",
+              [
+                "Brick walls in South Africa, concrete block elsewhere",
+                "Concrete floors and strip footings",
+                "Steel roof sheeting on timber trusses",
+                "Party walls carried up to the roof",
+                "Insulated ceilings in South Africa, reflective foil elsewhere"
+              ]
+            ]
+          ]
+        },
+        "sizes": {
+          "h2": "Three sizes",
+          "intro": "Each size is half family houses and half single quarters. The mix can change to suit the people you need to house.",
+          "cols": [
+            "Small",
+            "Medium",
+            "Large"
+          ],
+          "rows": [
+            [
+              "Units",
+              "4",
+              "8",
+              "12"
+            ],
+            [
+              "Family houses",
+              "2",
+              "4",
+              "6"
+            ],
+            [
+              "Single quarters",
+              "2",
+              "4",
+              "6"
+            ],
+            [
+              "People housed",
+              "6 to 12",
+              "12 to 24",
+              "18 to 36"
+            ],
+            [
+              "Building area",
+              "177 m²",
+              "352 m²",
+              "528 m²"
+            ],
+            [
+              "Rainwater storage",
+              "10 000 litres",
+              "20 000 litres",
+              "30 000 litres"
+            ],
+            [
+              "Parking bays, South Africa",
+              "3",
+              "6",
+              "9"
+            ],
+            [
+              "Parking bays, other countries",
+              "2",
+              "4",
+              "6"
+            ],
+            [
+              "Typical site",
+              "44 x 32 m",
+              "50 x 49 m",
+              "50 x 66 m"
+            ]
+          ],
+          "alts": [
+            "Concept render from above of the small project: 4 units in two blocks",
+            "Concept render from above of the medium project: 8 units in three blocks",
+            "Concept render from above of the large project: 12 units in four blocks"
+          ]
+        },
+        "fits": {
+          "h2": "Who it is for",
+          "items": [
+            [
+              "Schools and colleges",
+              "Teacher housing next to the school, so that posts are filled and stay filled."
+            ],
+            [
+              "Clinics and hospitals",
+              "Quarters for nurses and doctors within walking distance of the ward."
+            ],
+            [
+              "Farms and processing",
+              "Homes for managers and workers on farms, packhouses and abattoirs."
+            ],
+            [
+              "Lodges and reserves",
+              "A staff village set apart from the guests and close to the work."
+            ],
+            [
+              "Mines and remote sites",
+              "Family and single accommodation for a plant, camp or project team."
+            ],
+            [
+              "Donors and CSI programmes",
+              "One defined project to fund, with a clear scope and a clear handover."
+            ]
+          ]
+        },
+        "gallery": [
+          [
+            "verandah",
+            "Concept render looking along the shaded verandah of a family house pair"
+          ],
+          [
+            "row",
+            "Concept render of a row of four single quarters units"
+          ],
+          [
+            "court",
+            "Concept render of the garden space between two blocks"
+          ]
+        ],
+        "countries": {
+          "h2": "Planned for seven countries",
+          "text": "The range covers Southern and East Africa. Each project is designed for its own site, soil, climate and local authority. Outside South Africa the walls are concrete block, so the buildings measure slightly less for the same rooms."
+        },
+        "faq": [
+          [
+            "Can we change the mix of houses and single quarters?",
+            "Yes. The two blocks work in any combination, so a clinic can take more family houses and a farm more single quarters."
+          ],
+          [
+            "What if the site has no sewer or a weak water supply?",
+            "The design allows for septic tanks and soakaways, and every two units share a 5 000 litre rainwater tank. A borehole, a pump or a connection to a main is added to suit the site."
+          ],
+          [
+            "Can the project grow later?",
+            "Yes. A project can start with 4 units and add blocks as staff numbers grow. The large layout already leaves space for another pair of houses."
+          ],
+          [
+            "How is a project priced?",
+            "We price each project for its country and its site. Tell us where it is, how many people you need to house and which services are on site."
+          ],
+          [
+            "When can we order?",
+            "The Rural Solutions range opens in 2027. Until then we take staff housing on as an ordinary building contract."
+          ]
+        ]
+      }
     },
     {
       "slug": "sport-facilities",

@@ -120,6 +120,13 @@ def rural_solutions() -> dict:
     return _RS
 
 
+def product_pages() -> dict:
+    """The products that have a page of their own, keyed by page."""
+    with open(os.path.join(ROOT, "tools", "products.json"), encoding="utf-8") as fh:
+        doc = json.load(fh)
+    return {f"solutions/{p['slug']}.html": p for p in doc["products"] if p.get("page")}
+
+
 COLLECTIONS = {
     "projects/1990s-archive.html": "Projects delivered in the 1990s",
     "projects/2000s-archive.html": "Projects delivered in the 2000s",
@@ -331,6 +338,26 @@ def blocks_for(page: str, s: str) -> list:
                             {"@type": "ListItem", "position": i,
                              "name": p["name"], "description": p["covers"]}
                             for i, p in enumerate(rs["items"], 1)]}})
+
+    pr = product_pages().get(page)
+    if pr:
+        # A WebPage and its questions, for the same reason there is no Product
+        # or Offer above: nothing is on sale yet.
+        fam = pr["family"]
+        out.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": url("index.html")},
+            {"@type": "ListItem", "position": 2, "name": "Rural Solutions", "item": url("solutions.html")},
+            {"@type": "ListItem", "position": 3, "name": rural_solutions()[f"solutions/{fam}.html"]["name"],
+             "item": url(f"solutions/{fam}.html")},
+            {"@type": "ListItem", "position": 4, "name": pr["name"], "item": url(page)}]})
+        out.append({"@context": "https://schema.org", "@type": "WebPage",
+                    "name": title_of(s), "description": meta(s, "description"), "url": url(page),
+                    "isPartOf": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID},
+                    "about": {"@type": "Thing", "name": pr["name"], "description": pr["page"]["lead"]}})
+        out.append({"@context": "https://schema.org", "@type": "FAQPage",
+                    "mainEntity": [{"@type": "Question", "name": q,
+                                    "acceptedAnswer": {"@type": "Answer", "text": a}}
+                                   for q, a in pr["page"]["faq"]]})
 
     if page in ABOUT and "AboutPage" not in have:
         out.append({"@context": "https://schema.org", "@type": "AboutPage",

@@ -692,6 +692,12 @@ SECTOR_KEYS = {
     "Residential & Estate": ("building", "building"),
 }
 PROJECT_PAGES = json.load(open(os.path.join(ROOT, "tools", "project_pages.json"), encoding="utf-8"))
+# Rural Solutions products with a page of their own.
+PRODUCT_PAGES = {
+    p["slug"]: ({"community": "building", "infrastructure": "civil", "agri-engineering": "agri"}[p["family"]],
+                p["name"].lower())
+    for p in json.load(open(os.path.join(ROOT, "tools", "products.json"), encoding="utf-8"))["products"]
+    if p.get("page")}
 
 
 # An article ends and the reader is left on a page with no next step. Each one
@@ -761,6 +767,10 @@ def enquiry_key(page: str) -> tuple[str, str] | None:
         if cat and cat not in ARTICLE_KEYS:
             raise SystemExit(f"{page}: article category {cat!r} has no entry in ARTICLE_KEYS")
         return ARTICLE_KEYS.get(cat, ("tender", ""))
+    if page.startswith("solutions/"):
+        slug = page[len("solutions/"):-len(".html")]
+        if slug in PRODUCT_PAGES:
+            return PRODUCT_PAGES[slug]
     if page.startswith("projects/"):
         slug = page[len("projects/"):-len(".html")]
         c = PROJECT_PAGES.get(slug)

@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Generate the Rural Solutions product pages.
 
+A product that carries a "page" object in tools/products.json also gets a page
+of its own, solutions/<slug>.html, linked from its card on the family page.
+
 Rural Solutions is a range of 52 products in three families - Community,
 Infrastructure and Agri-engineering - that the Unicon Africa design system
 carries as an icon library and a 2027 booklet. None of it has opened yet, so
@@ -56,6 +59,12 @@ BASE = "https://www.uniconsa.co.za"
 DATA = os.path.join(ROOT, "tools", "products.json")
 ICONS = os.path.join(ROOT, "assets", "icons", "rural-solutions")
 PHOTOS = "/assets/photos/rural-solutions"
+# A product with a "page" object in products.json has a page of its own. Its
+# concept renders, plans and brochure sit together in one folder per product.
+IMAGES = "/assets/images"
+COUNTRIES = [("South Africa", "south-africa"), ("Lesotho", "lesotho"), ("Namibia", "namibia"),
+             ("Botswana", "botswana"), ("Zimbabwe", "zimbabwe"), ("Zambia", "zambia"),
+             ("Tanzania", "tanzania")]
 SHELL = os.path.join(ROOT, "tools", "project_shell.tpl")
 
 HUB = "solutions.html"
@@ -176,12 +185,20 @@ def tag(state: str) -> str:
 
 
 def product_card(p: dict) -> str:
+    name = e(p["name"])
+    more = ""
+    if p.get("page"):
+        href = f"{BASE}/{OUT}/{p['slug']}.html"
+        name = f'<a href="{href}" target="_top" class="hover:text-unicon-green">{name}</a>'
+        more = (f'\n                        <a href="{href}" target="_top" class="mt-3 block text-[10px] font-bold '
+                f'uppercase tracking-widest text-unicon-green hover:text-unicon-black">See {e(p["name"].lower())} '
+                f'<i class="fa-solid fa-arrow-right ml-1"></i></a>')
     return f"""                <li class="flex gap-5 border border-unicon-border bg-white p-5">
                     {icon(p['slug'], p['state'])}
                     <div class="min-w-0">
-                        <h3 class="text-base font-bold uppercase tracking-tight text-unicon-black">{e(p['name'])}</h3>
+                        <h3 class="text-base font-bold uppercase tracking-tight text-unicon-black">{name}</h3>
                         <p class="mt-1 text-sm font-light leading-relaxed text-unicon-muted">{e(p['covers'])}</p>
-                        {tag(p['state'])}
+                        {tag(p['state'])}{more}
                     </div>
                 </li>"""
 
@@ -371,6 +388,173 @@ def family_body(doc: dict, f: dict) -> str:
     </section>"""
 
 
+def picture(slug: str, name: str, alt: str, w: int, h: int, cls: str,
+            small: str = "", sizes: str = "100vw", eager: bool = False) -> str:
+    """A concept render, with a smaller file for phones where there is one."""
+    src = f"{IMAGES}/{slug}/{slug}-{name}.webp"
+    srcset = (f' srcset="{IMAGES}/{slug}/{slug}-{small}.webp 960w, {src} {w}w" sizes="{sizes}"'
+              if small else "")
+    return (f'<img src="{src}"{srcset} alt="{e(alt)}" width="{w}" height="{h}" class="{cls}" '
+            f'loading="{"eager" if eager else "lazy"}" decoding="async">')
+
+
+H2 = "text-3xl font-extrabold uppercase tracking-tight text-unicon-black md:text-4xl"
+WRAP = "mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12"
+NOTE = "mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-unicon-subtle"
+
+
+def product_body(doc: dict, p: dict) -> str:
+    """One product's own page, from its "page" object in products.json."""
+    g, slug, launch = p["page"], p["slug"], doc["launch"]
+    fam = doc["fams"][p["family"]]
+    mail = f"mailto:info@uniconsa.co.za?subject={quote(g['subject'])}"
+
+    facts = "\n".join(f"""                <div class="border-l-2 border-unicon-green pl-5">
+                    <dd class="text-2xl font-extrabold tracking-tight text-unicon-black sm:text-3xl">{e(v)}</dd>
+                    <dt class="mt-1 text-sm font-light text-unicon-muted">{e(k)}</dt>
+                </div>""" for v, k in g["facts"])
+    why = "\n".join(f'                <p class="text-base font-light leading-relaxed text-unicon-ink-soft">{e(t)}</p>'
+                    for t in g["why"]["text"])
+    blocks = "\n".join(f"""                <article class="flex flex-col border border-unicon-border bg-white p-6 sm:p-8">
+                    <img src="{IMAGES}/{slug}/{slug}-{b['plan']}.svg" alt="{e(b['alt'])}" width="{b['w']}" height="{b['h']}" class="h-auto w-full lg:h-72 lg:object-contain" loading="lazy" decoding="async">
+                    <p class="mt-8 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-unicon-green">{e(b['size'])}</p>
+                    <h3 class="mt-3 text-xl font-bold uppercase tracking-tight text-unicon-black">{e(b['name'])}</h3>
+                    <p class="mt-3 text-sm font-light leading-relaxed text-unicon-muted">{e(b['text'])}</p>
+                </article>""" for b in g["blocks"]["items"])
+    spec = "\n".join(f"""                <div>
+                    <h3 class="text-lg font-bold uppercase tracking-tight text-unicon-black">{e(h)}</h3>
+                    <ul class="mt-5 space-y-3">
+""" + "\n".join(f"""                        <li class="flex gap-3 text-sm font-light leading-relaxed text-unicon-ink-soft"><i class="fa-solid fa-check mt-1 text-[11px] text-unicon-green" aria-hidden="true"></i><span>{e(x)}</span></li>""" for x in items) + """
+                    </ul>
+                </div>""" for h, items in g["spec"]["cols"])
+    z = g["sizes"]
+    sizes = "\n".join(f"""                <article class="flex flex-col border border-unicon-border bg-white">
+                    {picture(slug, f"size-{c.lower()}", z['alts'][i], 960, 640, "h-auto w-full object-cover")}
+                    <div class="flex-1 p-6 sm:p-7">
+                        <h3 class="text-xl font-bold uppercase tracking-tight text-unicon-black">{e(c)}</h3>
+                        <dl class="mt-4 divide-y divide-unicon-border">
+""" + "\n".join(f"""                            <div class="flex justify-between gap-4 py-2.5 text-sm"><dt class="font-light text-unicon-muted">{e(r[0])}</dt><dd class="text-right font-bold text-unicon-black">{e(r[i + 1])}</dd></div>""" for r in z["rows"]) + """
+                        </dl>
+                    </div>
+                </article>""" for i, c in enumerate(z["cols"]))
+    fits = "\n".join(f"""                <div class="border-t-2 border-unicon-green pt-5">
+                    <h3 class="text-base font-bold uppercase tracking-tight text-unicon-black">{e(h)}</h3>
+                    <p class="mt-2 text-sm font-light leading-relaxed text-unicon-muted">{e(t)}</p>
+                </div>""" for h, t in g["fits"]["items"])
+    shots = "\n".join(f"""                <figure>
+                    {picture(slug, n, a, 1280, 720, "h-auto w-full border border-unicon-border")}
+                </figure>""" for n, a in g["gallery"])
+    lands = "\n".join(f"""                <li class="flex flex-col items-center gap-4 text-center">
+                    <img src="/assets/countries/{f}-outline-capital.svg" alt="" class="h-20 w-20 object-contain" width="80" height="80" loading="lazy" decoding="async">
+                    <span class="text-xs font-bold uppercase tracking-widest text-unicon-black">{e(n)}</span>
+                </li>""" for n, f in COUNTRIES)
+    faq = "\n".join(f"""                <details class="group border-b border-unicon-border py-5">
+                    <summary class="flex cursor-pointer list-none items-start justify-between gap-6 text-base font-bold text-unicon-black hover:text-unicon-green">{e(q)}<i class="fa-solid fa-plus mt-1 text-xs text-unicon-green transition-transform group-open:rotate-45" aria-hidden="true"></i></summary>
+                    <p class="mt-3 max-w-3xl text-sm font-light leading-relaxed text-unicon-ink-soft">{e(a)}</p>
+                </details>""" for q, a in g["faq"])
+    soon = p["state"] == "coming-soon"
+
+    return f"""    <header class="border-b border-unicon-border bg-white">
+        <div class="{WRAP} grid items-center gap-10 py-12 md:py-16 lg:grid-cols-[5fr_7fr] lg:gap-14">
+            <div>
+                <p class="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-unicon-green"><a href="{BASE}/{HUB}" target="_top" class="hover:text-unicon-black">Rural Solutions</a> / <a href="{BASE}/{OUT}/{fam['slug']}.html" target="_top" class="hover:text-unicon-black">{e(fam['name'])}</a></p>
+                <h1 class="mt-5 text-4xl font-black uppercase leading-[0.95] tracking-tighter text-unicon-black sm:text-5xl xl:text-6xl">{e(g['h1'])}<br><span class="text-unicon-green">{e(g['green'])}</span></h1>
+                <p class="mt-7 max-w-xl text-lg font-light leading-relaxed text-unicon-ink-soft">{e(g['lead'])}</p>
+                <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+                    <a href="{BASE}/contact.html?about=building" target="_top" class="bg-unicon-green px-7 py-4 text-center text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-unicon-black">Enquire about {e(p['name'].lower())}</a>
+                    <a href="{IMAGES}/{slug}/{g['brochure']}" class="border border-unicon-black px-7 py-4 text-center text-xs font-bold uppercase tracking-widest text-unicon-black transition-colors hover:bg-unicon-black hover:text-white">Download the brochure</a>
+                </div>
+            </div>
+            <figure>
+                {picture(slug, "hero", g['alt'], 1920, 1080, "h-auto w-full border border-unicon-border", "hero-small", "(min-width: 1024px) 58vw, 100vw", True)}
+                <figcaption class="{NOTE}">Concept render</figcaption>
+            </figure>
+        </div>
+    </header>
+
+{status_band(doc, f'{p["name"]} opens in {launch} as part of the Rural Solutions range.') if soon else ''}
+
+    <section class="bg-white py-16 md:py-20" aria-labelledby="why-heading">
+        <div class="{WRAP}">
+            <dl class="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+{facts}
+            </dl>
+            <div class="mt-16 grid gap-8 lg:grid-cols-2 lg:gap-16">
+                <h2 id="why-heading" class="{H2}">{e(g['why']['h2'])}</h2>
+                <div class="space-y-4">
+{why}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="border-y border-unicon-border bg-unicon-slate py-16 md:py-20" aria-labelledby="blocks-heading">
+        <div class="{WRAP}">
+            <h2 id="blocks-heading" class="{H2}">{e(g['blocks']['h2'])}</h2>
+            <p class="mt-4 max-w-3xl text-base font-light leading-relaxed text-unicon-ink-soft">{e(g['blocks']['intro'])}</p>
+            <div class="mt-10 grid gap-8 lg:grid-cols-2">
+{blocks}
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-white py-16 md:py-20" aria-labelledby="spec-heading">
+        <div class="{WRAP}">
+            <h2 id="spec-heading" class="{H2}">{e(g['spec']['h2'])}</h2>
+            <div class="mt-10 grid gap-10 md:grid-cols-3">
+{spec}
+            </div>
+            <div class="mt-14 grid gap-6 md:grid-cols-3">
+{shots}
+            </div>
+            <p class="{NOTE}">Concept renders</p>
+        </div>
+    </section>
+
+    <section class="border-y border-unicon-border bg-unicon-slate py-16 md:py-20" aria-labelledby="sizes-heading">
+        <div class="{WRAP}">
+            <h2 id="sizes-heading" class="{H2}">{e(z['h2'])}</h2>
+            <p class="mt-4 max-w-3xl text-base font-light leading-relaxed text-unicon-ink-soft">{e(z['intro'])}</p>
+            <div class="mt-10 grid gap-8 lg:grid-cols-3">
+{sizes}
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-white py-16 md:py-20" aria-labelledby="fits-heading">
+        <div class="{WRAP}">
+            <h2 id="fits-heading" class="{H2}">{e(g['fits']['h2'])}</h2>
+            <div class="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+{fits}
+            </div>
+        </div>
+    </section>
+
+    <section class="border-y border-unicon-border bg-unicon-green-tint py-16 md:py-20" aria-labelledby="where-heading">
+        <div class="{WRAP}">
+            <h2 id="where-heading" class="{H2}">{e(g['countries']['h2'])}</h2>
+            <p class="mt-4 max-w-3xl text-base font-light leading-relaxed text-unicon-ink-soft">{e(g['countries']['text'])}</p>
+            <ul class="mt-10 grid grid-cols-3 gap-x-4 gap-y-8 md:grid-cols-7">
+{lands}
+            </ul>
+        </div>
+    </section>
+
+    <section class="bg-white py-16 md:py-20" aria-labelledby="faq-heading">
+        <div class="{WRAP}">
+            <h2 id="faq-heading" class="{H2}">Common questions</h2>
+            <div class="mt-8 border-t border-unicon-border">
+{faq}
+            </div>
+            <div class="mt-10 flex flex-wrap gap-x-8 gap-y-4">
+                <a href="{mail}" class="link-underline text-sm font-bold uppercase tracking-tight text-unicon-black hover:text-unicon-green">Email us about {e(p['name'].lower())}</a>
+                <a href="{BASE}/build/general-building.html" target="_top" class="link-underline text-sm font-bold uppercase tracking-tight text-unicon-black hover:text-unicon-green">Buildings we have completed</a>
+                <a href="{BASE}/{OUT}/{fam['slug']}.html" target="_top" class="link-underline text-sm font-bold uppercase tracking-tight text-unicon-black hover:text-unicon-green">The {e(fam['name'].lower())} range</a>
+            </div>
+        </div>
+    </section>"""
+
+
 # -------------------------------------------------------------------- render
 def keep(old: str, start: str, end: str, empty: str) -> str:
     m = re.search(re.escape(start) + r".*?" + re.escape(end), old or "", flags=re.S)
@@ -420,6 +604,21 @@ def targets(doc: dict) -> list[tuple[str, dict, str]]:
             "ogimg": f"{BASE}{PHOTOS}/og/{f['photo']}.jpg",
             "wa": f"Hi Unicon, I would like to know more about Rural Solutions {f['name']}.",
         }, family_body(doc, f)))
+    for p in doc["products"]:
+        g = p.get("page")
+        if not g:
+            continue
+        need = [f"{p['slug']}-hero.webp", f"{p['slug']}-share.jpg", g["brochure"]]
+        for n in need:
+            if not os.path.exists(os.path.join(ROOT, IMAGES.lstrip("/"), p["slug"], n)):
+                raise SystemExit(f"products: {p['slug']} has a page but no {n} in {IMAGES}/{p['slug']}")
+        out.append((f"{OUT}/{p['slug']}.html", {
+            "title": g["title"],
+            "description": g["meta"],
+            "url": f"{BASE}/{OUT}/{p['slug']}.html",
+            "ogimg": f"{BASE}{IMAGES}/{p['slug']}/{p['slug']}-share.jpg",
+            "wa": g["wa"],
+        }, product_body(doc, p)))
 
     # Google truncates past these, and a page that overran them was how this
     # was found. Caught here rather than three tools later.
