@@ -8,7 +8,9 @@
     "as a packaged product, so no page may say or imply that it has. When one",
     "opens, change its state to 'standard' and give it a page of its own.",
     "A product with a 'page' object gets a page of its own at solutions/<slug>.html,",
-    "coming soon or not; its images live in assets/images/<slug>."
+    "coming soon or not; its images live in assets/images/<slug>.",
+    "picture is the alt text of assets/images/<slug>/<slug>-card.webp, a concept",
+    "render shown on the family page. Leave it out and the card says one will follow."
   ],
   "launch": "2027",
   "families": [
@@ -46,63 +48,72 @@
       "family": "community",
       "name": "Clinics",
       "covers": "Clinics, maternity wards, medical suites",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "picture": "Concept render of a clinic: long single-storey blocks with covered walkways either side of a court"
     },
     {
       "slug": "hospitals",
       "family": "community",
       "name": "Hospitals",
       "covers": "District hospitals, wards, theatres",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "picture": "Concept render of a district hospital from above: rows of single-storey wards joined by covered walkways"
     },
     {
       "slug": "schools",
       "family": "community",
       "name": "Schools",
       "covers": "Classrooms, labs, media centres, halls",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "picture": "Concept render of a school from above: classroom blocks around a courtyard with sports courts in front"
     },
     {
       "slug": "colleges-and-universities",
       "family": "community",
       "name": "Colleges & universities",
       "covers": "TVET colleges, student centres, auditoria",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "picture": "Concept render of a college courtyard: a shade tree, stone piers and covered walkways between teaching blocks"
     },
     {
       "slug": "ecd-centres",
       "family": "community",
       "name": "ECD centres",
       "covers": "Early childhood centres and play areas",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "picture": "Concept render of an early childhood centre from above: three playroom blocks with rainwater tanks on a fenced site"
     },
     {
       "slug": "police-stations",
       "family": "community",
       "name": "Police stations",
       "covers": "Stations, holding cells, quarters",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "picture": "Concept render of a face brick police station with a covered verandah along the front"
     },
     {
       "slug": "courts-and-offices",
       "family": "community",
       "name": "Courts & offices",
       "covers": "Courts and government offices",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "picture": "Concept render of a court and office building with timber roof trusses open over the entrance"
     },
     {
       "slug": "community-halls",
       "family": "community",
       "name": "Community halls",
       "covers": "Halls and multipurpose centres",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "picture": "Concept render of a community hall with high windows and a covered stoep along the front"
     },
     {
       "slug": "community-housing",
       "family": "community",
       "name": "Community housing",
       "covers": "Subsidy housing schemes and rectification",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "picture": "Concept render of a community house with a green steel roof and a covered stoep along the front"
     },
     {
       "slug": "staff-housing",
@@ -110,6 +121,7 @@
       "name": "Staff housing",
       "covers": "Staff and worker housing",
       "state": "coming-soon",
+      "picture": "Concept render of a row of staff houses with green steel roofs and a shaded verandah",
       "page": {
         "title": "Staff housing for rural sites | Unicon Africa",
         "meta": "Staff housing for schools, clinics, farms and lodges across Africa. Two-bedroom houses and single quarters in projects of 4, 8 or 12 units. Opening 2027.",
@@ -350,21 +362,24 @@
       "family": "community",
       "name": "Sport facilities",
       "covers": "Fields, courts and change rooms",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "picture": "Concept render of a running track and field with a pavilion and stands beside it"
     },
     {
       "slug": "markets",
       "family": "community",
       "name": "Markets",
       "covers": "Trading stalls and taxi ranks",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "picture": "Concept render of a covered market: open stalls under steel roofs on both sides of a paved walkway"
     },
     {
       "slug": "retail-centres",
       "family": "community",
       "name": "Retail centres",
       "covers": "Rural malls, shops, tenant fit-outs",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "picture": "Concept render of a retail centre: shopfronts around a parking court with shade trees"
     },
     {
       "slug": "fuel-stations",
@@ -378,7 +393,8 @@
       "family": "community",
       "name": "Hospitality",
       "covers": "Lodges, restaurants, conference, dining",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "picture": "Concept render of a lodge with a stone chimney, a raised lounge roof and a timber pole porch"
     },
     {
       "slug": "reservoirs",

@@ -13,6 +13,7 @@ to re-import rather than to edit in place.
 | `countries/` | flag, filled outline and drafted outline for each of seven countries | design system, Countries |
 | `icons/rural-solutions/` | 52 product icons | design system, Icons |
 | `photos/rural-solutions/` | four booklet photographs | the Rural Solutions booklet |
+| `images/` | concept renders of the packaged products, one folder per product slug, with captions and alt text in `images/captions.json`. A `-card.webp` shows on the family page | the product design files |
 
 The favicons are the one place the mark is used without the wordmark; see
 `tools/theme.py` for why.

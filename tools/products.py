@@ -117,6 +117,10 @@ def load() -> dict:
                 f"products: {p['slug']} has no icon. Copy it from the design "
                 f"system into assets/icons/rural-solutions/{p['slug']}.svg "
                 f"rather than drawing one.")
+        if p.get("picture") and not os.path.exists(os.path.join(
+                ROOT, IMAGES.lstrip("/"), p["slug"], p["slug"] + "-card.webp")):
+            raise SystemExit(f"products: {p['slug']} has a picture but no {p['slug']}-card.webp "
+                             f"in {IMAGES}/{p['slug']}")
     doc["fams"] = fams
     return doc
 
@@ -184,7 +188,21 @@ def tag(state: str) -> str:
             'text-unicon-black">Coming soon</span>')
 
 
-def product_card(p: dict) -> str:
+def card_picture(p: dict) -> str:
+    """The concept render on top of a product card, or a panel saying it follows."""
+    if not p.get("picture"):
+        return """                    <div class="border-b border-unicon-border">
+                        <div class="bg-unicon-slate pt-[75%]"></div>
+                        <p class="px-5 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-unicon-subtle">Concept render to follow</p>
+                    </div>"""
+    return f"""                    <figure class="border-b border-unicon-border">
+                        <img src="{IMAGES}/{p['slug']}/{p['slug']}-card.webp" alt="{e(p['picture'])}" width="800" height="600"
+                             class="aspect-[4/3] w-full object-cover" loading="lazy" decoding="async">
+                        <figcaption class="px-5 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-unicon-subtle">Concept render</figcaption>
+                    </figure>"""
+
+
+def product_card(p: dict, pictured: bool = False) -> str:
     name = e(p["name"])
     more = ""
     if p.get("page"):
@@ -193,12 +211,20 @@ def product_card(p: dict) -> str:
         more = (f'\n                        <a href="{href}" target="_top" class="mt-3 block text-[10px] font-bold '
                 f'uppercase tracking-widest text-unicon-green hover:text-unicon-black">See {e(p["name"].lower())} '
                 f'<i class="fa-solid fa-arrow-right ml-1"></i></a>')
-    return f"""                <li class="flex gap-5 border border-unicon-border bg-white p-5">
-                    {icon(p['slug'], p['state'])}
+    inner = f"""                    {icon(p['slug'], p['state'])}
                     <div class="min-w-0">
                         <h3 class="text-base font-bold uppercase tracking-tight text-unicon-black">{name}</h3>
                         <p class="mt-1 text-sm font-light leading-relaxed text-unicon-muted">{e(p['covers'])}</p>
                         {tag(p['state'])}{more}
+                    </div>"""
+    if not pictured:
+        return f"""                <li class="flex gap-5 border border-unicon-border bg-white p-5">
+{inner}
+                </li>"""
+    return f"""                <li class="border border-unicon-border bg-white">
+{card_picture(p)}
+                    <div class="flex gap-5 p-5">
+{inner}
                     </div>
                 </li>"""
 
@@ -327,7 +353,8 @@ def hub_body(doc: dict) -> str:
 def family_body(doc: dict, f: dict) -> str:
     launch = doc["launch"]
     n = len(f["products"])
-    cards = "\n".join(product_card(p) for p in f["products"])
+    pictured = any(p.get("picture") for p in f["products"])
+    cards = "\n".join(product_card(p, pictured) for p in f["products"])
     sector, sector_page = BEHIND[f["slug"]]
     others = "\n".join(
         f"""                <a href="{BASE}/{OUT}/{o['slug']}.html" target="_top" class="group border border-unicon-border bg-white p-7 transition-colors hover:border-unicon-green">
