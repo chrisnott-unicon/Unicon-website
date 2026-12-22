@@ -13,6 +13,9 @@ prepared.
 What that means for what may be written here, because it is the whole risk of
 a page like this:
 
+  - On the pages the range is called "solutions", and one of them a "solution" or a
+    "standard design", never a "product" (Unicon's decision, 22 Dec 2026).
+    File names, keys and the comments in the tools still say product.
   - Not one product has been delivered as a product. No page may say or imply
     that Unicon has supplied a Rural Solutions product, quote a number of
     them, or price one. tools/brand.py and tools/english.py will not catch
@@ -299,7 +302,7 @@ def hub_body(doc: dict) -> str:
         names = ", ".join(p["name"] for p in f["products"][:4])
         img, caption = family_picture(
             f, "aspect-[16/9] w-full object-cover", "(min-width: 768px) 50vw, 100vw")
-        count = f"{n} products" + (f", {f['sizes']}" if f.get("sizes") else "")
+        count = f"{n} solutions" + (f", {f['sizes']}" if f.get("sizes") else "")
         cards.append(f"""            <a href="{BASE}/{OUT}/{f['slug']}.html" target="_top" class="group flex flex-col border border-unicon-border bg-white transition-colors hover:border-unicon-green">
                 <figure class="border-b border-unicon-border">
                     {img}
@@ -329,13 +332,13 @@ def hub_body(doc: dict) -> str:
     lead = next(f for f in doc["families"] if f["slug"] == "disaster-relief")["render"]
     img, caption = family_picture({"render": {**lead, "name": "hero", "alt": fam_of[lead["slug"]]["picture"]}},
                                   HERO_IMG, "(min-width: 1024px) 50vw, 100vw", True)
-    return f"""{hero('Rural Solutions', 'Rural Solutions', f'{total} products for districts, farms and relief work.',
-                     'Off-the-shelf built-environment products, being engineered for rural needs '
+    return f"""{hero('Rural Solutions', 'Rural Solutions', f'{total} solutions for districts, farms and relief work.',
+                     'Off-the-shelf built-environment solutions, being engineered for rural needs '
                      'across South Africa, Lesotho, Namibia, Botswana, Zimbabwe, Zambia and Tanzania. '
-                     f'{WORDS[fams]} families, each product with a defined scope and specification, '
+                     f'{WORDS[fams]} families, each solution with a defined scope and specification, '
                      f'opening in {launch}.',
                      img, caption,
-                     f'Opening {launch} · {total} products · {fams} families')}
+                     f'Opening {launch} · {total} solutions · {fams} families')}
 
 {status_band(doc, f'The Rural Solutions range opens in {launch} and is in engineering now.')}
 
@@ -366,9 +369,9 @@ def hub_body(doc: dict) -> str:
     <section class="border-y border-unicon-border bg-white py-20 md:py-24" aria-labelledby="what-heading">
         <div class="mx-auto grid max-w-[90rem] gap-12 px-6 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-12">
             <div>
-                <h2 id="what-heading" class="text-3xl font-extrabold uppercase tracking-tight text-unicon-black md:text-4xl">What a product will be</h2>
+                <h2 id="what-heading" class="text-3xl font-extrabold uppercase tracking-tight text-unicon-black md:text-4xl">What a solution will be</h2>
                 <p class="mt-6 text-base font-light leading-relaxed text-unicon-ink-soft">
-                    A product, not a tender response. Each one will set out a defined scope, a
+                    A standard design, not a tender response. Each one will set out a defined scope, a
                     specification, a delivery method and a programme, so that a municipality, a department or a
                     farm can compare like with like instead of comparing six differently worded bills.
                 </p>
@@ -403,7 +406,7 @@ def family_body(doc: dict, f: dict) -> str:
     sector, sector_page = BEHIND[f["slug"]]
     others = "\n".join(
         f"""                <a href="{BASE}/{OUT}/{o['slug']}.html" target="_top" class="group border border-unicon-border bg-white p-7 transition-colors hover:border-unicon-green">
-                    <p class="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-unicon-green">{len(o['products'])} products</p>
+                    <p class="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-unicon-green">{len(o['products'])} solutions</p>
                     <h3 class="mt-3 text-xl font-bold uppercase tracking-tight text-unicon-black group-hover:text-unicon-green">{e(o['name'])}</h3>
                     <p class="mt-3 text-sm font-light leading-relaxed text-unicon-muted">{e(o['lead'])}</p>
                 </a>"""
@@ -413,10 +416,10 @@ def family_body(doc: dict, f: dict) -> str:
     img, caption = family_picture(f if f["slug"] == "disaster-relief" else {k: v for k, v in f.items() if k != "render"},
                                   HERO_IMG, "(min-width: 1024px) 50vw, 100vw", True)
 
-    return f"""{hero('Rural Solutions', f['title'], f'{n} products.', f['lead'],
-                     img, caption, f'Opening {launch} · {n} products{each}')}
+    return f"""{hero('Rural Solutions', f['title'], f'{n} solutions.', f['lead'],
+                     img, caption, f'Opening {launch} · {n} solutions{each}')}
 
-{status_band(doc, f'All {n} {f["name"].lower()} products open in {launch}.' + (
+{status_band(doc, f'All {n} {f["name"].lower()} solutions open in {launch}.' + (
         ' Each one is planned in a small, a medium and a large size.' if f.get("sizes") and f["slug"] == "community" else ''
         ) + (' The designs are samples, and engineers and other professionals still have to confirm them for each site.' if f["slug"] == "disaster-relief" else ''))}
 
@@ -424,7 +427,7 @@ def family_body(doc: dict, f: dict) -> str:
         <div class="mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12">
             <div class="flex flex-wrap items-end justify-between gap-6">
                 <h2 id="range-heading" class="text-3xl font-extrabold uppercase tracking-tight text-unicon-black md:text-4xl">The {e(f['name'].lower())} range</h2>
-                <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-unicon-subtle">{n} products{each} · opening {launch}</p>
+                <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-unicon-subtle">{n} solutions{each} · opening {launch}</p>
             </div>
             <ul class="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
 {cards}
@@ -436,7 +439,7 @@ def family_body(doc: dict, f: dict) -> str:
         <div class="mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12">
             <h2 id="behind-heading" class="text-3xl font-extrabold uppercase tracking-tight text-unicon-black md:text-4xl">The experience behind it</h2>
             <p class="mt-4 max-w-3xl text-base font-light leading-relaxed text-unicon-ink-soft">
-                Unicon is designing and engineering these as off-the-shelf built-environment products, for
+                Unicon is designing and engineering these as off-the-shelf built-environment solutions, for
                 rural needs across Africa. Thirty-five years of {sector} work is the engineering they are
                 built on, and that record is published in full.
             </p>
@@ -460,7 +463,7 @@ def family_body(doc: dict, f: dict) -> str:
 {others}
             </div>
             <a href="{BASE}/{HUB}" target="_top" class="mt-10 inline-block font-mono text-[10px] font-bold uppercase tracking-widest text-unicon-black hover:text-unicon-green">
-                All {len(doc['products'])} Rural Solutions products <i class="fa-solid fa-arrow-right ml-1"></i>
+                All {len(doc['products'])} in the Rural Solutions range <i class="fa-solid fa-arrow-right ml-1"></i>
             </a>
         </div>
     </section>"""
@@ -679,7 +682,7 @@ def targets(doc: dict) -> list[tuple[str, dict, str]]:
     launch, total = doc["launch"], len(doc["products"])
     out = [(HUB, {
         "title": "Rural Solutions for districts and farms | Unicon Africa",
-        "description": (f"Off-the-shelf construction products for Africa. "
+        "description": (f"Off-the-shelf building and civil solutions for Africa. "
                         f"{total} in {WORDS[len(doc['families'])].lower()} families: community, infrastructure, "
                         f"agri-engineering, disaster relief. Opening {launch}."),
         "url": f"{BASE}/{HUB}",

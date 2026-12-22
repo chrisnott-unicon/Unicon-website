@@ -25,7 +25,7 @@
       "lead": "The buildings a district is judged by: clinics and hospitals, schools and colleges, halls, housing, stations and the trading space around them.",
       "photo": "commercial-frame-steel-roof",
       "photo_alt": "A steel roof structure going up over a commercial frame on a Unicon site",
-      "meta": "The Rural Solutions community range: 15 products, each in three sizes, from clinics, schools and halls to housing and shops. Opening 2027.",
+      "meta": "The Rural Solutions community range: 15 solutions, each in three sizes, from clinics, schools and halls to housing and shops. Opening 2027.",
       "sizes": "each in three sizes",
       "render": {
         "slug": "retail-centres",
@@ -42,7 +42,7 @@
       "lead": "Water from the source to the standpipe, the works that treat what comes back, and the roads, bridges, drainage and power that reach a rural site.",
       "photo": "reservoir-dome-roof-formwork",
       "photo_alt": "Formwork set for the dome roof of a concrete reservoir",
-      "meta": "The Rural Solutions infrastructure range: 19 products covering water, sanitation, roads, bridges, drainage, solar and fencing. Opening 2027."
+      "meta": "The Rural Solutions infrastructure range: 19 solutions covering water, sanitation, roads, bridges, drainage, solar and fencing. Opening 2027."
     },
     {
       "slug": "agri-engineering",
@@ -51,7 +51,7 @@
       "lead": "Buildings and plant for farming and food: dairy and livestock, processing and cold chain, storage, sheds and workshops.",
       "photo": "centre-pivot-irrigation",
       "photo_alt": "A centre pivot irrigating a field",
-      "meta": "The Rural Solutions agri-engineering range: 18 products covering dairy, livestock, processing, cold chain, storage and sheds. Opening 2027."
+      "meta": "The Rural Solutions agri-engineering range: 18 solutions covering dairy, livestock, processing, cold chain, storage and sheds. Opening 2027."
     },
     {
       "slug": "disaster-relief",
@@ -67,7 +67,7 @@
       },
       "share": "crossing-package/crossing-package-share.jpg",
       "sizes": "each in three sizes",
-      "meta": "The disaster relief range: 12 products, each in three sizes, from homes and clinics to water points and river crossings. Opening 2027."
+      "meta": "The disaster relief range: 12 solutions, each in three sizes, from homes and clinics to water points and river crossings. Opening 2027."
     }
   ],
   "products": [
@@ -182,7 +182,7 @@
           "h2": "Good people stay where they can live well",
           "text": [
             "A rural school or clinic can be fully equipped and still stand half staffed, because there is nowhere nearby for a teacher or a nurse to live. The same is true of a farm, a lodge or a remote plant.",
-            "This product puts a small, secure village next to the work: private front doors, shaded verandahs, proper kitchens and bathrooms, and its own rainwater storage."
+            "This design puts a small, secure village next to the work: private front doors, shaded verandahs, proper kitchens and bathrooms, and its own rainwater storage."
           ]
         },
         "blocks": {
@@ -1032,7 +1032,7 @@
         },
         "sizes": {
           "h2": "Three sizes",
-          "intro": "The size follows the number of people. The houses in these pictures show scale and are not part of the product.",
+          "intro": "The size follows the number of people. The houses in these pictures show scale and are not included.",
           "cols": [
             "Small",
             "Medium",
@@ -1115,7 +1115,7 @@
         "faq": [
           [
             "Are houses included?",
-            "No. The product is the serviced site. Each platform has room for a shelter or a small house, which is chosen and priced separately."
+            "No. The standard design covers the serviced site. Each platform has room for a shelter or a small house, which is chosen and priced separately."
           ],
           [
             "Where does the water come from?",
@@ -2049,7 +2049,7 @@
           "h2": "Floods and droughts break the same things",
           "text": [
             "Floods swamp pit toilets and shallow wells, and drought dries the wells out. A community can lose clean water and sanitation in the same week.",
-            "This product lifts the wellhead, the toilet floors and the waste vaults above the ground, and pumps from a borehole with solar power."
+            "This design lifts the wellhead, the toilet floors and the waste vaults above the ground, and pumps from a borehole with solar power."
           ]
         },
         "blocks": {

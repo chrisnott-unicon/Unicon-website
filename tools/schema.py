@@ -110,7 +110,7 @@ def rural_solutions() -> dict:
         with open(os.path.join(ROOT, "tools", "products.json"), encoding="utf-8") as fh:
             doc = json.load(fh)
         _RS = {"solutions.html": {
-            "name": "Rural Solutions", "list": "The Rural Solutions product range",
+            "name": "Rural Solutions", "list": "The Rural Solutions range",
             "items": doc["products"]}}
         for f in doc["families"]:
             _RS[f"solutions/{f['slug']}.html"] = {
