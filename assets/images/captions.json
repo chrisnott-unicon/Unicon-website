@@ -1137,31 +1137,50 @@
           "file": "sport-facilities/sport-facilities-gallery-01.webp",
           "width": 1280,
           "height": 720,
-          "use": "gallery"
+          "use": "gallery",
+          "alt": "Concept render of the large sports facility from above: a running track around a soccer field, a second field, ball courts and parking"
         },
         {
           "file": "sport-facilities/sport-facilities-gallery-02.webp",
           "width": 1280,
           "height": 720,
-          "use": "gallery"
+          "use": "gallery",
+          "alt": "Concept render of the medium sports facility from above, in the version for countries outside South Africa"
         },
         {
           "file": "sport-facilities/sport-facilities-gallery-03.webp",
           "width": 1280,
           "height": 720,
-          "use": "gallery"
+          "use": "gallery",
+          "alt": "Concept render of the medium sports facility from above: a soccer field, ball courts, stands and parking"
         },
         {
           "file": "sport-facilities/sport-facilities-gallery-04.webp",
           "width": 1280,
           "height": 720,
-          "use": "gallery"
+          "use": "gallery",
+          "alt": "Concept render of a game under way on fenced, floodlit ball courts"
         },
         {
           "file": "sport-facilities/sport-facilities-gallery-05.webp",
           "width": 1280,
           "height": 720,
-          "use": "gallery"
+          "use": "gallery",
+          "alt": "Concept render of a change room building and full stands beside a soccer field"
+        },
+        {
+          "file": "sport-facilities/sport-facilities-gallery-06.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery",
+          "alt": "Concept render of the small sports facility from above: a soccer field, one ball court and a change room building"
+        },
+        {
+          "file": "sport-facilities/sport-facilities-gallery-07.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery",
+          "alt": "Concept render of the change room building at the small sports facility, with a ball court behind it"
         }
       ]
     },
