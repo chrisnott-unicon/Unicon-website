@@ -745,8 +745,8 @@
       "images": [
         {
           "file": "hospitals/hospitals-hero.webp",
-          "width": 1600,
-          "height": 900,
+          "width": 1920,
+          "height": 1080,
           "use": "hero"
         },
         {
@@ -771,37 +771,64 @@
           "file": "hospitals/hospitals-gallery-01.webp",
           "width": 1280,
           "height": 720,
-          "use": "gallery"
+          "use": "gallery",
+          "alt": "Concept render of the large hospital from above: rows of single-storey blocks joined by covered walkways"
         },
         {
           "file": "hospitals/hospitals-gallery-02.webp",
           "width": 1280,
           "height": 720,
-          "use": "gallery"
+          "use": "gallery",
+          "alt": "Concept render of the entrance side of the large hospital, with visitors walking in"
         },
         {
           "file": "hospitals/hospitals-gallery-03.webp",
           "width": 1280,
           "height": 720,
-          "use": "gallery"
+          "use": "gallery",
+          "alt": "Concept render of the medium hospital from above: five blocks joined by covered walkways"
         },
         {
           "file": "hospitals/hospitals-gallery-04.webp",
           "width": 1280,
           "height": 720,
-          "use": "gallery"
+          "use": "gallery",
+          "alt": "Concept render of the medium hospital from above, seen from the other end"
         },
         {
           "file": "hospitals/hospitals-gallery-05.webp",
           "width": 1280,
           "height": 720,
-          "use": "gallery"
+          "use": "gallery",
+          "alt": "Concept render of a hospital ward block with a covered verandah and a ramp"
         },
         {
           "file": "hospitals/hospitals-gallery-06.webp",
           "width": 1280,
           "height": 720,
-          "use": "gallery"
+          "use": "gallery",
+          "alt": "Concept render of a hospital court between two ward blocks, in the version for countries outside South Africa"
+        },
+        {
+          "file": "hospitals/hospitals-gallery-07.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery",
+          "alt": "Concept render of a covered hospital verandah along the wards, in the version for countries outside South Africa"
+        },
+        {
+          "file": "hospitals/hospitals-gallery-08.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery",
+          "alt": "Concept render of the small hospital from above: three blocks joined by covered walkways"
+        },
+        {
+          "file": "hospitals/hospitals-gallery-09.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery",
+          "alt": "Concept render of the front of the small hospital, with a covered way in between two blocks"
         }
       ]
     },
