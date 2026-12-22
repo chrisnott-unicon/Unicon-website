@@ -1222,10 +1222,24 @@
       "alt": "Computer render of the Unicon Africa core house",
       "images": [
         {
-          "file": "core-house/core-house-hero.webp",
-          "width": 1920,
-          "height": 1080,
-          "use": "hero"
+          "file": "core-house/core-house-card.webp",
+          "width": 800,
+          "height": 600,
+          "use": "card"
+        },
+        {
+          "file": "core-house/core-house-evening.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery",
+          "alt": "Concept render of the 30 m² core house in the evening, with the lights on"
+        },
+        {
+          "file": "core-house/core-house-extended.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery",
+          "alt": "Concept render of the 24 m² core house extended to 42,6 m² with two bedrooms"
         },
         {
           "file": "core-house/core-house-hero-small.webp",
@@ -1234,10 +1248,11 @@
           "use": "hero on phones"
         },
         {
-          "file": "core-house/core-house-card.webp",
-          "width": 800,
-          "height": 600,
-          "use": "card"
+          "file": "core-house/core-house-hero.webp",
+          "width": 1920,
+          "height": 1080,
+          "use": "hero",
+          "alt": "Concept render of the 24 m² core house: a plastered block house with a dark steel roof, a covered stoep and a green rainwater tank"
         },
         {
           "file": "core-house/core-house-share.jpg",
@@ -1246,34 +1261,32 @@
           "use": "social sharing"
         },
         {
-          "file": "core-house/core-house-gallery-01.webp",
-          "width": 1280,
-          "height": 720,
-          "use": "gallery"
+          "file": "core-house/core-house-size-large.webp",
+          "width": 960,
+          "height": 640,
+          "use": "gallery",
+          "alt": "Concept render from above of the 30 m² core house"
         },
         {
-          "file": "core-house/core-house-gallery-02.webp",
-          "width": 1280,
-          "height": 720,
-          "use": "gallery"
+          "file": "core-house/core-house-size-medium.webp",
+          "width": 960,
+          "height": 640,
+          "use": "gallery",
+          "alt": "Concept render from above of the 24 m² core house"
         },
         {
-          "file": "core-house/core-house-gallery-03.webp",
-          "width": 1280,
-          "height": 720,
-          "use": "gallery"
+          "file": "core-house/core-house-size-small.webp",
+          "width": 960,
+          "height": 640,
+          "use": "gallery",
+          "alt": "Concept render from above of the 18 m² core house"
         },
         {
-          "file": "core-house/core-house-gallery-04.webp",
+          "file": "core-house/core-house-street.webp",
           "width": 1280,
           "height": 720,
-          "use": "gallery"
-        },
-        {
-          "file": "core-house/core-house-gallery-05.webp",
-          "width": 1280,
-          "height": 720,
-          "use": "gallery"
+          "use": "gallery",
+          "alt": "Concept render of core houses on their own plots along a gravel road"
         }
       ]
     },
@@ -1286,9 +1299,10 @@
       "images": [
         {
           "file": "crossing-package/crossing-package-hero.webp",
-          "width": 1600,
-          "height": 900,
-          "use": "hero"
+          "width": 1920,
+          "height": 1080,
+          "use": "hero",
+          "alt": "Concept render of a concrete slab culvert crossing with a pickup on it"
         },
         {
           "file": "crossing-package/crossing-package-hero-small.webp",
@@ -1312,31 +1326,78 @@
           "file": "crossing-package/crossing-package-gallery-01.webp",
           "width": 1280,
           "height": 720,
-          "use": "gallery"
+          "use": "gallery",
+          "alt": "Concept render of a steel bridge on concrete abutments"
         },
         {
           "file": "crossing-package/crossing-package-gallery-02.webp",
           "width": 1280,
           "height": 720,
-          "use": "gallery"
+          "use": "gallery",
+          "alt": "Concept render of a steel bridge on concrete abutments"
         },
         {
           "file": "crossing-package/crossing-package-gallery-03.webp",
           "width": 1280,
           "height": 720,
-          "use": "gallery"
+          "use": "gallery",
+          "alt": "Concept render of a concrete slab culvert crossing with a pickup on it"
         },
         {
           "file": "crossing-package/crossing-package-gallery-04.webp",
           "width": 1280,
           "height": 720,
-          "use": "gallery"
+          "use": "gallery",
+          "alt": "Concept render of a three-span pedestrian bridge over a river"
         },
         {
           "file": "crossing-package/crossing-package-gallery-05.webp",
           "width": 1280,
           "height": 720,
-          "use": "gallery"
+          "use": "gallery",
+          "alt": "Concept render of a three-span pedestrian bridge over a river"
+        },
+        {
+          "file": "crossing-package/crossing-package-gallery-06.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery",
+          "alt": "Concept render of a single-span pedestrian bridge over a river"
+        },
+        {
+          "file": "crossing-package/crossing-package-gallery-07.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery",
+          "alt": "Concept render of a single-span pedestrian bridge over a river"
+        },
+        {
+          "file": "crossing-package/crossing-package-gallery-08.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery",
+          "alt": "Concept render of a low concrete causeway for people on foot"
+        },
+        {
+          "file": "crossing-package/crossing-package-gallery-09.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery",
+          "alt": "Concept render of a low concrete causeway for people on foot"
+        },
+        {
+          "file": "crossing-package/crossing-package-gallery-10.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery",
+          "alt": "Concept render of a low concrete drift with pipe openings and a pickup crossing"
+        },
+        {
+          "file": "crossing-package/crossing-package-gallery-11.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery",
+          "alt": "Concept render of a low concrete drift with pipe openings and a pickup crossing"
         }
       ]
     },
