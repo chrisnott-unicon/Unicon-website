@@ -946,6 +946,18 @@
           "width": 1280,
           "height": 720,
           "use": "gallery"
+        },
+        {
+          "file": "retail-centres/retail-centres-gallery-07.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery"
+        },
+        {
+          "file": "retail-centres/retail-centres-gallery-08.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery"
         }
       ]
     },
