@@ -1,0 +1,1537 @@
+{
+  "_comment": [
+    "Web images and captions for the packaged building products, by product slug.",
+    "Every image is a computer render of a concept design, not a photograph of finished work, and its caption says so.",
+    "Community slugs match tools/products.json. Disaster relief products are not in that file.",
+    "Paths are relative to this folder. Images are replaced here when a design changes."
+  ],
+  "products": [
+    {
+      "slug": "clinics",
+      "family": "community",
+      "name": "Clinics",
+      "caption": "Clinics: concept render",
+      "alt": "Computer render of the Unicon Africa clinic",
+      "images": [
+        {
+          "file": "community/clinics/clinics-hero.webp",
+          "use": "hero",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "community/clinics/clinics-hero-small.webp",
+          "use": "hero on phones",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "file": "community/clinics/clinics-card.webp",
+          "use": "card",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "file": "community/clinics/clinics-share.jpg",
+          "use": "social sharing",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "file": "community/clinics/clinics-gallery-01.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/clinics/clinics-gallery-02.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/clinics/clinics-gallery-03.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/clinics/clinics-gallery-04.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/clinics/clinics-gallery-05.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "slug": "community-halls",
+      "family": "community",
+      "name": "Community halls",
+      "caption": "Community halls: concept render",
+      "alt": "Computer render of the Unicon Africa community hall",
+      "images": [
+        {
+          "file": "community/community-halls/community-halls-hero.webp",
+          "use": "hero",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "community/community-halls/community-halls-hero-small.webp",
+          "use": "hero on phones",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "file": "community/community-halls/community-halls-card.webp",
+          "use": "card",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "file": "community/community-halls/community-halls-share.jpg",
+          "use": "social sharing",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "file": "community/community-halls/community-halls-gallery-01.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/community-halls/community-halls-gallery-02.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/community-halls/community-halls-gallery-03.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 1280
+        },
+        {
+          "file": "community/community-halls/community-halls-gallery-04.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/community-halls/community-halls-gallery-05.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/community-halls/community-halls-gallery-06.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/community-halls/community-halls-gallery-07.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/community-halls/community-halls-gallery-08.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/community-halls/community-halls-gallery-09.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "slug": "community-housing",
+      "family": "community",
+      "name": "Community housing",
+      "caption": "Community housing: concept render",
+      "alt": "Computer render of the Unicon Africa house",
+      "images": [
+        {
+          "file": "community/community-housing/community-housing-hero.webp",
+          "use": "hero",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "community/community-housing/community-housing-hero-small.webp",
+          "use": "hero on phones",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "file": "community/community-housing/community-housing-card.webp",
+          "use": "card",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "file": "community/community-housing/community-housing-share.jpg",
+          "use": "social sharing",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "file": "community/community-housing/community-housing-gallery-01.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/community-housing/community-housing-gallery-02.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/community-housing/community-housing-gallery-03.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/community-housing/community-housing-gallery-04.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "slug": "courts-and-offices",
+      "family": "community",
+      "name": "Courts and offices",
+      "caption": "Courts and offices: concept render",
+      "alt": "Computer render of the Unicon Africa court and office building",
+      "images": [
+        {
+          "file": "community/courts-and-offices/courts-and-offices-hero.webp",
+          "use": "hero",
+          "width": 1600,
+          "height": 855
+        },
+        {
+          "file": "community/courts-and-offices/courts-and-offices-hero-small.webp",
+          "use": "hero on phones",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "file": "community/courts-and-offices/courts-and-offices-card.webp",
+          "use": "card",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "file": "community/courts-and-offices/courts-and-offices-share.jpg",
+          "use": "social sharing",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "file": "community/courts-and-offices/courts-and-offices-gallery-01.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 684
+        },
+        {
+          "file": "community/courts-and-offices/courts-and-offices-gallery-02.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 684
+        },
+        {
+          "file": "community/courts-and-offices/courts-and-offices-gallery-03.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 684
+        },
+        {
+          "file": "community/courts-and-offices/courts-and-offices-gallery-04.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 684
+        }
+      ]
+    },
+    {
+      "slug": "ecd-centres",
+      "family": "community",
+      "name": "ECD centres",
+      "caption": "ECD centres: concept render",
+      "alt": "Computer render of the Unicon Africa early childhood centre",
+      "images": [
+        {
+          "file": "community/ecd-centres/ecd-centres-hero.webp",
+          "use": "hero",
+          "width": 1920,
+          "height": 1140
+        },
+        {
+          "file": "community/ecd-centres/ecd-centres-hero-small.webp",
+          "use": "hero on phones",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "file": "community/ecd-centres/ecd-centres-card.webp",
+          "use": "card",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "file": "community/ecd-centres/ecd-centres-share.jpg",
+          "use": "social sharing",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "file": "community/ecd-centres/ecd-centres-gallery-01.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 760
+        },
+        {
+          "file": "community/ecd-centres/ecd-centres-gallery-02.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 760
+        },
+        {
+          "file": "community/ecd-centres/ecd-centres-gallery-03.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 760
+        },
+        {
+          "file": "community/ecd-centres/ecd-centres-gallery-04.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 760
+        }
+      ]
+    },
+    {
+      "slug": "hospitality",
+      "family": "community",
+      "name": "Hospitality",
+      "caption": "Hospitality: concept render",
+      "alt": "Computer render of the Unicon Africa lodge",
+      "images": [
+        {
+          "file": "community/hospitality/hospitality-hero.webp",
+          "use": "hero",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "community/hospitality/hospitality-hero-small.webp",
+          "use": "hero on phones",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "file": "community/hospitality/hospitality-card.webp",
+          "use": "card",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "file": "community/hospitality/hospitality-share.jpg",
+          "use": "social sharing",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "file": "community/hospitality/hospitality-gallery-01.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/hospitality/hospitality-gallery-02.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/hospitality/hospitality-gallery-03.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/hospitality/hospitality-gallery-04.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/hospitality/hospitality-gallery-05.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "slug": "hospitals",
+      "family": "community",
+      "name": "Hospitals",
+      "caption": "Hospitals: concept render",
+      "alt": "Computer render of the Unicon Africa hospital",
+      "images": [
+        {
+          "file": "community/hospitals/hospitals-hero.webp",
+          "use": "hero",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "file": "community/hospitals/hospitals-hero-small.webp",
+          "use": "hero on phones",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "file": "community/hospitals/hospitals-card.webp",
+          "use": "card",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "file": "community/hospitals/hospitals-share.jpg",
+          "use": "social sharing",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "file": "community/hospitals/hospitals-gallery-01.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/hospitals/hospitals-gallery-02.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/hospitals/hospitals-gallery-03.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/hospitals/hospitals-gallery-04.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/hospitals/hospitals-gallery-05.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/hospitals/hospitals-gallery-06.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "slug": "markets",
+      "family": "community",
+      "name": "Markets",
+      "caption": "Markets: concept render",
+      "alt": "Computer render of the Unicon Africa market",
+      "images": [
+        {
+          "file": "community/markets/markets-hero.webp",
+          "use": "hero",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "community/markets/markets-hero-small.webp",
+          "use": "hero on phones",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "file": "community/markets/markets-card.webp",
+          "use": "card",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "file": "community/markets/markets-share.jpg",
+          "use": "social sharing",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "file": "community/markets/markets-gallery-01.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/markets/markets-gallery-02.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/markets/markets-gallery-03.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "slug": "police-stations",
+      "family": "community",
+      "name": "Police stations",
+      "caption": "Police stations: concept render",
+      "alt": "Computer render of the Unicon Africa police station",
+      "images": [
+        {
+          "file": "community/police-stations/police-stations-hero.webp",
+          "use": "hero",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "community/police-stations/police-stations-hero-small.webp",
+          "use": "hero on phones",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "file": "community/police-stations/police-stations-card.webp",
+          "use": "card",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "file": "community/police-stations/police-stations-share.jpg",
+          "use": "social sharing",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "file": "community/police-stations/police-stations-gallery-01.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/police-stations/police-stations-gallery-02.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/police-stations/police-stations-gallery-03.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/police-stations/police-stations-gallery-04.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/police-stations/police-stations-gallery-05.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "slug": "retail-centres",
+      "family": "community",
+      "name": "Retail centres",
+      "caption": "Retail centres: concept render",
+      "alt": "Computer render of the Unicon Africa retail centre",
+      "images": [
+        {
+          "file": "community/retail-centres/retail-centres-hero.webp",
+          "use": "hero",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "file": "community/retail-centres/retail-centres-hero-small.webp",
+          "use": "hero on phones",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "file": "community/retail-centres/retail-centres-card.webp",
+          "use": "card",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "file": "community/retail-centres/retail-centres-share.jpg",
+          "use": "social sharing",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "file": "community/retail-centres/retail-centres-gallery-01.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/retail-centres/retail-centres-gallery-02.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/retail-centres/retail-centres-gallery-03.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/retail-centres/retail-centres-gallery-04.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/retail-centres/retail-centres-gallery-05.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/retail-centres/retail-centres-gallery-06.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "slug": "schools",
+      "family": "community",
+      "name": "Schools",
+      "caption": "Schools: concept render",
+      "alt": "Computer render of the Unicon Africa school",
+      "images": [
+        {
+          "file": "community/schools/schools-hero.webp",
+          "use": "hero",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "community/schools/schools-hero-small.webp",
+          "use": "hero on phones",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "file": "community/schools/schools-card.webp",
+          "use": "card",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "file": "community/schools/schools-share.jpg",
+          "use": "social sharing",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "file": "community/schools/schools-gallery-01.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/schools/schools-gallery-02.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/schools/schools-gallery-03.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/schools/schools-gallery-04.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "slug": "sport-facilities",
+      "family": "community",
+      "name": "Sport facilities",
+      "caption": "Sport facilities: concept render",
+      "alt": "Computer render of the Unicon Africa sport facility",
+      "images": [
+        {
+          "file": "community/sport-facilities/sport-facilities-hero.webp",
+          "use": "hero",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "community/sport-facilities/sport-facilities-hero-small.webp",
+          "use": "hero on phones",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "file": "community/sport-facilities/sport-facilities-card.webp",
+          "use": "card",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "file": "community/sport-facilities/sport-facilities-share.jpg",
+          "use": "social sharing",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "file": "community/sport-facilities/sport-facilities-gallery-01.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/sport-facilities/sport-facilities-gallery-02.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/sport-facilities/sport-facilities-gallery-03.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/sport-facilities/sport-facilities-gallery-04.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "community/sport-facilities/sport-facilities-gallery-05.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "slug": "cholera-treatment-unit",
+      "family": "disaster-relief",
+      "name": "Cholera treatment unit",
+      "caption": "Cholera treatment unit: concept render",
+      "alt": "Computer render of the Unicon Africa cholera treatment unit",
+      "images": [
+        {
+          "file": "disaster-relief/cholera-treatment-unit/cholera-treatment-unit-hero.webp",
+          "use": "hero",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "file": "disaster-relief/cholera-treatment-unit/cholera-treatment-unit-hero-small.webp",
+          "use": "hero on phones",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "file": "disaster-relief/cholera-treatment-unit/cholera-treatment-unit-card.webp",
+          "use": "card",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "file": "disaster-relief/cholera-treatment-unit/cholera-treatment-unit-share.jpg",
+          "use": "social sharing",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "file": "disaster-relief/cholera-treatment-unit/cholera-treatment-unit-gallery-01.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/cholera-treatment-unit/cholera-treatment-unit-gallery-02.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/cholera-treatment-unit/cholera-treatment-unit-gallery-03.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/cholera-treatment-unit/cholera-treatment-unit-gallery-04.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/cholera-treatment-unit/cholera-treatment-unit-gallery-05.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/cholera-treatment-unit/cholera-treatment-unit-gallery-06.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "slug": "core-house",
+      "family": "disaster-relief",
+      "name": "Core house",
+      "caption": "Core house: concept render",
+      "alt": "Computer render of the Unicon Africa core house",
+      "images": [
+        {
+          "file": "disaster-relief/core-house/core-house-hero.webp",
+          "use": "hero",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "disaster-relief/core-house/core-house-hero-small.webp",
+          "use": "hero on phones",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "file": "disaster-relief/core-house/core-house-card.webp",
+          "use": "card",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "file": "disaster-relief/core-house/core-house-share.jpg",
+          "use": "social sharing",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "file": "disaster-relief/core-house/core-house-gallery-01.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/core-house/core-house-gallery-02.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/core-house/core-house-gallery-03.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/core-house/core-house-gallery-04.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/core-house/core-house-gallery-05.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "slug": "crossing-package",
+      "family": "disaster-relief",
+      "name": "Crossing package",
+      "caption": "Crossing package: concept render",
+      "alt": "Computer render of the Unicon Africa low-level crossing",
+      "images": [
+        {
+          "file": "disaster-relief/crossing-package/crossing-package-hero.webp",
+          "use": "hero",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "file": "disaster-relief/crossing-package/crossing-package-hero-small.webp",
+          "use": "hero on phones",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "file": "disaster-relief/crossing-package/crossing-package-card.webp",
+          "use": "card",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "file": "disaster-relief/crossing-package/crossing-package-share.jpg",
+          "use": "social sharing",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "file": "disaster-relief/crossing-package/crossing-package-gallery-01.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/crossing-package/crossing-package-gallery-02.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/crossing-package/crossing-package-gallery-03.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/crossing-package/crossing-package-gallery-04.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/crossing-package/crossing-package-gallery-05.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "slug": "disaster-management-centre",
+      "family": "disaster-relief",
+      "name": "Disaster management centre",
+      "caption": "Disaster management centre: concept render",
+      "alt": "Computer render of the Unicon Africa disaster management centre",
+      "images": [
+        {
+          "file": "disaster-relief/disaster-management-centre/disaster-management-centre-hero.webp",
+          "use": "hero",
+          "width": 1600,
+          "height": 855
+        },
+        {
+          "file": "disaster-relief/disaster-management-centre/disaster-management-centre-hero-small.webp",
+          "use": "hero on phones",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "file": "disaster-relief/disaster-management-centre/disaster-management-centre-card.webp",
+          "use": "card",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "file": "disaster-relief/disaster-management-centre/disaster-management-centre-share.jpg",
+          "use": "social sharing",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "file": "disaster-relief/disaster-management-centre/disaster-management-centre-gallery-01.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 684
+        },
+        {
+          "file": "disaster-relief/disaster-management-centre/disaster-management-centre-gallery-02.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 684
+        },
+        {
+          "file": "disaster-relief/disaster-management-centre/disaster-management-centre-gallery-03.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 684
+        },
+        {
+          "file": "disaster-relief/disaster-management-centre/disaster-management-centre-gallery-04.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 684
+        }
+      ]
+    },
+    {
+      "slug": "fire-rebuild-kit",
+      "family": "disaster-relief",
+      "name": "Fire rebuild kit",
+      "caption": "Fire rebuild kit: concept render",
+      "alt": "Computer render of the Unicon Africa fire rebuild unit",
+      "images": [
+        {
+          "file": "disaster-relief/fire-rebuild-kit/fire-rebuild-kit-hero.webp",
+          "use": "hero",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "disaster-relief/fire-rebuild-kit/fire-rebuild-kit-hero-small.webp",
+          "use": "hero on phones",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "file": "disaster-relief/fire-rebuild-kit/fire-rebuild-kit-card.webp",
+          "use": "card",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "file": "disaster-relief/fire-rebuild-kit/fire-rebuild-kit-share.jpg",
+          "use": "social sharing",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "file": "disaster-relief/fire-rebuild-kit/fire-rebuild-kit-gallery-01.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/fire-rebuild-kit/fire-rebuild-kit-gallery-02.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/fire-rebuild-kit/fire-rebuild-kit-gallery-03.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/fire-rebuild-kit/fire-rebuild-kit-gallery-04.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "slug": "rapid-clinic",
+      "family": "disaster-relief",
+      "name": "Rapid clinic",
+      "caption": "Rapid clinic: concept render",
+      "alt": "Computer render of the Unicon Africa rapid clinic",
+      "images": [
+        {
+          "file": "disaster-relief/rapid-clinic/rapid-clinic-hero.webp",
+          "use": "hero",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "file": "disaster-relief/rapid-clinic/rapid-clinic-hero-small.webp",
+          "use": "hero on phones",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "file": "disaster-relief/rapid-clinic/rapid-clinic-card.webp",
+          "use": "card",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "file": "disaster-relief/rapid-clinic/rapid-clinic-share.jpg",
+          "use": "social sharing",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "file": "disaster-relief/rapid-clinic/rapid-clinic-gallery-01.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/rapid-clinic/rapid-clinic-gallery-02.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/rapid-clinic/rapid-clinic-gallery-03.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/rapid-clinic/rapid-clinic-gallery-04.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/rapid-clinic/rapid-clinic-gallery-05.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/rapid-clinic/rapid-clinic-gallery-06.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/rapid-clinic/rapid-clinic-gallery-07.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/rapid-clinic/rapid-clinic-gallery-08.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/rapid-clinic/rapid-clinic-gallery-09.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "slug": "relief-store",
+      "family": "disaster-relief",
+      "name": "Relief store",
+      "caption": "Relief store: concept render",
+      "alt": "Computer render of the Unicon Africa relief store",
+      "images": [
+        {
+          "file": "disaster-relief/relief-store/relief-store-hero.webp",
+          "use": "hero",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "file": "disaster-relief/relief-store/relief-store-hero-small.webp",
+          "use": "hero on phones",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "file": "disaster-relief/relief-store/relief-store-card.webp",
+          "use": "card",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "file": "disaster-relief/relief-store/relief-store-share.jpg",
+          "use": "social sharing",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "file": "disaster-relief/relief-store/relief-store-gallery-01.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/relief-store/relief-store-gallery-02.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/relief-store/relief-store-gallery-03.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/relief-store/relief-store-gallery-04.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/relief-store/relief-store-gallery-05.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/relief-store/relief-store-gallery-06.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 1280
+        },
+        {
+          "file": "disaster-relief/relief-store/relief-store-gallery-07.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/relief-store/relief-store-gallery-08.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/relief-store/relief-store-gallery-09.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "slug": "resilient-classroom-block",
+      "family": "disaster-relief",
+      "name": "Resilient classroom block",
+      "caption": "Resilient classroom block: concept render",
+      "alt": "Computer render of the Unicon Africa classroom block",
+      "images": [
+        {
+          "file": "disaster-relief/resilient-classroom-block/resilient-classroom-block-hero.webp",
+          "use": "hero",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "file": "disaster-relief/resilient-classroom-block/resilient-classroom-block-hero-small.webp",
+          "use": "hero on phones",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "file": "disaster-relief/resilient-classroom-block/resilient-classroom-block-card.webp",
+          "use": "card",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "file": "disaster-relief/resilient-classroom-block/resilient-classroom-block-share.jpg",
+          "use": "social sharing",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "file": "disaster-relief/resilient-classroom-block/resilient-classroom-block-gallery-01.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/resilient-classroom-block/resilient-classroom-block-gallery-02.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/resilient-classroom-block/resilient-classroom-block-gallery-03.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/resilient-classroom-block/resilient-classroom-block-gallery-04.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/resilient-classroom-block/resilient-classroom-block-gallery-05.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/resilient-classroom-block/resilient-classroom-block-gallery-06.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/resilient-classroom-block/resilient-classroom-block-gallery-07.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/resilient-classroom-block/resilient-classroom-block-gallery-08.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "slug": "safe-haven-hall",
+      "family": "disaster-relief",
+      "name": "Safe-haven hall",
+      "caption": "Safe-haven hall: concept render",
+      "alt": "Computer render of the Unicon Africa safe-haven hall",
+      "images": [
+        {
+          "file": "disaster-relief/safe-haven-hall/safe-haven-hall-hero.webp",
+          "use": "hero",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "disaster-relief/safe-haven-hall/safe-haven-hall-hero-small.webp",
+          "use": "hero on phones",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "file": "disaster-relief/safe-haven-hall/safe-haven-hall-card.webp",
+          "use": "card",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "file": "disaster-relief/safe-haven-hall/safe-haven-hall-share.jpg",
+          "use": "social sharing",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "file": "disaster-relief/safe-haven-hall/safe-haven-hall-gallery-01.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/safe-haven-hall/safe-haven-hall-gallery-02.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/safe-haven-hall/safe-haven-hall-gallery-03.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 1280
+        },
+        {
+          "file": "disaster-relief/safe-haven-hall/safe-haven-hall-gallery-04.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/safe-haven-hall/safe-haven-hall-gallery-05.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/safe-haven-hall/safe-haven-hall-gallery-06.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/safe-haven-hall/safe-haven-hall-gallery-07.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/safe-haven-hall/safe-haven-hall-gallery-08.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/safe-haven-hall/safe-haven-hall-gallery-09.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "slug": "transit-centre",
+      "family": "disaster-relief",
+      "name": "Transit centre",
+      "caption": "Transit centre: concept render",
+      "alt": "Computer render of the Unicon Africa transit centre",
+      "images": [
+        {
+          "file": "disaster-relief/transit-centre/transit-centre-hero.webp",
+          "use": "hero",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "file": "disaster-relief/transit-centre/transit-centre-hero-small.webp",
+          "use": "hero on phones",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "file": "disaster-relief/transit-centre/transit-centre-card.webp",
+          "use": "card",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "file": "disaster-relief/transit-centre/transit-centre-share.jpg",
+          "use": "social sharing",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "file": "disaster-relief/transit-centre/transit-centre-gallery-01.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/transit-centre/transit-centre-gallery-02.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/transit-centre/transit-centre-gallery-03.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/transit-centre/transit-centre-gallery-04.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "slug": "water-and-sanitation-point",
+      "family": "disaster-relief",
+      "name": "Water and sanitation point",
+      "caption": "Water and sanitation point: concept render",
+      "alt": "Computer render of the Unicon Africa water and sanitation point",
+      "images": [
+        {
+          "file": "disaster-relief/water-and-sanitation-point/water-and-sanitation-point-hero.webp",
+          "use": "hero",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "file": "disaster-relief/water-and-sanitation-point/water-and-sanitation-point-hero-small.webp",
+          "use": "hero on phones",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "file": "disaster-relief/water-and-sanitation-point/water-and-sanitation-point-card.webp",
+          "use": "card",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "file": "disaster-relief/water-and-sanitation-point/water-and-sanitation-point-share.jpg",
+          "use": "social sharing",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "file": "disaster-relief/water-and-sanitation-point/water-and-sanitation-point-gallery-01.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/water-and-sanitation-point/water-and-sanitation-point-gallery-02.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/water-and-sanitation-point/water-and-sanitation-point-gallery-03.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/water-and-sanitation-point/water-and-sanitation-point-gallery-04.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "disaster-relief/water-and-sanitation-point/water-and-sanitation-point-gallery-05.webp",
+          "use": "gallery",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    }
+  ]
+}
