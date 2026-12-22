@@ -30,7 +30,7 @@ REQUIRED = {
     r'id="mobile-menu"': "mobile menu",
     r"<footer": "footer",
     r'id="cookie-banner"': "POPIA consent banner",
-    r'class="whatsapp-fab"': "WhatsApp button",
+    r'class="whatsapp-fab"': "WhatsApp button",   # except NO_FAB, below
     r'<link rel="canonical"': "canonical tag",
     # Two rel="icon" links ship together, SVG first and a PNG behind it for
     # browsers that take no SVG, so the SVG is what gets counted.
@@ -62,6 +62,13 @@ REQUIRED = {
     r"analytics_storage: 'denied'": "Consent Mode v2 denied default",
     r"var KEY = 'unicon_consent'": "consent storage key",
 }
+
+
+# Careers and Supplier Registration each have a form, and an applicant or a
+# supplier who opens a WhatsApp chat instead leaves no record anybody can
+# filter, count or come back to. Both pages drop the floating button so the
+# form is the only route, which is the point of having built them.
+NO_FAB = {"contact/join-unicon.html", "contact/supplier-network.html"}
 
 
 # Hand-written classes, as opposed to Tailwind utilities. tools/theme.py owns
@@ -276,6 +283,14 @@ def main() -> None:
                              f"({company.STREET!r} or the joined form)")
 
         for pat, name in REQUIRED.items():
+            if f in NO_FAB and "whatsapp-fab" in pat:
+                # These two pages are meant to be answered on their form, not
+                # on a chat thread nobody can track, so the floating button is
+                # deliberately absent. Asserted the other way round below.
+                if 'class="whatsapp-fab"' in s:
+                    fails.append(f"{f}: the floating WhatsApp button is back; "
+                                 f"this page is meant to collect its enquiries on its form")
+                continue
             n = len(re.findall(pat, s))
             if n != 1:
                 fails.append(f"{f}: {name} appears {n}x, expected once")

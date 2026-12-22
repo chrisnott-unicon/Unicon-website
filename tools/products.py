@@ -83,8 +83,8 @@ GA_END = "<!-- CHROME:ANALYTICS:END -->"
 # which is the only place a number belongs on these pages.
 BEHIND = {
     "community": ("General Building", "build/general-building.html"),
-    "infrastructure": ("Bulk Water", "build/water-engineering.html"),
-    "agri-engineering": ("Agricultural EPC", "build/agricultural-engineering.html"),
+    "infrastructure": ("Reservoirs & Water Treatment", "build/water-engineering.html"),
+    "agri-engineering": ("Agriculture & Agri-Processing", "build/agricultural-engineering.html"),
 }
 
 

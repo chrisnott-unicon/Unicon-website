@@ -92,8 +92,8 @@ def empty_state() -> str:
                         on file and revisit them when a site or a discipline needs someone, so a
                         considered introduction now is often how people end up joining.
                     </p>
-                    <a href="#how-to-apply" class="mt-8 inline-block bg-unicon-green px-8 py-4 text-[10px] font-bold uppercase tracking-widest text-white transition-colors hover:bg-unicon-black">
-                        How to introduce yourself
+                    <a href="#apply" class="mt-8 inline-block bg-unicon-green px-8 py-4 text-[10px] font-bold uppercase tracking-widest text-white transition-colors hover:bg-unicon-black">
+                        Apply now
                     </a>
                 </div>"""
 
@@ -126,7 +126,7 @@ def card(o: dict) -> str:
                     </div>
                     <h3 class="text-2xl font-extrabold uppercase tracking-tight text-unicon-black">{e(o['title'])}</h3>
                     <p class="mt-3 text-sm md:text-base font-light leading-relaxed text-gray-600">{e(o['summary'])}</p>{blocks}
-                    <a href="#how-to-apply" class="mt-8 inline-block border border-unicon-black px-6 py-3 text-[10px] font-bold uppercase tracking-widest text-unicon-black transition-colors hover:bg-unicon-black hover:text-white">
+                    <a href="#apply" class="mt-8 inline-block border border-unicon-black px-6 py-3 text-[10px] font-bold uppercase tracking-widest text-unicon-black transition-colors hover:bg-unicon-black hover:text-white">
                         Apply for this role
                     </a>
                 </article>"""
