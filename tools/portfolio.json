@@ -12,14 +12,14 @@
   },
   "sectors": [
     {
-      "label": "Bulk Water",
+      "label": "Reservoirs & Water Treatment",
       "href": "build/water-engineering.html",
       "icon": "fa-water",
       "note": "Reservoirs up to 10 Ml, water and wastewater treatment works, pump stations and pipelines.",
       "count": 49
     },
     {
-      "label": "Heavy Civils",
+      "label": "Roads, Bridges & Earthworks",
       "href": "build/civil-engineering.html",
       "icon": "fa-bridge-water",
       "note": "River bridges, highway culverts, canals, drainage and cut-to-fill platform terracing.",

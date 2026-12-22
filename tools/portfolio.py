@@ -61,10 +61,10 @@ def _pp():
 # is the grouping, and it must stay exhaustive: a sector missing from here
 # would quietly drop its projects out of the totals, so _groups() checks.
 SECTOR_GROUPS = [
-    ("Bulk Water", "build/water-engineering.html", "fa-water",
+    ("Reservoirs & Water Treatment", "build/water-engineering.html", "fa-water",
      ["Bulk Water", "Wastewater"],
      "Reservoirs up to 10 Ml, water and wastewater treatment works, pump stations and pipelines."),
-    ("Heavy Civils", "build/civil-engineering.html", "fa-bridge-water",
+    ("Roads, Bridges & Earthworks", "build/civil-engineering.html", "fa-bridge-water",
      ["Bridges & Heavy Civils"],
      "River bridges, highway culverts, canals, drainage and cut-to-fill platform terracing."),
     ("Turnkey Building", "build/general-building.html", "fa-building",

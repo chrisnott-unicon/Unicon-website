@@ -61,78 +61,97 @@ GTM_PAGES = {"projects.html"}
 
 # ------------------------------------------------------------------ the menu
 # (label, hub page, [(sub-label, sub page), ...])
+#
+# Six tabs, and every label in the words a client would type into Google.
+# "Civil Profiling", "Heavy Civils", "Agricultural EPC", "Renewable Energy
+# BoP" and "Vendor Network" were our own vocabulary, not anybody's search.
+# "Ports & Logistics" was worse than jargon: that page shows no port work.
+#
+# Not one URL changes here. Only the words do, so no inbound link and no
+# ranking is lost. Manage folds into Design & Build and Insights into About,
+# because neither earned a tab of its own. The four decade archives and the
+# Olive CPM page move to the footer: they are for someone already looking,
+# not for the six choices at the top.
 MENU = [
-    ("Company", "home/about.html", [
-        ("Profile", "home/about.html"),
-        ("History & Legacy", "home/history.html"),
-        ("Workforce", "home/team.html"),
-        ("Core Ethos", "home/ethos.html"),
+    ("About", "home/about.html", [
+        ("About Unicon", "home/about.html"),
+        ("Our History", "home/history.html"),
+        ("Our Team", "home/team.html"),
+        ("Values & Safety", "home/ethos.html"),
+        ("News & Insights", "communications/insights.html"),
     ]),
-    ("Design", "design.html", [
-        ("Architectural Plan", "design/architecture.html"),
-        ("Civil Profiling", "design/civil-engineering.html"),
+    ("Design & Build", "design.html", [
+        ("Overview", "design.html"),
+        ("Architecture & Council Approvals", "design/architecture.html"),
+        ("Civil Design & Earthworks", "design/civil-engineering.html"),
         ("Structural Design", "design/structural-engineering.html"),
         ("Mechanical & Electrical", "design/mechanical-electrical-engineering-mep.html"),
         ("BIM & Constructability", "design/constructability.html"),
+        ("Project Management", "manage/project-management.html"),
+        ("Facility Management", "manage/facility-management.html"),
     ]),
-    ("Build", "build.html", [
-        ("Bulk Water", "build/water-engineering.html"),
-        ("Heavy Civils", "build/civil-engineering.html"),
-        ("Structural Concrete", "build/structural-engineering.html"),
-        ("Mining Construction", "build/mining-infrastructure.html"),
-        ("Renewable Energy BoP", "build/renewable-energy.html"),
-        ("Ports & Logistics", "build/industrial-logistics.html"),
-        ("Agricultural EPC", "build/agricultural-engineering.html"),
-        ("General Building", "build/general-building.html"),
+    ("Construction", "build.html", [
+        ("Overview", "build.html"),
+        ("Reservoirs & Water Treatment", "build/water-engineering.html"),
+        ("Roads, Bridges & Earthworks", "build/civil-engineering.html"),
+        ("Structural & Post-Tensioned Concrete", "build/structural-engineering.html"),
+        ("Mining Infrastructure", "build/mining-infrastructure.html"),
+        ("Agriculture & Agri-Processing", "build/agricultural-engineering.html"),
+        ("Factories & Warehouses", "build/industrial-logistics.html"),
+        ("Renewable Energy Civils", "build/renewable-energy.html"),
+        ("Commercial, Schools & Clinics", "build/general-building.html"),
     ]),
-    ("Solutions", "solutions.html", [
-        ("Rural Solutions", "solutions.html"),
+    ("Rural Solutions", "solutions.html", [
+        ("Overview", "solutions.html"),
         ("Community", "solutions/community.html"),
         ("Infrastructure", "solutions/infrastructure.html"),
         ("Agri-engineering", "solutions/agri-engineering.html"),
     ]),
-    ("Manage", "manage.html", [
-        ("Project Management", "manage/project-management.html"),
-        ("Facility Management", "manage/facility-management.html"),
-    ]),
-    ("Portfolio", "projects.html", [
-        ("Project Database", "projects.html"),
+    ("Projects", "projects.html", [
+        ("All Projects", "projects.html"),
         ("Pietermaritzburg & Midlands", "locations/pietermaritzburg-midlands.html"),
-        ("KwaZulu-Natal By District", "locations/kwazulu-natal.html"),
-        ("SADC & Cross-Border", "locations/sadc-region.html"),
-        ("2020s & Active", "projects/2020s-&-active-projects.html"),
-        ("2010s Archive", "projects/2010s-archive.html"),
-        ("2000s Archive", "projects/2000s-archive.html"),
-        ("1990s Archive", "projects/1990s-archive.html"),
+        ("KwaZulu-Natal", "locations/kwazulu-natal.html"),
+        ("Southern Africa (SADC)", "locations/sadc-region.html"),
         ("Photo Gallery", "projects/photo-gallery.html"),
     ]),
-    ("Insights", "communications/insights.html", []),
     ("Contact", "contact.html", [
-        ("Get In Touch", "contact.html"),
-        ("Olive CPM", "contact/olive-cpm-overview.html"),
-        ("Vendor Network", "contact/supplier-network.html"),
+        ("Send a Project Enquiry", "contact.html"),
         ("Careers", "contact/join-unicon.html"),
+        ("Supplier Registration", "contact/supplier-network.html"),
     ]),
 ]
 
 FOOTER_SECTORS = [
-    ("Bulk Water", "build/water-engineering.html"),
-    ("Civils & Earthworks", "build/civil-engineering.html"),
-    ("Commercial Building", "build/general-building.html"),
-    ("Agricultural Build", "build/agricultural-engineering.html"),
-    ("Mining Construction", "build/mining-infrastructure.html"),
+    ("Reservoirs & Water Treatment", "build/water-engineering.html"),
+    ("Roads, Bridges & Earthworks", "build/civil-engineering.html"),
+    ("Commercial, Schools & Clinics", "build/general-building.html"),
+    ("Agriculture & Agri-Processing", "build/agricultural-engineering.html"),
+    ("Mining Infrastructure", "build/mining-infrastructure.html"),
 ]
 FOOTER_COMPANY = [
-    ("Our Projects", "projects.html"),
+    ("All Projects", "projects.html"),
     ("Pietermaritzburg & Midlands", "locations/pietermaritzburg-midlands.html"),
-    ("KwaZulu-Natal By District", "locations/kwazulu-natal.html"),
-    ("SADC & Cross-Border", "locations/sadc-region.html"),
-    ("Company History", "home/history.html"),
-    ("Construction Tech", "design/constructability.html"),
-    ("Insights & News", "communications/insights.html"),
-    ("Vendor Network", "contact/supplier-network.html"),
+    ("KwaZulu-Natal", "locations/kwazulu-natal.html"),
+    ("Southern Africa (SADC)", "locations/sadc-region.html"),
+    ("Our History", "home/history.html"),
+    ("BIM & Constructability", "design/constructability.html"),
+    ("News & Insights", "communications/insights.html"),
+    ("Supplier Registration", "contact/supplier-network.html"),
     ("Careers", "contact/join-unicon.html"),
     ("Contact Us", "contact.html"),
+]
+# Pages that have a reason to exist but no claim on one of six top tabs: the
+# decade archives, the construction-management hub and the Olive CPM page.
+# They run as one quiet line across the bottom of the footer, where somebody
+# already looking for them will find them and nobody else has to read past
+# them.
+FOOTER_ARCHIVE = [
+    ("Construction Management", "manage.html"),
+    ("Olive CPM", "contact/olive-cpm-overview.html"),
+    ("2020s & Active Projects", "projects/2020s-&-active-projects.html"),
+    ("2010s Archive", "projects/2010s-archive.html"),
+    ("2000s Archive", "projects/2000s-archive.html"),
+    ("1990s Archive", "projects/1990s-archive.html"),
 ]
 
 # Served through the wsrv.nl image CDN: resized and WebP-encoded rather than
@@ -206,7 +225,10 @@ def nav(page: str) -> str:
         colour = ("text-unicon-green-on-dark" if label == cur
                   else "text-white hover:text-unicon-green-on-dark")
         align = "right-0" if label == "Contact" else "left-0"
-        width = "w-56" if label in ("Build", "Portfolio") else "w-52"
+        # The tabs these named were renamed; the wide panel follows the
+        # longest labels, which are now the Construction and Design & Build
+        # service names ("Structural & Post-Tensioned Concrete").
+        width = "w-72" if label in ("Construction", "Design & Build") else "w-60"
         if not subs:
             out.append('                <div class="relative group">')
             out.append(f'                    <a href="{u(hub)}" target="_top" class="{TOP} {colour}">{label}</a>')
@@ -234,7 +256,13 @@ def nav(page: str) -> str:
         f'                <a href="{PHONE_HREF}" class="hidden md:inline-flex items-center gap-2 whitespace-nowrap font-mono text-[11px] font-bold tracking-tight text-white transition-colors hover:text-unicon-green-on-dark" aria-label="Phone Unicon on {PHONE_TEXT}">'
         f'<i class="fa-solid fa-phone text-[10px] text-unicon-green-on-dark" aria-hidden="true"></i>{PHONE_TEXT}</a>',
         f'                <a href="{PHONE_HREF}" class="md:hidden p-2 text-white transition-colors hover:text-unicon-green-on-dark" aria-label="Phone Unicon on {PHONE_TEXT}"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>',
-        f'                <a href="{u("contact.html")}" target="_top" class="hidden sm:inline-block xl:hidden 2xl:inline-block rounded-sm bg-unicon-green px-5 py-2.5 text-[10px] font-bold uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-unicon-black">Enquire</a>',
+        # Every page carries a visible way to start an enquiry, at every
+        # width. It used to be hidden below 640px and again between 1280 and
+        # 1536, which left a phone visitor nothing but a phone icon and a
+        # hamburger. The label shortens rather than disappearing; dropping to
+        # six tabs freed the room on desktop.
+        f'                <a href="{u("contact.html")}" target="_top" class="inline-block whitespace-nowrap rounded-sm bg-unicon-green px-3 py-2 text-[9px] sm:px-5 sm:py-2.5 sm:text-[10px] font-bold uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-unicon-black">'
+        f'<span class="lg:hidden">Enquire</span><span class="hidden lg:inline">Send an enquiry</span></a>',
         '                <button id="mobile-menu-btn" class="xl:hidden text-white hover:text-unicon-green-on-dark transition-colors p-2 focus:outline-none" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="mobile-menu">',
         '                    <i class="fa-solid fa-bars text-xl"></i>',
         '                </button>',
@@ -286,7 +314,7 @@ def nav(page: str) -> str:
     drawer += [
         '        </div>',
         '        <div class="mt-8 border-t border-gray-800 pt-6">',
-        f'            <a href="{u("contact.html")}" target="_top" class="block rounded-sm bg-unicon-green py-4 text-center text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-unicon-black">Contact Us</a>',
+        f'            <a href="{u("contact.html")}" target="_top" class="block rounded-sm bg-unicon-green py-4 text-center text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-unicon-black">Send an enquiry</a>',
         '        </div>',
         '    </div>',
     ]
@@ -487,6 +515,22 @@ def badges_html() -> str:
     return f'\n                    <div class="flex gap-3">{spans}\n                    </div>'
 
 
+def archive_links(page: str) -> str:
+    """The quiet line at the bottom of the footer.
+
+    Six pages that are worth keeping reachable but do not belong in the top
+    six tabs. The current page is rendered as plain text, not a link to
+    itself, the same way links() does it.
+    """
+    out = []
+    for label, target in FOOTER_ARCHIVE:
+        if target == page:
+            out.append(f'                    <li><span class="text-unicon-black font-bold" aria-current="page">{label}</span></li>')
+        else:
+            out.append(f'                    <li><a href="{u(target)}" target="_top" class="text-unicon-subtle hover:text-unicon-green transition-colors">{label}</a></li>')
+    return "\n".join(out)
+
+
 def footer(page: str) -> str:
     return f'''    <footer class="footer-container text-unicon-black pt-20 pb-10 border-t border-unicon-border relative overflow-hidden bg-white">
         <div class="max-w-[90rem] mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
@@ -559,7 +603,13 @@ def footer(page: str) -> str:
                     </div>
                 </div>
             </div>
-            <div class="pt-8 border-t border-unicon-border flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="pt-8 border-t border-unicon-border">
+                <h4 class="sr-only">More from Unicon</h4>
+                <ul class="flex flex-wrap items-center gap-x-6 gap-y-3 text-[10px] uppercase tracking-widest">
+{archive_links(page)}
+                </ul>
+            </div>
+            <div class="pt-8 mt-8 border-t border-unicon-border flex flex-col md:flex-row justify-between items-center gap-6">
                 <div class="flex flex-wrap justify-center md:justify-start items-center gap-6">
                     <p class="text-[10px] text-unicon-subtle uppercase tracking-widest">{legal_html()}</p>
                     <p class="text-[10px] uppercase tracking-widest">

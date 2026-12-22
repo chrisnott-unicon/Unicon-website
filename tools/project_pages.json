@@ -306,7 +306,7 @@
       "Mnqumashe",
       "Abattoir."
     ],
-    "eyebrow": "Agricultural EPC / Butterworth, Eastern Cape",
+    "eyebrow": "Agriculture & Agri-Processing / Butterworth, Eastern Cape",
     "location": "Mnqumashe, near Butterworth, Eastern Cape",
     "sector": "Agricultural",
     "status_label": "Complete",
@@ -382,7 +382,7 @@
       },
       {
         "q": "Does Unicon build agricultural and food-processing facilities?",
-        "a": "Yes. Agricultural EPC includes dairies, abattoirs, packhouses and irrigation infrastructure. Mnqumashe sits alongside food-industry work for Nestlé."
+        "a": "Yes. Agriculture and agri-processing work includes dairies, abattoirs, packhouses and irrigation infrastructure. Mnqumashe sits alongside food-industry work for Nestlé."
       },
       {
         "q": "What contract form was used?",
@@ -491,7 +491,7 @@
       "Makhathini Drainage",
       "Canal, Jozini, KZN."
     ],
-    "eyebrow": "Heavy Civils / Jozini, KwaZulu-Natal",
+    "eyebrow": "Roads, Bridges & Earthworks / Jozini, KwaZulu-Natal",
     "location": "Makhathini Flats, near Jozini, KwaZulu-Natal",
     "sector": "Heavy Civils",
     "status_label": "",

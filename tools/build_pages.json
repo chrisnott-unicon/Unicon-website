@@ -156,12 +156,12 @@
     ],
     "related": [
       [
-        "Structural Concrete",
+        "Structural & Post-Tensioned Concrete",
         "build/structural-engineering.html",
         "The post-tensioning and formwork capability behind these structures."
       ],
       [
-        "Civil Design",
+        "Civil Design & Earthworks",
         "design/civil-engineering.html",
         "In-house civil design and constructability review before a pour."
       ],
@@ -176,12 +176,12 @@
         "Our home district: the projects we have built around Pietermaritzburg, Hilton and Howick."
       ],
       [
-        "KwaZulu-Natal By District",
+        "KwaZulu-Natal",
         "locations/kwazulu-natal.html",
         "Our work by district, from Durban and eThekwini to Zululand."
       ],
       [
-        "SADC & Cross-Border",
+        "Southern Africa (SADC)",
         "locations/sadc-region.html",
         "Reservoirs and treatment works are the first thing we would take across a border, and the reason the engineer travels with the job."
       ]
@@ -207,7 +207,7 @@
   "civil-engineering": {
     "eyebrow": "Build Division",
     "h1": [
-      "Bridges, Roads",
+      "Roads, Bridges",
       "& Earthworks."
     ],
     "lead": "Unicon is a civil engineering contractor working out of Pietermaritzburg and across KwaZulu-Natal, from Durban to the rural districts. Provincial bridges, river crossings, canals and mass earthworks &mdash; work that gets built in a live river, under traffic, or in a season that will not wait",
@@ -340,17 +340,17 @@
     ],
     "related": [
       [
-        "Bulk Water",
+        "Reservoirs & Water Treatment",
         "build/water-engineering.html",
         "Pipelines, crossings and pump stations on the same corridors."
       ],
       [
-        "Structural Concrete",
+        "Structural & Post-Tensioned Concrete",
         "build/structural-engineering.html",
         "Deck, pier and abutment concrete."
       ],
       [
-        "Civil Design",
+        "Civil Design & Earthworks",
         "design/civil-engineering.html",
         "Constructability review and temporary works thinking."
       ],
@@ -360,12 +360,12 @@
         "Our home district: the projects we have built around Pietermaritzburg, Hilton and Howick."
       ],
       [
-        "KwaZulu-Natal By District",
+        "KwaZulu-Natal",
         "locations/kwazulu-natal.html",
         "Our work by district, from Durban and eThekwini to Zululand."
       ],
       [
-        "SADC & Cross-Border",
+        "Southern Africa (SADC)",
         "locations/sadc-region.html",
         "Earthworks, roads and bridges mobilised by road from KwaZulu-Natal, with our own plant rather than a hired fleet."
       ]
@@ -384,7 +384,7 @@
         "municipal-elections-and-the-long-record"
       ]
     },
-    "record_heading": "Track Record: Heavy Civils Projects."
+    "record_heading": "Track Record: Roads, Bridges and Earthworks."
   },
   "structural-engineering": {
     "eyebrow": "Build Division",
@@ -529,7 +529,7 @@
     ],
     "related": [
       [
-        "Bulk Water",
+        "Reservoirs & Water Treatment",
         "build/water-engineering.html",
         "Where most of our post-tensioned work is built."
       ],
@@ -544,12 +544,12 @@
         "Buildability review before the formwork is ordered."
       ],
       [
-        "KwaZulu-Natal By District",
+        "KwaZulu-Natal",
         "locations/kwazulu-natal.html",
         "Our work by district, from Durban and eThekwini to Zululand."
       ],
       [
-        "SADC & Cross-Border",
+        "Southern Africa (SADC)",
         "locations/sadc-region.html",
         "Water-retaining and structural concrete, mobilised into the region with the supervision it needs."
       ]
@@ -572,7 +572,7 @@
   "general-building": {
     "eyebrow": "Build Division",
     "h1": [
-      "Retail, Schools",
+      "Commercial, Schools",
       "& Clinics."
     ],
     "lead": "Unicon is a building contractor in KwaZulu-Natal: retail centres, schools, clinics, offices and homes. The company started with rural clinics and classrooms in 1991 and has kept a building team ever since.",
@@ -707,12 +707,12 @@
     ],
     "related": [
       [
-        "Architectural Plan",
+        "Architecture & Council Approvals",
         "design/architecture.html",
         "In-house architectural design and council submission."
       ],
       [
-        "Structural Concrete",
+        "Structural & Post-Tensioned Concrete",
         "build/structural-engineering.html",
         "Frames, slabs and structure."
       ],
@@ -727,12 +727,12 @@
         "Our home district: the projects we have built around Pietermaritzburg, Hilton and Howick."
       ],
       [
-        "KwaZulu-Natal By District",
+        "KwaZulu-Natal",
         "locations/kwazulu-natal.html",
         "Our work by district, from Durban and eThekwini to Zululand."
       ],
       [
-        "SADC & Cross-Border",
+        "Southern Africa (SADC)",
         "locations/sadc-region.html",
         "What a building contract looks like when the site is across a border and the labour is engaged in country."
       ]
@@ -757,7 +757,7 @@
     "eyebrow": "Build Division",
     "h1": [
       "Factories &",
-      "Logistics Buildings."
+      "Warehouses."
     ],
     "lead": "Industrial contracting in KwaZulu-Natal and beyond: factories, depots, processing plants and the hardstands, foundations and services that make them work.",
     "select": {
@@ -899,27 +899,27 @@
     ],
     "related": [
       [
-        "Heavy Civils",
+        "Roads, Bridges & Earthworks",
         "build/civil-engineering.html",
         "The earthworks and hardstand capability behind industrial yards."
       ],
       [
-        "Structural Concrete",
+        "Structural & Post-Tensioned Concrete",
         "build/structural-engineering.html",
         "Machine foundations and heavy floors."
       ],
       [
-        "Agricultural EPC",
+        "Agriculture & Agri-Processing",
         "build/agricultural-engineering.html",
         "Processing facilities on the agricultural side."
       ],
       [
-        "KwaZulu-Natal By District",
+        "KwaZulu-Natal",
         "locations/kwazulu-natal.html",
         "Our work by district, from Durban and eThekwini to Zululand."
       ],
       [
-        "SADC & Cross-Border",
+        "Southern Africa (SADC)",
         "locations/sadc-region.html",
         "Industrial sheds, hardstanding and logistics platforms along the North-South Corridor."
       ]
@@ -942,10 +942,10 @@
   "agricultural-engineering": {
     "eyebrow": "Build Division",
     "h1": [
-      "Abattoirs &",
-      "Agricultural EPC."
+      "Agriculture &",
+      "Agri-Processing."
     ],
-    "lead": "Agricultural EPC and agri-processing contracting: abattoirs, dairies, processing lines and farm infrastructure &mdash; built to the standards a regulator will actually inspect.",
+    "lead": "Agriculture and agri-processing contracting: abattoirs, dairies, processing lines and farm infrastructure &mdash; built to the standards a regulator will actually inspect.",
     "select": {
       "any": [
         "abattoir",
@@ -1088,27 +1088,27 @@
     ],
     "related": [
       [
-        "Industrial & Logistics",
+        "Factories & Warehouses",
         "build/industrial-logistics.html",
         "Processing and storage on the industrial side."
       ],
       [
-        "Bulk Water",
+        "Reservoirs & Water Treatment",
         "build/water-engineering.html",
         "Dams, pump stations and reticulation."
       ],
       [
-        "Heavy Civils",
+        "Roads, Bridges & Earthworks",
         "build/civil-engineering.html",
         "Canals, roads and earthworks."
       ],
       [
-        "KwaZulu-Natal By District",
+        "KwaZulu-Natal",
         "locations/kwazulu-natal.html",
         "Our work by district, from Durban and eThekwini to Zululand."
       ],
       [
-        "SADC & Cross-Border",
+        "Southern Africa (SADC)",
         "locations/sadc-region.html",
         "Abattoirs, parlours and processing plant are specified much the same way across the region, so they travel best."
       ]
@@ -1129,8 +1129,8 @@
   "mining-infrastructure": {
     "eyebrow": "Build Division",
     "h1": [
-      "Mining Construction:",
-      "Water & Heavy Civils."
+      "Mining Infrastructure:",
+      "Water & Civils."
     ],
     "lead": "Mining construction for the water and civil side of a mine: reservoirs, pipelines, heavy foundations and platforms, built to the standard a mine's own engineering department will audit.",
     "select": {
@@ -1267,22 +1267,22 @@
     ],
     "related": [
       [
-        "Bulk Water",
+        "Reservoirs & Water Treatment",
         "build/water-engineering.html",
         "The reservoir and pipeline capability a mine draws on."
       ],
       [
-        "Structural Concrete",
+        "Structural & Post-Tensioned Concrete",
         "build/structural-engineering.html",
         "Post-tensioned walls, domes and heavy foundations."
       ],
       [
-        "Industrial & Logistics",
+        "Factories & Warehouses",
         "build/industrial-logistics.html",
         "Plant civils and hardstands."
       ],
       [
-        "SADC & Cross-Border",
+        "Southern Africa (SADC)",
         "locations/sadc-region.html",
         "Mine water and heavy civils on the Copperbelt and the corridor north, under the mine's own permit regime."
       ]
@@ -1306,7 +1306,7 @@
     "eyebrow": "Build Division",
     "h1": [
       "Renewable Energy",
-      "Balance of Plant."
+      "Civils."
     ],
     "lead": "Balance-of-plant civil works for generation projects: platforms, foundations, hardstands, access roads and site water.",
     "select": {
@@ -1436,22 +1436,22 @@
     ],
     "related": [
       [
-        "Heavy Civils",
+        "Roads, Bridges & Earthworks",
         "build/civil-engineering.html",
         "The earthworks, roads and foundations record behind this."
       ],
       [
-        "Structural Concrete",
+        "Structural & Post-Tensioned Concrete",
         "build/structural-engineering.html",
         "Foundation and plinth concrete."
       ],
       [
-        "Bulk Water",
+        "Reservoirs & Water Treatment",
         "build/water-engineering.html",
         "Site water storage and reticulation."
       ],
       [
-        "SADC & Cross-Border",
+        "Southern Africa (SADC)",
         "locations/sadc-region.html",
         "Access roads, platforms and foundations for solar and wind sites across Southern Africa."
       ]
