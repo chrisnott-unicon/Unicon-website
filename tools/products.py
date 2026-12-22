@@ -305,10 +305,10 @@ def hub_body(doc: dict) -> str:
                     {img}
                     <figcaption class="px-7 pt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-unicon-subtle">{caption}</figcaption>
                 </figure>
-                <div class="flex flex-1 flex-col p-7">
+                <div class="flex grow flex-col p-7">
                     <p class="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-unicon-green">{e(count)}</p>
                     <h3 class="mt-3 text-2xl font-extrabold uppercase tracking-tight text-unicon-black group-hover:text-unicon-green">{e(f['name'])}</h3>
-                    <p class="mt-3 flex-1 text-sm font-light leading-relaxed text-unicon-muted">{e(f['lead'])}</p>
+                    <p class="mt-3 grow text-sm font-light leading-relaxed text-unicon-muted">{e(f['lead'])}</p>
                     <p class="mt-5 font-mono text-[10px] uppercase leading-relaxed tracking-[0.15em] text-unicon-subtle">{e(names)} and more</p>
                     <span class="mt-6 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-unicon-green">
                         See the range <i class="fa-solid fa-arrow-right"></i>
@@ -513,7 +513,7 @@ def product_body(doc: dict, p: dict) -> str:
         pics = z.get("pics") or [f"size-{c.lower()}" for c in z["cols"]]
         return "\n".join(f"""                <article class="flex flex-col border border-unicon-border bg-white">
                     {picture(slug, pics[i], z['alts'][i], 960, 640, "h-auto w-full object-cover")}
-                    <div class="flex-1 p-6 sm:p-7">
+                    <div class="grow p-6 sm:p-7">
                         <h3 class="text-xl font-bold uppercase tracking-tight text-unicon-black">{e(c)}</h3>
                         <dl class="mt-4 divide-y divide-unicon-border">
 """ + "\n".join(f"""                            <div class="flex justify-between gap-4 py-2.5 text-sm"><dt class="font-light text-unicon-muted">{e(r[0])}</dt><dd class="text-right font-bold text-unicon-black">{e(r[i + 1])}</dd></div>""" for r in z["rows"]) + """

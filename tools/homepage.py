@@ -124,7 +124,7 @@ def render_solutions(d: dict) -> str:
                         {pic}
                         <figcaption class="px-5 pt-3 font-mono text-[10px] uppercase tracking-widest text-unicon-subtle">{caption}</figcaption>
                     </figure>
-                    <div class="flex flex-1 flex-col p-5">
+                    <div class="flex grow flex-col p-5">
                         <p class="font-mono text-[10px] uppercase tracking-widest text-unicon-green">{len(f['products'])} products</p>
                         <h3 class="mt-2 text-lg font-bold uppercase tracking-tight text-unicon-black group-hover:text-unicon-green">{e(f['name'])}</h3>
                     </div>
