@@ -125,7 +125,7 @@ def render_solutions(d: dict) -> str:
                         <figcaption class="px-5 pt-3 font-mono text-[10px] uppercase tracking-widest text-unicon-subtle">{caption}</figcaption>
                     </figure>
                     <div class="flex grow flex-col p-5">
-                        <p class="font-mono text-[10px] uppercase tracking-widest text-unicon-green">{len(f['products'])} products</p>
+                        <p class="font-mono text-[10px] uppercase tracking-widest text-unicon-green">{len(f['products'])} solutions</p>
                         <h3 class="mt-2 text-lg font-bold uppercase tracking-tight text-unicon-black group-hover:text-unicon-green">{e(f['name'])}</h3>
                     </div>
                 </a>""")
@@ -135,7 +135,7 @@ def render_solutions(d: dict) -> str:
             <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
                 <div class="max-w-3xl">
                     <p class="mb-3 text-[10px] font-bold uppercase tracking-widest text-unicon-green md:text-xs">Rural Solutions &middot; Available from {doc['launch']}</p>
-                    <h2 id="solutions-heading" class="text-3xl font-extrabold uppercase tracking-tight md:text-5xl">{len(doc['products'])} Products <span class="text-unicon-green">For {doc['launch']}.</span></h2>
+                    <h2 id="solutions-heading" class="text-3xl font-extrabold uppercase tracking-tight md:text-5xl">{len(doc['products'])} Solutions <span class="text-unicon-green">For {doc['launch']}.</span></h2>
                     <p class="mt-5 text-base font-light leading-relaxed text-gray-600 md:text-lg">
                         Clinics, schools, water points, river crossings and more, each with a set scope, so that a project starts from a design and not from a blank page. Disaster relief is the newest family in the range.
                     </p>
