@@ -70,6 +70,93 @@
       ]
     },
     {
+      "slug": "colleges-and-universities",
+      "family": "community",
+      "name": "Colleges and universities",
+      "caption": "Colleges and universities: concept render",
+      "alt": "Computer render of the Unicon Africa college",
+      "images": [
+        {
+          "file": "colleges-and-universities/colleges-and-universities-hero.webp",
+          "width": 1600,
+          "height": 855,
+          "use": "hero"
+        },
+        {
+          "file": "colleges-and-universities/colleges-and-universities-hero-small.webp",
+          "width": 960,
+          "height": 540,
+          "use": "hero on phones"
+        },
+        {
+          "file": "colleges-and-universities/colleges-and-universities-card.webp",
+          "width": 800,
+          "height": 600,
+          "use": "card"
+        },
+        {
+          "file": "colleges-and-universities/colleges-and-universities-share.jpg",
+          "width": 1200,
+          "height": 630,
+          "use": "social sharing"
+        },
+        {
+          "file": "colleges-and-universities/colleges-and-universities-gallery-01.webp",
+          "width": 1280,
+          "height": 684,
+          "use": "gallery"
+        },
+        {
+          "file": "colleges-and-universities/colleges-and-universities-gallery-02.webp",
+          "width": 1280,
+          "height": 684,
+          "use": "gallery"
+        },
+        {
+          "file": "colleges-and-universities/colleges-and-universities-gallery-03.webp",
+          "width": 1280,
+          "height": 684,
+          "use": "gallery"
+        },
+        {
+          "file": "colleges-and-universities/colleges-and-universities-gallery-04.webp",
+          "width": 1280,
+          "height": 684,
+          "use": "gallery"
+        },
+        {
+          "file": "colleges-and-universities/colleges-and-universities-gallery-05.webp",
+          "width": 1280,
+          "height": 684,
+          "use": "gallery"
+        },
+        {
+          "file": "colleges-and-universities/colleges-and-universities-gallery-06.webp",
+          "width": 1280,
+          "height": 684,
+          "use": "gallery"
+        },
+        {
+          "file": "colleges-and-universities/colleges-and-universities-gallery-07.webp",
+          "width": 1280,
+          "height": 684,
+          "use": "gallery"
+        },
+        {
+          "file": "colleges-and-universities/colleges-and-universities-gallery-08.webp",
+          "width": 1280,
+          "height": 684,
+          "use": "gallery"
+        },
+        {
+          "file": "colleges-and-universities/colleges-and-universities-gallery-09.webp",
+          "width": 1280,
+          "height": 684,
+          "use": "gallery"
+        }
+      ]
+    },
+    {
       "slug": "community-halls",
       "family": "community",
       "name": "Community halls",
