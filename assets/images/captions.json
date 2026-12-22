@@ -539,7 +539,7 @@
         {
           "file": "ecd-centres/ecd-centres-hero.webp",
           "width": 1920,
-          "height": 1140,
+          "height": 1200,
           "use": "hero"
         },
         {
@@ -563,26 +563,44 @@
         {
           "file": "ecd-centres/ecd-centres-gallery-01.webp",
           "width": 1280,
-          "height": 760,
-          "use": "gallery"
+          "height": 800,
+          "use": "gallery",
+          "alt": "Concept render of the large early childhood centre from above: four playroom blocks in a row on a fenced site"
         },
         {
           "file": "ecd-centres/ecd-centres-gallery-02.webp",
           "width": 1280,
-          "height": 760,
-          "use": "gallery"
+          "height": 800,
+          "use": "gallery",
+          "alt": "Concept render of the medium early childhood centre from above: three playroom blocks in a row on a fenced site"
         },
         {
           "file": "ecd-centres/ecd-centres-gallery-03.webp",
           "width": 1280,
-          "height": 760,
-          "use": "gallery"
+          "height": 800,
+          "use": "gallery",
+          "alt": "Concept render of an early childhood centre: a shaded verandah along the playrooms, with children on the path"
         },
         {
           "file": "ecd-centres/ecd-centres-gallery-04.webp",
           "width": 1280,
-          "height": 760,
-          "use": "gallery"
+          "height": 800,
+          "use": "gallery",
+          "alt": "Concept render of an early childhood centre with a shade tree and rainwater tank, in the version for countries outside South Africa"
+        },
+        {
+          "file": "ecd-centres/ecd-centres-gallery-05.webp",
+          "width": 1280,
+          "height": 800,
+          "use": "gallery",
+          "alt": "Concept render of the small early childhood centre from above: one playroom block with a sandpit on a fenced site"
+        },
+        {
+          "file": "ecd-centres/ecd-centres-gallery-06.webp",
+          "width": 1280,
+          "height": 800,
+          "use": "gallery",
+          "alt": "Concept render of an early childhood centre: the verandah and playroom windows, with children at the sandpit"
         }
       ]
     },
