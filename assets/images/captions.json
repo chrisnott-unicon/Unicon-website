@@ -639,37 +639,50 @@
           "file": "fuel-stations/fuel-stations-gallery-01.webp",
           "width": 1280,
           "height": 720,
-          "use": "gallery"
+          "use": "gallery",
+          "alt": "Concept render of the large fuel station from above: a level canopy over the pumps, a shop and food outlet, and a separate truck canopy"
         },
         {
           "file": "fuel-stations/fuel-stations-gallery-02.webp",
           "width": 1280,
           "height": 720,
-          "use": "gallery"
+          "use": "gallery",
+          "alt": "Concept render of the large fuel station from the road, with a shop and food outlet behind the pumps"
         },
         {
           "file": "fuel-stations/fuel-stations-gallery-03.webp",
           "width": 1280,
           "height": 720,
-          "use": "gallery"
+          "use": "gallery",
+          "alt": "Concept render of the medium fuel station from above: a level canopy over the pumps with a shop behind it"
         },
         {
           "file": "fuel-stations/fuel-stations-gallery-04.webp",
           "width": 1280,
           "height": 720,
-          "use": "gallery"
+          "use": "gallery",
+          "alt": "Concept render of the glass shop front at the medium fuel station, with a pedestrian crossing to the door"
         },
         {
           "file": "fuel-stations/fuel-stations-gallery-05.webp",
           "width": 1280,
           "height": 720,
-          "use": "gallery"
+          "use": "gallery",
+          "alt": "Concept render of the medium fuel station at dusk, with the canopy and shop lit up"
         },
         {
           "file": "fuel-stations/fuel-stations-gallery-06.webp",
           "width": 1280,
           "height": 720,
-          "use": "gallery"
+          "use": "gallery",
+          "alt": "Concept render of the small fuel station from above: a level canopy over the pumps with a shop behind it"
+        },
+        {
+          "file": "fuel-stations/fuel-stations-gallery-07.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery",
+          "alt": "Concept render of the small fuel station from the road"
         }
       ]
     },
