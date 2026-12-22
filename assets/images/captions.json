@@ -859,6 +859,24 @@
           "width": 1280,
           "height": 720,
           "use": "gallery"
+        },
+        {
+          "file": "police-stations/police-stations-gallery-06.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery"
+        },
+        {
+          "file": "police-stations/police-stations-gallery-07.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery"
+        },
+        {
+          "file": "police-stations/police-stations-gallery-08.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery"
         }
       ]
     },
