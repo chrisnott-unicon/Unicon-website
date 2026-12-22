@@ -442,8 +442,8 @@
       "images": [
         {
           "file": "courts-and-offices/courts-and-offices-hero.webp",
-          "width": 1600,
-          "height": 855,
+          "width": 1920,
+          "height": 1080,
           "use": "hero"
         },
         {
@@ -467,26 +467,65 @@
         {
           "file": "courts-and-offices/courts-and-offices-gallery-01.webp",
           "width": 1280,
-          "height": 684,
-          "use": "gallery"
+          "height": 720,
+          "use": "gallery",
+          "alt": "Concept render of the large court and office centre from above: three buildings with green roofs behind a paved parking area"
         },
         {
           "file": "courts-and-offices/courts-and-offices-gallery-02.webp",
           "width": 1280,
-          "height": 684,
-          "use": "gallery"
+          "height": 720,
+          "use": "gallery",
+          "alt": "Concept render of the medium court and office centre from above: two buildings with green roofs behind a paved parking area"
         },
         {
           "file": "courts-and-offices/courts-and-offices-gallery-03.webp",
           "width": 1280,
-          "height": 684,
-          "use": "gallery"
+          "height": 720,
+          "use": "gallery",
+          "alt": "Concept render of the small court and office building from above, with paved parking and shade trees"
         },
         {
           "file": "courts-and-offices/courts-and-offices-gallery-04.webp",
           "width": 1280,
-          "height": 684,
-          "use": "gallery"
+          "height": 720,
+          "use": "gallery",
+          "alt": "Concept render of the inside of a courtroom, with timber benches facing the bench and witness stand"
+        },
+        {
+          "file": "courts-and-offices/courts-and-offices-gallery-05.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery",
+          "alt": "Concept render of the entrance to a court and office building, seen from the parking area"
+        },
+        {
+          "file": "courts-and-offices/courts-and-offices-gallery-06.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery",
+          "alt": "Concept render of the large court and office centre from above, in the version for countries outside South Africa"
+        },
+        {
+          "file": "courts-and-offices/courts-and-offices-gallery-07.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery",
+          "alt": "Concept render of the medium court and office centre from above, in the version for countries outside South Africa"
+        },
+        {
+          "file": "courts-and-offices/courts-and-offices-gallery-08.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery",
+          "alt": "Concept render of the small court and office building from above, in the version for countries outside South Africa"
+        },
+        {
+          "file": "courts-and-offices/courts-and-offices-gallery-09.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery",
+          "alt": "Concept render of a court and office building with timber trusses over the entrance, in the version for countries outside South Africa"
         }
       ]
     },
