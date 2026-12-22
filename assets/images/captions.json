@@ -415,6 +415,75 @@
       ]
     },
     {
+      "slug": "fuel-stations",
+      "family": "community",
+      "name": "Fuel stations",
+      "caption": "Fuel stations: concept render",
+      "alt": "Computer render of the Unicon Africa fuel station",
+      "images": [
+        {
+          "file": "fuel-stations/fuel-stations-hero.webp",
+          "width": 1920,
+          "height": 1080,
+          "use": "hero"
+        },
+        {
+          "file": "fuel-stations/fuel-stations-hero-small.webp",
+          "width": 960,
+          "height": 540,
+          "use": "hero on phones"
+        },
+        {
+          "file": "fuel-stations/fuel-stations-card.webp",
+          "width": 800,
+          "height": 600,
+          "use": "card"
+        },
+        {
+          "file": "fuel-stations/fuel-stations-share.jpg",
+          "width": 1200,
+          "height": 630,
+          "use": "social sharing"
+        },
+        {
+          "file": "fuel-stations/fuel-stations-gallery-01.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery"
+        },
+        {
+          "file": "fuel-stations/fuel-stations-gallery-02.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery"
+        },
+        {
+          "file": "fuel-stations/fuel-stations-gallery-03.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery"
+        },
+        {
+          "file": "fuel-stations/fuel-stations-gallery-04.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery"
+        },
+        {
+          "file": "fuel-stations/fuel-stations-gallery-05.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery"
+        },
+        {
+          "file": "fuel-stations/fuel-stations-gallery-06.webp",
+          "width": 1280,
+          "height": 720,
+          "use": "gallery"
+        }
+      ]
+    },
+    {
       "slug": "hospitality",
       "family": "community",
       "name": "Hospitality",
