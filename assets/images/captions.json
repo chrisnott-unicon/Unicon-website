@@ -1,7 +1,7 @@
 {
   "_comment": [
     "Web images and captions for the packaged building products, by product slug.",
-    "Every image is a computer render of a concept design, not a photograph of finished work, and its caption says so.",
+    "Every image is a computer render or a layout graphic of a concept design, not a photograph of finished work, and its caption says so.",
     "Community slugs match tools/products.json. Disaster relief products are not in that file.",
     "Paths are relative to this folder. Images are replaced here when a design changes."
   ],
@@ -248,55 +248,188 @@
       "family": "community",
       "name": "Community housing",
       "caption": "Community housing: concept render",
-      "alt": "Computer render of the Unicon Africa house",
+      "alt": "Computer render of a Unicon Africa community house",
       "images": [
         {
           "file": "community-housing/community-housing-hero.webp",
           "width": 1920,
           "height": 1080,
-          "use": "hero"
+          "use": "Page banner, desktop",
+          "alt": "Concept render: three-bedroom community house at dusk with the lights on and a bench on the stoep"
         },
         {
-          "file": "community-housing/community-housing-hero-small.webp",
+          "file": "community-housing/community-housing-hero-phone.webp",
           "width": 960,
-          "height": 540,
-          "use": "hero on phones"
+          "height": 1200,
+          "use": "Page banner, phone (4:5)",
+          "alt": "Concept render: three-bedroom community house at dusk with the lights on and a bench on the stoep"
         },
         {
           "file": "community-housing/community-housing-card.webp",
           "width": 800,
           "height": 600,
-          "use": "card"
+          "use": "Product card in the solutions list",
+          "alt": "Concept render: three-bedroom community house with a green steel roof and a covered stoep along the front"
+        },
+        {
+          "file": "community-housing/community-housing-banner-range.webp",
+          "width": 1920,
+          "height": 640,
+          "use": "Wide strip between sections",
+          "alt": "Concept render: the small, medium and large community houses side by side"
+        },
+        {
+          "file": "community-housing/community-housing-h42.webp",
+          "width": 1600,
+          "height": 900,
+          "use": "Gallery and section image",
+          "alt": "Concept render: two-bedroom community house with a rainwater tank beside it"
+        },
+        {
+          "file": "community-housing/community-housing-h42-800.webp",
+          "width": 800,
+          "height": 450,
+          "use": "Same image for phones",
+          "alt": "Concept render: two-bedroom community house with a rainwater tank beside it"
+        },
+        {
+          "file": "community-housing/community-housing-h58.webp",
+          "width": 1600,
+          "height": 900,
+          "use": "Gallery and section image",
+          "alt": "Concept render: three-bedroom community house with a green steel roof and a covered stoep along the front"
+        },
+        {
+          "file": "community-housing/community-housing-h58-800.webp",
+          "width": 800,
+          "height": 450,
+          "use": "Same image for phones",
+          "alt": "Concept render: three-bedroom community house with a green steel roof and a covered stoep along the front"
+        },
+        {
+          "file": "community-housing/community-housing-h80.webp",
+          "width": 1600,
+          "height": 900,
+          "use": "Gallery and section image",
+          "alt": "Concept render: large three-bedroom community house with five stoep bays"
+        },
+        {
+          "file": "community-housing/community-housing-h80-800.webp",
+          "width": 800,
+          "height": 450,
+          "use": "Same image for phones",
+          "alt": "Concept render: large three-bedroom community house with five stoep bays"
+        },
+        {
+          "file": "community-housing/community-housing-food-garden.webp",
+          "width": 1600,
+          "height": 900,
+          "use": "Gallery and section image",
+          "alt": "Concept render: food garden beds behind the large community house"
+        },
+        {
+          "file": "community-housing/community-housing-food-garden-800.webp",
+          "width": 800,
+          "height": 450,
+          "use": "Same image for phones",
+          "alt": "Concept render: food garden beds behind the large community house"
+        },
+        {
+          "file": "community-housing/community-housing-street.webp",
+          "width": 1600,
+          "height": 900,
+          "use": "Gallery and section image",
+          "alt": "Concept render: street in a cluster of ten community houses, with trees and rainwater tanks"
+        },
+        {
+          "file": "community-housing/community-housing-street-800.webp",
+          "width": 800,
+          "height": 450,
+          "use": "Same image for phones",
+          "alt": "Concept render: street in a cluster of ten community houses, with trees and rainwater tanks"
+        },
+        {
+          "file": "community-housing/community-housing-aerial.webp",
+          "width": 1600,
+          "height": 900,
+          "use": "Gallery and section image",
+          "alt": "Concept render: aerial view of ten community houses on either side of one road"
+        },
+        {
+          "file": "community-housing/community-housing-aerial-800.webp",
+          "width": 800,
+          "height": 450,
+          "use": "Same image for phones",
+          "alt": "Concept render: aerial view of ten community houses on either side of one road"
+        },
+        {
+          "file": "community-housing/community-housing-plan-h42.webp",
+          "width": 1600,
+          "height": 1452,
+          "use": "Floor plan",
+          "alt": "Floor plan of the two-bedroom house, 42,6 m², with a bathroom and a living room with kitchen",
+          "caption": "Community housing: concept layout"
+        },
+        {
+          "file": "community-housing/community-housing-plan-h58.webp",
+          "width": 1600,
+          "height": 1083,
+          "use": "Floor plan",
+          "alt": "Floor plan of the three-bedroom house, 58,8 m², with a bathroom, a separate kitchen and a living and dining room",
+          "caption": "Community housing: concept layout"
+        },
+        {
+          "file": "community-housing/community-housing-plan-h80.webp",
+          "width": 1600,
+          "height": 813,
+          "use": "Floor plan",
+          "alt": "Floor plan of the large three-bedroom house, 80,1 m², with an en suite, bathroom, kitchen, dining room, living room and store",
+          "caption": "Community housing: concept layout"
+        },
+        {
+          "file": "community-housing/community-housing-growth.webp",
+          "width": 1600,
+          "height": 534,
+          "use": "Diagram on the page",
+          "alt": "How the house grows: 42,6 m² with two bedrooms, 58,8 m² with a kitchen and third bedroom added, then 80,1 m² with a main bedroom, en suite, dining room and store",
+          "caption": "Community housing: concept layout"
+        },
+        {
+          "file": "community-housing/community-housing-growth-phone.webp",
+          "width": 640,
+          "height": 1376,
+          "use": "Diagram on the page",
+          "alt": "How the house grows from 42,6 m² to 58,8 m² and 80,1 m², stacked for phones",
+          "caption": "Community housing: concept layout"
+        },
+        {
+          "file": "community-housing/community-housing-cluster-layout.webp",
+          "width": 1600,
+          "height": 727,
+          "use": "Diagram on the page",
+          "alt": "Layout of ten stands, five on each side of an access road, with small, medium and large houses",
+          "caption": "Community housing: concept layout"
         },
         {
           "file": "community-housing/community-housing-share.jpg",
           "width": 1200,
           "height": 630,
-          "use": "social sharing"
+          "use": "Link preview (og:image), LinkedIn and Facebook links",
+          "alt": "Community housing by Unicon Africa: a house that grows from two bedrooms to three with an en suite"
         },
         {
-          "file": "community-housing/community-housing-gallery-01.webp",
-          "width": 1280,
-          "height": 720,
-          "use": "gallery"
+          "file": "community-housing/community-housing-square-1080.jpg",
+          "width": 1080,
+          "height": 1080,
+          "use": "LinkedIn, Facebook and Instagram post",
+          "alt": "Community housing by Unicon Africa: a house that grows from two bedrooms to three with an en suite"
         },
         {
-          "file": "community-housing/community-housing-gallery-02.webp",
-          "width": 1280,
-          "height": 720,
-          "use": "gallery"
-        },
-        {
-          "file": "community-housing/community-housing-gallery-03.webp",
-          "width": 1280,
-          "height": 720,
-          "use": "gallery"
-        },
-        {
-          "file": "community-housing/community-housing-gallery-04.webp",
-          "width": 1280,
-          "height": 720,
-          "use": "gallery"
+          "file": "community-housing/community-housing-story-1080x1920.jpg",
+          "width": 1080,
+          "height": 1920,
+          "use": "WhatsApp status and Instagram story",
+          "alt": "Community housing by Unicon Africa: a house that grows from two bedrooms to three with an en suite"
         }
       ]
     },
