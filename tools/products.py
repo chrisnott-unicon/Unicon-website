@@ -4,9 +4,9 @@
 A product that carries a "page" object in tools/products.json also gets a page
 of its own, solutions/<slug>.html, linked from its card on the family page.
 
-Rural Solutions is a range of 52 products in three families - Community,
-Infrastructure and Agri-engineering - that the Unicon Africa design system
-carries as an icon library and a 2027 booklet. None of it has opened yet, so
+Rural Solutions is a range of 64 products in four families - Community,
+Infrastructure, Agri-engineering and Disaster relief. The Unicon Africa design
+system carries the first 52 as an icon library and a 2027 booklet. None of it has opened yet, so
 these pages exist to say what is coming and to be found while it is being
 prepared.
 
@@ -22,6 +22,9 @@ a page like this:
     unicon-black. The grey alone must never be the thing that says it, which
     is why the tag is on every tile and the status is stated in words at the
     top of each page.
+  - Concept renders say "Concept render" under them, and only a photograph of a
+    real site says "A Unicon site". A family with no designs yet keeps its
+    photograph; another family's render never stands in for it.
   - The delivered work these products are built on is real and is already on
     the site. Each family page links to the Build sector and the project
     database rather than restating a track record here.
@@ -94,7 +97,9 @@ BEHIND = {
     "community": ("General Building", "build/general-building.html"),
     "infrastructure": ("Reservoirs & Water Treatment", "build/water-engineering.html"),
     "agri-engineering": ("Agriculture & Agri-Processing", "build/agricultural-engineering.html"),
+    "disaster-relief": ("General Building", "build/general-building.html"),
 }
+WORDS = {2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}
 
 
 def e(x) -> str:
@@ -112,7 +117,8 @@ def load() -> dict:
     for p in doc["products"]:
         if p["family"] not in fams:
             raise SystemExit(f"products: {p['slug']} is in unknown family {p['family']}")
-        if not os.path.exists(os.path.join(ICONS, p["slug"] + ".svg")):
+        # A product the design system has no icon for names the nearest it does have.
+        if not os.path.exists(os.path.join(ICONS, p.get("icon", p["slug"]) + ".svg")):
             raise SystemExit(
                 f"products: {p['slug']} has no icon. Copy it from the design "
                 f"system into assets/icons/rural-solutions/{p['slug']}.svg "
@@ -211,7 +217,7 @@ def product_card(p: dict, pictured: bool = False) -> str:
         more = (f'\n                        <a href="{href}" target="_top" class="mt-3 block text-[10px] font-bold '
                 f'uppercase tracking-widest text-unicon-green hover:text-unicon-black">See {e(p["name"].lower())} '
                 f'<i class="fa-solid fa-arrow-right ml-1"></i></a>')
-    inner = f"""                    {icon(p['slug'], p['state'])}
+    inner = f"""                    {icon(p.get('icon', p['slug']), p['state'])}
                     <div class="min-w-0">
                         <h3 class="text-base font-bold uppercase tracking-tight text-unicon-black">{name}</h3>
                         <p class="mt-1 text-sm font-light leading-relaxed text-unicon-muted">{e(p['covers'])}</p>
@@ -249,8 +255,22 @@ def status_band(doc: dict, what: str) -> str:
     </section>"""
 
 
-def hero(eyebrow: str, h1: str, green: str, lead: str, photo: str,
-         alt: str, meta: str) -> str:
+def family_picture(f: dict, cls: str, sizes: str, eager: bool = False) -> tuple[str, str]:
+    """A family's picture and its caption: a concept render where the family has
+    designs, and otherwise its photograph of a Unicon site."""
+    r = f.get("render")
+    if r:
+        return (picture(r["slug"], r["name"], r["alt"], r["w"], r["h"], cls, r["name"] + "-small", sizes, eager),
+                "Concept render")
+    return (f'<img src="{PHOTOS}/{e(f["photo"])}.webp" alt="{e(f["photo_alt"])}" width="1600" height="900" '
+            f'class="{cls}" loading="{"eager" if eager else "lazy"}" decoding="async">', "A Unicon site")
+
+
+HERO_IMG = "aspect-[16/9] w-full border border-unicon-border object-cover shadow-xl"
+
+
+def hero(eyebrow: str, h1: str, green: str, lead: str, img: str,
+         caption: str, meta: str) -> str:
     return f"""    <header class="relative overflow-hidden border-b border-unicon-border bg-white">
         <div class="bg-pattern absolute inset-0 opacity-60" aria-hidden="true"></div>
         <div class="relative mx-auto grid max-w-[90rem] items-center gap-12 px-6 py-20 sm:px-8 md:py-24 lg:grid-cols-2 lg:gap-16 lg:px-12">
@@ -263,9 +283,8 @@ def hero(eyebrow: str, h1: str, green: str, lead: str, photo: str,
                 <p class="mt-6 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-unicon-subtle">{e(meta)}</p>
             </div>
             <figure class="relative">
-                <img src="{PHOTOS}/{e(photo)}.webp" alt="{e(alt)}" width="1600" height="900"
-                     class="w-full border border-unicon-border object-cover shadow-xl" loading="eager" decoding="async">
-                <figcaption class="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-unicon-subtle">A Unicon site</figcaption>
+                {img}
+                <figcaption class="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-unicon-subtle">{e(caption)}</figcaption>
             </figure>
         </div>
     </header>"""
@@ -278,11 +297,16 @@ def hub_body(doc: dict) -> str:
     for f in doc["families"]:
         n = len(f["products"])
         names = ", ".join(p["name"] for p in f["products"][:4])
+        img, caption = family_picture(
+            f, "aspect-[16/9] w-full object-cover", "(min-width: 768px) 50vw, 100vw")
+        count = f"{n} products" + (f", {f['sizes']}" if f.get("sizes") else "")
         cards.append(f"""            <a href="{BASE}/{OUT}/{f['slug']}.html" target="_top" class="group flex flex-col border border-unicon-border bg-white transition-colors hover:border-unicon-green">
-                <img src="{PHOTOS}/{e(f['photo'])}.webp" alt="{e(f['photo_alt'])}" width="1600" height="1067"
-                     class="h-56 w-full object-cover" loading="lazy" decoding="async">
+                <figure class="border-b border-unicon-border">
+                    {img}
+                    <figcaption class="px-7 pt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-unicon-subtle">{caption}</figcaption>
+                </figure>
                 <div class="flex flex-1 flex-col p-7">
-                    <p class="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-unicon-green">{n} products</p>
+                    <p class="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-unicon-green">{e(count)}</p>
                     <h3 class="mt-3 text-2xl font-extrabold uppercase tracking-tight text-unicon-black group-hover:text-unicon-green">{e(f['name'])}</h3>
                     <p class="mt-3 flex-1 text-sm font-light leading-relaxed text-unicon-muted">{e(f['lead'])}</p>
                     <p class="mt-5 font-mono text-[10px] uppercase leading-relaxed tracking-[0.15em] text-unicon-subtle">{e(names)} and more</p>
@@ -292,33 +316,54 @@ def hub_body(doc: dict) -> str:
                 </div>
             </a>""")
 
-    total = len(doc["products"])
-    return f"""{hero('Rural Solutions', 'Rural Solutions', f'{total} products for rural districts and farms.',
-                     'Off-the-shelf built-environment products, engineered from scratch for rural needs '
+    fam_of = {p["slug"]: p for p in doc["products"]}
+    look = doc["look"]
+    shots = "\n".join(f"""                <li>
+                    <a href="{BASE}/{OUT}/{s if fam_of[s].get('page') else fam_of[s]['family']}.html" target="_top" class="group block border border-unicon-border bg-white transition-colors hover:border-unicon-green">
+                        <img src="{IMAGES}/{s}/{s}-{name}.webp" alt="{e(alt)}" width="960" height="540" class="aspect-[4/3] w-full object-cover sm:aspect-[16/10]" loading="lazy" decoding="async">
+                        <span class="block px-4 py-3 text-xs font-bold uppercase tracking-tight text-unicon-black group-hover:text-unicon-green">{e(label)}</span>
+                    </a>
+                </li>""" for s, name, label, alt in look["items"])
+
+    total, fams = len(doc["products"]), len(doc["families"])
+    lead = next(f for f in doc["families"] if f["slug"] == "disaster-relief")["render"]
+    img, caption = family_picture({"render": {**lead, "name": "hero", "alt": fam_of[lead["slug"]]["picture"]}},
+                                  HERO_IMG, "(min-width: 1024px) 50vw, 100vw", True)
+    return f"""{hero('Rural Solutions', 'Rural Solutions', f'{total} products for districts, farms and relief work.',
+                     'Off-the-shelf built-environment products, being engineered for rural needs '
                      'across South Africa, Lesotho, Namibia, Botswana, Zimbabwe, Zambia and Tanzania. '
-                     'Three families, each product with a defined scope and specification, '
+                     f'{WORDS[fams]} families, each product with a defined scope and specification, '
                      f'opening in {launch}.',
-                     'river-bridge-rural-kzn',
-                     'A concrete bridge over a river in rural KwaZulu-Natal',
-                     f'Opening {launch} · 52 products · 3 families')}
+                     img, caption,
+                     f'Opening {launch} · {total} products · {fams} families')}
 
 {status_band(doc, f'The Rural Solutions range opens in {launch} and is in engineering now.')}
 
     <section class="bg-white py-20 md:py-24" aria-labelledby="families-heading">
         <div class="mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12">
-            <h2 id="families-heading" class="text-3xl font-extrabold uppercase tracking-tight text-unicon-black md:text-4xl">Three families</h2>
+            <h2 id="families-heading" class="text-3xl font-extrabold uppercase tracking-tight text-unicon-black md:text-4xl">{WORDS[fams]} families</h2>
             <p class="mt-4 max-w-3xl text-base font-light leading-relaxed text-unicon-ink-soft">
                 A rural district rarely buys one thing. It buys a building, the water that serves it and the
                 road that reaches it, often in the same year and often from different contractors. The range is
-                grouped the way that work actually arrives.
+                grouped the way that work actually arrives, with a fourth family for the months after a disaster.
             </p>
-            <div class="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <div class="mt-12 grid gap-8 md:grid-cols-2">
 {chr(10).join(cards)}
             </div>
         </div>
     </section>
 
-    <section class="border-y border-unicon-border bg-unicon-slate py-20 md:py-24" aria-labelledby="what-heading">
+    <section class="border-t border-unicon-border bg-unicon-slate py-20 md:py-24" aria-labelledby="look-heading">
+        <div class="mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12">
+            <h2 id="look-heading" class="text-3xl font-extrabold uppercase tracking-tight text-unicon-black md:text-4xl">{e(look['h2'])}</h2>
+            <p class="mt-4 max-w-3xl text-base font-light leading-relaxed text-unicon-ink-soft">{e(look['intro'])}</p>
+            <ul class="mt-10 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+{shots}
+            </ul>
+        </div>
+    </section>
+
+    <section class="border-y border-unicon-border bg-white py-20 md:py-24" aria-labelledby="what-heading">
         <div class="mx-auto grid max-w-[90rem] gap-12 px-6 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-12">
             <div>
                 <h2 id="what-heading" class="text-3xl font-extrabold uppercase tracking-tight text-unicon-black md:text-4xl">What a product will be</h2>
@@ -364,16 +409,22 @@ def family_body(doc: dict, f: dict) -> str:
                 </a>"""
         for o in doc["families"] if o["slug"] != f["slug"])
 
-    return f"""{hero('Rural Solutions', f['title'], f'{n} products.', f['lead'],
-                     f['photo'], f['photo_alt'], f'Opening {launch} · {n} products')}
+    each = f", {f['sizes']}" if f.get("sizes") else ""
+    img, caption = family_picture(f if f["slug"] == "disaster-relief" else {k: v for k, v in f.items() if k != "render"},
+                                  HERO_IMG, "(min-width: 1024px) 50vw, 100vw", True)
 
-{status_band(doc, f'All {n} {f["name"].lower()} products open in {launch}.')}
+    return f"""{hero('Rural Solutions', f['title'], f'{n} products.', f['lead'],
+                     img, caption, f'Opening {launch} · {n} products{each}')}
+
+{status_band(doc, f'All {n} {f["name"].lower()} products open in {launch}.' + (
+        ' Each one is planned in a small, a medium and a large size.' if f.get("sizes") and f["slug"] == "community" else ''
+        ) + (' The designs are samples, and engineers and other professionals still have to confirm them for each site.' if f["slug"] == "disaster-relief" else ''))}
 
     <section class="bg-white py-20 md:py-24" aria-labelledby="range-heading">
         <div class="mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12">
             <div class="flex flex-wrap items-end justify-between gap-6">
                 <h2 id="range-heading" class="text-3xl font-extrabold uppercase tracking-tight text-unicon-black md:text-4xl">The {e(f['name'].lower())} range</h2>
-                <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-unicon-subtle">{n} products · every one opening {launch}</p>
+                <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-unicon-subtle">{n} products{each} · opening {launch}</p>
             </div>
             <ul class="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
 {cards}
@@ -405,7 +456,7 @@ def family_body(doc: dict, f: dict) -> str:
     <section class="bg-white py-20 md:py-24" aria-labelledby="other-heading">
         <div class="mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12">
             <h2 id="other-heading" class="text-3xl font-extrabold uppercase tracking-tight text-unicon-black md:text-4xl">The other families</h2>
-            <div class="mt-10 grid gap-8 md:grid-cols-2">
+            <div class="mt-10 grid gap-8 md:grid-cols-3">
 {others}
             </div>
             <a href="{BASE}/{HUB}" target="_top" class="mt-10 inline-block font-mono text-[10px] font-bold uppercase tracking-widest text-unicon-black hover:text-unicon-green">
@@ -442,9 +493,11 @@ def product_body(doc: dict, p: dict) -> str:
                 </div>""" for v, k in g["facts"])
     why = "\n".join(f'                <p class="text-base font-light leading-relaxed text-unicon-ink-soft">{e(t)}</p>'
                     for t in g["why"]["text"])
+    planned = any(b.get("plan") for b in g["blocks"]["items"])
+    block_grid = "lg:grid-cols-2" if planned else "md:grid-cols-2" + (" lg:grid-cols-3" if len(g["blocks"]["items"]) % 3 == 0 else "")
     blocks = "\n".join(f"""                <article class="flex flex-col border border-unicon-border bg-white p-6 sm:p-8">
-                    <img src="{IMAGES}/{slug}/{slug}-{b['plan']}.svg" alt="{e(b['alt'])}" width="{b['w']}" height="{b['h']}" class="h-auto w-full lg:h-72 lg:object-contain" loading="lazy" decoding="async">
-                    <p class="mt-8 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-unicon-green">{e(b['size'])}</p>
+""" + (f"""                    <img src="{IMAGES}/{slug}/{slug}-{b['plan']}.svg" alt="{e(b['alt'])}" width="{b['w']}" height="{b['h']}" class="mb-8 h-auto w-full lg:h-72 lg:object-contain" loading="lazy" decoding="async">
+""" if b.get("plan") else "") + f"""                    <p class="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-unicon-green">{e(b['size'])}</p>
                     <h3 class="mt-3 text-xl font-bold uppercase tracking-tight text-unicon-black">{e(b['name'])}</h3>
                     <p class="mt-3 text-sm font-light leading-relaxed text-unicon-muted">{e(b['text'])}</p>
                 </article>""" for b in g["blocks"]["items"])
@@ -454,9 +507,12 @@ def product_body(doc: dict, p: dict) -> str:
 """ + "\n".join(f"""                        <li class="flex gap-3 text-sm font-light leading-relaxed text-unicon-ink-soft"><i class="fa-solid fa-check mt-1 text-[11px] text-unicon-green" aria-hidden="true"></i><span>{e(x)}</span></li>""" for x in items) + """
                     </ul>
                 </div>""" for h, items in g["spec"]["cols"])
-    z = g["sizes"]
-    sizes = "\n".join(f"""                <article class="flex flex-col border border-unicon-border bg-white">
-                    {picture(slug, f"size-{c.lower()}", z['alts'][i], 960, 640, "h-auto w-full object-cover")}
+    tables = g["sizes"] if isinstance(g["sizes"], list) else [g["sizes"]]
+
+    def size_cards(z: dict) -> str:
+        pics = z.get("pics") or [f"size-{c.lower()}" for c in z["cols"]]
+        return "\n".join(f"""                <article class="flex flex-col border border-unicon-border bg-white">
+                    {picture(slug, pics[i], z['alts'][i], 960, 640, "h-auto w-full object-cover")}
                     <div class="flex-1 p-6 sm:p-7">
                         <h3 class="text-xl font-bold uppercase tracking-tight text-unicon-black">{e(c)}</h3>
                         <dl class="mt-4 divide-y divide-unicon-border">
@@ -464,6 +520,16 @@ def product_body(doc: dict, p: dict) -> str:
                         </dl>
                     </div>
                 </article>""" for i, c in enumerate(z["cols"]))
+
+    sizes = "\n\n".join(f"""    <section class="border-{'y' if i == 0 else 'b'} border-unicon-border bg-unicon-slate py-16 md:py-20" aria-labelledby="sizes-heading{i or ''}">
+        <div class="{WRAP}">
+            <h2 id="sizes-heading{i or ''}" class="{H2}">{e(z['h2'])}</h2>
+            <p class="mt-4 max-w-3xl text-base font-light leading-relaxed text-unicon-ink-soft">{e(z['intro'])}</p>
+            <div class="mt-10 grid gap-8 lg:grid-cols-3">
+{size_cards(z)}
+            </div>
+        </div>
+    </section>""" for i, z in enumerate(tables))
     fits = "\n".join(f"""                <div class="border-t-2 border-unicon-green pt-5">
                     <h3 class="text-base font-bold uppercase tracking-tight text-unicon-black">{e(h)}</h3>
                     <p class="mt-2 text-sm font-light leading-relaxed text-unicon-muted">{e(t)}</p>
@@ -479,7 +545,16 @@ def product_body(doc: dict, p: dict) -> str:
                     <summary class="flex cursor-pointer list-none items-start justify-between gap-6 text-base font-bold text-unicon-black hover:text-unicon-green">{e(q)}<i class="fa-solid fa-plus mt-1 text-xs text-unicon-green transition-transform group-open:rotate-45" aria-hidden="true"></i></summary>
                     <p class="mt-3 max-w-3xl text-sm font-light leading-relaxed text-unicon-ink-soft">{e(a)}</p>
                 </details>""" for q, a in g["faq"])
+    gallery = f"""            <div class="mt-14 grid gap-6 md:grid-cols-{len(g['gallery'])}">
+{shots}
+            </div>
+            <p class="{NOTE}">Concept renders</p>
+""" if g["gallery"] else ""
     soon = p["state"] == "coming-soon"
+    nowrap = "" if g.get("brochure") else " sm:whitespace-nowrap"
+    second = (f'<a href="{IMAGES}/{slug}/{g["brochure"]}"' if g.get("brochure") else f'<a href="{mail}"')
+    second_text = "Download the brochure" if g.get("brochure") else "Email us"
+    behind_text, behind = g.get("behind", ["Buildings we have completed", "build/general-building.html"])
 
     return f"""    <header class="border-b border-unicon-border bg-white">
         <div class="{WRAP} grid items-center gap-10 py-12 md:py-16 lg:grid-cols-[5fr_7fr] lg:gap-14">
@@ -488,8 +563,8 @@ def product_body(doc: dict, p: dict) -> str:
                 <h1 class="mt-5 text-4xl font-black uppercase leading-[0.95] tracking-tighter text-unicon-black sm:text-5xl xl:text-6xl">{e(g['h1'])}<br><span class="text-unicon-green">{e(g['green'])}</span></h1>
                 <p class="mt-7 max-w-xl text-lg font-light leading-relaxed text-unicon-ink-soft">{e(g['lead'])}</p>
                 <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-                    <a href="{BASE}/contact.html?about=building" target="_top" class="bg-unicon-green px-7 py-4 text-center text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-unicon-black">Enquire about {e(p['name'].lower())}</a>
-                    <a href="{IMAGES}/{slug}/{g['brochure']}" class="border border-unicon-black px-7 py-4 text-center text-xs font-bold uppercase tracking-widest text-unicon-black transition-colors hover:bg-unicon-black hover:text-white">Download the brochure</a>
+                    <a href="{BASE}/contact.html?about={g.get('enquiry', 'building')}" target="_top" class="bg-unicon-green px-7 py-4 text-center text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-unicon-black">Enquire about {e(p['name'].lower())}</a>
+                    {second} class="border border-unicon-black px-7 py-4{nowrap} text-center text-xs font-bold uppercase tracking-widest text-unicon-black transition-colors hover:bg-unicon-black hover:text-white">{second_text}</a>
                 </div>
             </div>
             <figure>
@@ -499,7 +574,7 @@ def product_body(doc: dict, p: dict) -> str:
         </div>
     </header>
 
-{status_band(doc, f'{p["name"]} opens in {launch} as part of the Rural Solutions range.') if soon else ''}
+{status_band(doc, g.get("status") or f'{p["name"]} opens in {launch} as part of the Rural Solutions range.') if soon else ''}
 
     <section class="bg-white py-16 md:py-20" aria-labelledby="why-heading">
         <div class="{WRAP}">
@@ -519,7 +594,7 @@ def product_body(doc: dict, p: dict) -> str:
         <div class="{WRAP}">
             <h2 id="blocks-heading" class="{H2}">{e(g['blocks']['h2'])}</h2>
             <p class="mt-4 max-w-3xl text-base font-light leading-relaxed text-unicon-ink-soft">{e(g['blocks']['intro'])}</p>
-            <div class="mt-10 grid gap-8 lg:grid-cols-2">
+            <div class="mt-10 grid gap-8 {block_grid}">
 {blocks}
             </div>
         </div>
@@ -531,22 +606,10 @@ def product_body(doc: dict, p: dict) -> str:
             <div class="mt-10 grid gap-10 md:grid-cols-3">
 {spec}
             </div>
-            <div class="mt-14 grid gap-6 md:grid-cols-3">
-{shots}
-            </div>
-            <p class="{NOTE}">Concept renders</p>
-        </div>
+{gallery}        </div>
     </section>
 
-    <section class="border-y border-unicon-border bg-unicon-slate py-16 md:py-20" aria-labelledby="sizes-heading">
-        <div class="{WRAP}">
-            <h2 id="sizes-heading" class="{H2}">{e(z['h2'])}</h2>
-            <p class="mt-4 max-w-3xl text-base font-light leading-relaxed text-unicon-ink-soft">{e(z['intro'])}</p>
-            <div class="mt-10 grid gap-8 lg:grid-cols-3">
 {sizes}
-            </div>
-        </div>
-    </section>
 
     <section class="bg-white py-16 md:py-20" aria-labelledby="fits-heading">
         <div class="{WRAP}">
@@ -575,7 +638,7 @@ def product_body(doc: dict, p: dict) -> str:
             </div>
             <div class="mt-10 flex flex-wrap gap-x-8 gap-y-4">
                 <a href="{mail}" class="link-underline text-sm font-bold uppercase tracking-tight text-unicon-black hover:text-unicon-green">Email us about {e(p['name'].lower())}</a>
-                <a href="{BASE}/build/general-building.html" target="_top" class="link-underline text-sm font-bold uppercase tracking-tight text-unicon-black hover:text-unicon-green">Buildings we have completed</a>
+                <a href="{BASE}/{behind}" target="_top" class="link-underline text-sm font-bold uppercase tracking-tight text-unicon-black hover:text-unicon-green">{e(behind_text)}</a>
                 <a href="{BASE}/{OUT}/{fam['slug']}.html" target="_top" class="link-underline text-sm font-bold uppercase tracking-tight text-unicon-black hover:text-unicon-green">The {e(fam['name'].lower())} range</a>
             </div>
         </div>
@@ -616,11 +679,11 @@ def targets(doc: dict) -> list[tuple[str, dict, str]]:
     launch, total = doc["launch"], len(doc["products"])
     out = [(HUB, {
         "title": "Rural Solutions for districts and farms | Unicon Africa",
-        "description": (f"Off-the-shelf construction products for rural needs across Africa. "
-                        f"{total} in three families: community buildings, infrastructure, "
-                        f"agri-engineering. Opening {launch}."),
+        "description": (f"Off-the-shelf construction products for Africa. "
+                        f"{total} in {WORDS[len(doc['families'])].lower()} families: community, infrastructure, "
+                        f"agri-engineering, disaster relief. Opening {launch}."),
         "url": f"{BASE}/{HUB}",
-        "ogimg": f"{BASE}{PHOTOS}/og/river-bridge-rural-kzn.jpg",
+        "ogimg": f"{BASE}{IMAGES}/crossing-package/crossing-package-share.jpg",
         "wa": "Hi Unicon, I would like to know more about Rural Solutions.",
     }, hub_body(doc))]
     for f in doc["families"]:
@@ -628,14 +691,14 @@ def targets(doc: dict) -> list[tuple[str, dict, str]]:
             "title": f"{f['title']} | Rural Solutions | Unicon Africa",
             "description": f["meta"],
             "url": f"{BASE}/{OUT}/{f['slug']}.html",
-            "ogimg": f"{BASE}{PHOTOS}/og/{f['photo']}.jpg",
+            "ogimg": f"{BASE}{IMAGES}/{f['share']}" if f.get("share") else f"{BASE}{PHOTOS}/og/{f['photo']}.jpg",
             "wa": f"Hi Unicon, I would like to know more about Rural Solutions {f['name']}.",
         }, family_body(doc, f)))
     for p in doc["products"]:
         g = p.get("page")
         if not g:
             continue
-        need = [f"{p['slug']}-hero.webp", f"{p['slug']}-share.jpg", g["brochure"]]
+        need = [f"{p['slug']}-hero.webp", f"{p['slug']}-share.jpg"] + ([g["brochure"]] if g.get("brochure") else [])
         for n in need:
             if not os.path.exists(os.path.join(ROOT, IMAGES.lstrip("/"), p["slug"], n)):
                 raise SystemExit(f"products: {p['slug']} has a page but no {n} in {IMAGES}/{p['slug']}")

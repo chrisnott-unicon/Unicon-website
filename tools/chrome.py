@@ -106,6 +106,7 @@ MENU = [
         ("Community", "solutions/community.html"),
         ("Infrastructure", "solutions/infrastructure.html"),
         ("Agri-engineering", "solutions/agri-engineering.html"),
+        ("Disaster relief", "solutions/disaster-relief.html"),
     ]),
     ("Projects", "projects.html", [
         ("All Projects", "projects.html"),
@@ -694,8 +695,10 @@ SECTOR_KEYS = {
 PROJECT_PAGES = json.load(open(os.path.join(ROOT, "tools", "project_pages.json"), encoding="utf-8"))
 # Rural Solutions products with a page of their own.
 PRODUCT_PAGES = {
-    p["slug"]: ({"community": "building", "infrastructure": "civil", "agri-engineering": "agri"}[p["family"]],
-                p["name"].lower())
+    p["slug"]: (p["page"].get("enquiry") or
+                {"community": "building", "infrastructure": "civil", "agri-engineering": "agri",
+                 "disaster-relief": "building"}[p["family"]],
+                p["page"].get("noun") or p["name"].lower())
     for p in json.load(open(os.path.join(ROOT, "tools", "products.json"), encoding="utf-8"))["products"]
     if p.get("page")}
 

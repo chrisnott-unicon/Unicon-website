@@ -42,7 +42,7 @@ EMAIL = company.EMAIL
 FORMSPREE = "https://formspree.io/f/xpqoanel"
 PRIVACY = "legal/privacy-policy.html"
 
-BLOCKS = ("HERO_DESKTOP", "STATS", "CLIENTS", "SECTORS",
+BLOCKS = ("HERO_DESKTOP", "STATS", "CLIENTS", "SECTORS", "SOLUTIONS",
           "FLAGSHIP", "INSIGHTS", "FORM")
 
 
@@ -105,6 +105,47 @@ def render_sectors(d: dict) -> str:
     return f"""
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">{cards}
             </div>"""
+
+
+def render_solutions(d: dict) -> str:
+    """The Rural Solutions band: one tile per product family. The families,
+    their pictures and every count come from tools/products.json, so this block
+    cannot disagree with the overview page it links to."""
+    import products
+    doc = products.load()
+    tiles = []
+    for f in doc["families"]:
+        pic, caption = products.family_picture(
+            {**f, "render": {**f["render"], "name": f["render"]["name"]}} if f.get("render") else f,
+            "aspect-[16/10] w-full object-cover", "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw")
+        tiles.append(f"""
+                <a href="{BASE}/solutions/{f['slug']}.html" target="_top" class="group flex flex-col border border-unicon-border bg-white shadow-sm transition-colors hover:border-unicon-green">
+                    <figure class="border-b border-unicon-border">
+                        {pic}
+                        <figcaption class="px-5 pt-3 font-mono text-[10px] uppercase tracking-widest text-unicon-subtle">{caption}</figcaption>
+                    </figure>
+                    <div class="flex flex-1 flex-col p-5">
+                        <p class="font-mono text-[10px] uppercase tracking-widest text-unicon-green">{len(f['products'])} products</p>
+                        <h3 class="mt-2 text-lg font-bold uppercase tracking-tight text-unicon-black group-hover:text-unicon-green">{e(f['name'])}</h3>
+                    </div>
+                </a>""")
+    return f"""
+    <section class="border-b border-unicon-border bg-unicon-slate py-20 md:py-24" aria-labelledby="solutions-heading">
+        <div class="mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12">
+            <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+                <div class="max-w-3xl">
+                    <p class="mb-3 text-[10px] font-bold uppercase tracking-widest text-unicon-green md:text-xs">Rural Solutions &middot; Available from {doc['launch']}</p>
+                    <h2 id="solutions-heading" class="text-3xl font-extrabold uppercase tracking-tight md:text-5xl">{len(doc['products'])} Products <span class="text-unicon-green">For {doc['launch']}.</span></h2>
+                    <p class="mt-5 text-base font-light leading-relaxed text-gray-600 md:text-lg">
+                        Clinics, schools, water points, river crossings and more, each with a set scope, so that a project starts from a design and not from a blank page. Disaster relief is the newest family in the range.
+                    </p>
+                </div>
+                <a href="{BASE}/solutions.html" target="_top" class="shrink-0 self-start rounded-sm bg-unicon-green px-8 py-4 text-center text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-unicon-black lg:self-auto">See the range</a>
+            </div>
+            <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">{"".join(tiles)}
+            </div>
+        </div>
+    </section>"""
 
 
 def render_stats(d: dict) -> str:
@@ -424,6 +465,7 @@ def render_form(d: dict) -> str:
 
 RENDERERS = {"HERO_DESKTOP": render_hero_desktop,
              "STATS": render_stats, "CLIENTS": render_clients, "SECTORS": render_sectors,
+             "SOLUTIONS": render_solutions,
              "FLAGSHIP": render_flagship, "INSIGHTS": render_insights,
              "FORM": render_form}
 
