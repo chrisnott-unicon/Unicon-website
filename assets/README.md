@@ -11,7 +11,7 @@ to re-import rather than to edit in place.
 | `fonts/` | URW Gothic and IBM Plex Mono, subset to woff2, with the originals in `fonts/src/` and a licence beside each | see `tools/FONTS.md` |
 | `maps/` | six treatments of Africa and one of the SADC region | design system, Maps |
 | `countries/` | flag, filled outline and drafted outline for each of seven countries | design system, Countries |
-| `icons/rural-solutions/` | 52 product icons | design system, Icons |
+| `icons/rural-solutions/` | 52 product icons. The disaster relief products borrow the nearest of these until they have their own | design system, Icons |
 | `photos/rural-solutions/` | four booklet photographs | the Rural Solutions booklet |
 | `images/` | concept renders of the packaged products, one folder per product slug. The `-card.webp` shows on the family page | the product design files |
 

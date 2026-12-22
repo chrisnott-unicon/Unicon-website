@@ -1,16 +1,20 @@
 {
   "_comment": [
-    "The Rural Solutions product range, 52 products in three families.",
-    "Imported from the Unicon Africa design system's Icons card (13 Dec 2026);",
-    "slug, family, name and covers are its words, and tools/products.py fails",
-    "if a product here has no icon copied into assets/icons/rural-solutions.",
+    "The Rural Solutions product range, 64 products in four families.",
+    "The first 52 were imported from the Unicon Africa design system's Icons card",
+    "(13 Dec 2026); their slug, family, name and covers are its words. The twelve",
+    "disaster relief products were added on 22 Dec 2026 and have no icon of their",
+    "own in the design system, so 'icon' names the nearest one it does have.",
+    "tools/products.py fails if a product has no icon in assets/icons/rural-solutions.",
     "state is 'coming-soon' on every product. Nothing here has been delivered",
     "as a packaged product, so no page may say or imply that it has. When one",
     "opens, change its state to 'standard' and give it a page of its own.",
     "A product with a 'page' object gets a page of its own at solutions/<slug>.html,",
     "coming soon or not; its images live in assets/images/<slug>.",
     "picture is the alt text of assets/images/<slug>/<slug>-card.webp, a concept",
-    "render shown on the family page. Leave it out and the card says one will follow."
+    "render shown on the family page. Leave it out and the card says one will follow.",
+    "A family's 'render' is the concept render it shows on the overview and the home",
+    "page; without one it shows its site photo. 'look' is the strip on the overview."
   ],
   "launch": "2027",
   "families": [
@@ -21,7 +25,15 @@
       "lead": "The buildings a district is judged by: clinics and hospitals, schools and colleges, halls, housing, stations and the trading space around them.",
       "photo": "commercial-frame-steel-roof",
       "photo_alt": "A steel roof structure going up over a commercial frame on a Unicon site",
-      "meta": "The Rural Solutions community range: 15 products covering clinics, hospitals, schools, halls, housing and the trading space around them. Opening 2027."
+      "meta": "The Rural Solutions community range: 15 products, each in three sizes, from clinics, schools and halls to housing and shops. Opening 2027.",
+      "sizes": "each in three sizes",
+      "render": {
+        "slug": "retail-centres",
+        "name": "hero",
+        "alt": "Concept render of a retail centre: a covered walkway along the shopfronts, with shade trees beside the parking",
+        "w": 1920,
+        "h": 1080
+      }
     },
     {
       "slug": "infrastructure",
@@ -40,6 +52,22 @@
       "photo": "centre-pivot-irrigation",
       "photo_alt": "A centre pivot irrigating a field",
       "meta": "The Rural Solutions agri-engineering range: 18 products covering dairy, livestock, processing, cold chain, storage and sheds. Opening 2027."
+    },
+    {
+      "slug": "disaster-relief",
+      "name": "Disaster relief",
+      "title": "Disaster relief",
+      "lead": "Buildings, water points and river crossings for the months after a flood, a storm or a fire, planned to stay in use for years.",
+      "render": {
+        "slug": "crossing-package",
+        "name": "footbridge",
+        "alt": "Concept render of a three-span footbridge over a river, with people walking across",
+        "w": 1920,
+        "h": 1080
+      },
+      "share": "crossing-package/crossing-package-share.jpg",
+      "sizes": "each in three sizes",
+      "meta": "The disaster relief range: 12 products, each in three sizes, from homes and clinics to water points and river crossings. Opening 2027."
     }
   ],
   "products": [
@@ -655,6 +683,2715 @@
       "name": "Workshops & stores",
       "covers": "Workshops, stores, fuel bays",
       "state": "coming-soon"
+    },
+    {
+      "slug": "core-house",
+      "family": "disaster-relief",
+      "name": "Core houses",
+      "covers": "A permanent first room and bathroom that grows into a house",
+      "state": "coming-soon",
+      "icon": "community-housing",
+      "picture": "Concept render from above of a core house: a small block house with a dark steel roof, a covered stoep and a green water tank",
+      "page": {
+        "title": "Core houses for disaster relief | Unicon Africa",
+        "meta": "A permanent room, kitchen and bathroom for families who have lost a home. Three sizes from 18 to 30 m², each growing into a 42,6 m² house on the same plot.",
+        "status": "The core house is part of the disaster relief range, which opens in 2027. The sample designs are drawn, and engineers still have to confirm them for each site.",
+        "h1": "Core house",
+        "green": "The first room of a family home.",
+        "lead": "A permanent room, kitchen and bathroom for a family that has lost its home. It is built in block with a steel roof, and set out to grow into a 42,6 m² house on the same plot.",
+        "alt": "Concept render from above of the 24 m² core house: a plastered block house with a dark steel roof, a covered stoep and a green rainwater tank",
+        "wa": "Hi Unicon, I would like to know more about the core house.",
+        "subject": "Core house enquiry",
+        "facts": [
+          [
+            "18, 24 or 30 m²",
+            "house sizes"
+          ],
+          [
+            "3, 4 or 6",
+            "people housed"
+          ],
+          [
+            "450 mm",
+            "floor above the ground"
+          ],
+          [
+            "42,6 m²",
+            "house size once extended"
+          ]
+        ],
+        "why": {
+          "h2": "Build once, not twice",
+          "text": [
+            "A temporary unit takes money, land and labour, and it comes down when the permanent house arrives. The core house is the first part of the permanent house.",
+            "The family moves into a real room with its own kitchen, bathroom and stoep. When there is money for more, bedrooms are added to one side and nothing already built is wasted."
+          ]
+        },
+        "blocks": {
+          "h2": "Start small, then extend",
+          "intro": "Every core house is placed on its plot with room to build on one side. The end wall stays as the wall between the rooms, and door openings are cut into it.",
+          "items": [
+            {
+              "name": "As first built",
+              "size": "24 m² · one room and a bathroom",
+              "text": "One room for living, sleeping and cooking, a bathroom next to the kitchen, and a covered stoep across the front."
+            },
+            {
+              "name": "Extended",
+              "size": "42,6 m² · two bedrooms added",
+              "text": "The same house with two bedrooms added against the end wall. The stoep and the roof carry on in the same line."
+            }
+          ]
+        },
+        "spec": {
+          "h2": "What is included",
+          "cols": [
+            [
+              "In the house",
+              [
+                "One room for living, sleeping and cooking",
+                "A kitchen worktop with a sink",
+                "A bathroom with a level-entry shower, basin and toilet",
+                "An insulated ceiling, 2,6 m high",
+                "Burglar bars, and a security gate at the front door"
+              ]
+            ],
+            [
+              "Around the house",
+              [
+                "A covered stoep across the full front",
+                "A 5 000 litre rainwater tank, filled from the gutters",
+                "A concrete apron at the sides and back",
+                "Water and drain pipes for up to 10 m from the house",
+                "Space to extend on one side"
+              ]
+            ],
+            [
+              "How it is built",
+              [
+                "Concrete block walls, plastered and painted",
+                "Concrete strip footings and a raised concrete floor",
+                "Steel roof sheeting on timber trusses made on site",
+                "Lintels cast on site over every opening",
+                "Common materials, with local alternatives named on the drawings"
+              ]
+            ]
+          ]
+        },
+        "sizes": {
+          "h2": "Three sizes",
+          "intro": "All three share one cross-section, one roof truss and the same doors, so a site team learns the house once and repeats it.",
+          "cols": [
+            "Small",
+            "Medium",
+            "Large"
+          ],
+          "rows": [
+            [
+              "House area",
+              "17,9 m²",
+              "24,1 m²",
+              "30,2 m²"
+            ],
+            [
+              "Size over the walls",
+              "3,2 x 5,6 m",
+              "4,3 x 5,6 m",
+              "5,4 x 5,6 m"
+            ],
+            [
+              "Living room and kitchen",
+              "11,2 m²",
+              "17,1 m²",
+              "22,9 m²"
+            ],
+            [
+              "Bathroom",
+              "4,0 m²",
+              "4,0 m²",
+              "4,0 m²"
+            ],
+            [
+              "Covered stoep",
+              "3,8 m²",
+              "5,2 m²",
+              "6,5 m²"
+            ],
+            [
+              "People housed",
+              "3",
+              "4",
+              "6"
+            ],
+            [
+              "Bedrooms added later",
+              "2",
+              "2",
+              "1"
+            ]
+          ],
+          "alts": [
+            "Concept render from above of the 18 m² core house",
+            "Concept render from above of the 24 m² core house",
+            "Concept render from above of the 30 m² core house"
+          ]
+        },
+        "fits": {
+          "h2": "Who it is for",
+          "items": [
+            [
+              "Relief agencies and NGOs",
+              "A permanent house to build in place of a temporary unit."
+            ],
+            [
+              "Government and municipalities",
+              "Replacement housing after floods, fires and storms."
+            ],
+            [
+              "Donors and CSI programmes",
+              "One defined house to fund, by the unit or by the batch."
+            ],
+            [
+              "Farms and employers",
+              "Homes for workers who have lost theirs, on the same farm or site."
+            ],
+            [
+              "Community and faith groups",
+              "A first house that a family can add to as money allows."
+            ],
+            [
+              "Families rebuilding",
+              "A small, permanent house on a plot with water and a drain or septic system."
+            ]
+          ]
+        },
+        "gallery": [
+          [
+            "range",
+            "Concept render of the three core houses side by side"
+          ],
+          [
+            "extended",
+            "Concept render of the 24 m² core house extended to 42,6 m² with two bedrooms"
+          ],
+          [
+            "street",
+            "Concept render of core houses on their own plots along a gravel road"
+          ]
+        ],
+        "countries": {
+          "h2": "Planned for seven countries",
+          "text": "The range covers Southern and East Africa. Each project is designed for its own soil, wind, flood level and local authority. The sample design is for inland wind, so a cyclone coast needs its own structural design."
+        },
+        "faq": [
+          [
+            "Is this a temporary house?",
+            "No. It is a block house on concrete foundations, and it becomes part of the full house when it is extended."
+          ],
+          [
+            "How is it extended?",
+            "The new rooms are built against the end wall, on the side that was kept open. Door openings are cut into that wall, the roof and stoep are carried on, and no other wall is taken down."
+          ],
+          [
+            "What does the plot need?",
+            "A water supply, and a sewer or a septic system for the bathroom. Where there is no sewer, a septic tank and soakaway can be added to the project."
+          ],
+          [
+            "Can it be built where there are floods or strong winds?",
+            "The floor is 450 mm above the ground and the standard design is for inland wind. We set the floor level, foundations and roof fixings for each site. A cyclone coast needs its own structural design."
+          ],
+          [
+            "How many can be ordered?",
+            "One house, or batches of 10, 50 or 250. Houses built together in one place share the site team and its costs."
+          ],
+          [
+            "Is the design final?",
+            "No. These are sample designs. A registered engineer confirms the structure for your site and your country before anything is built."
+          ],
+          [
+            "How is a project priced?",
+            "We price each project for its country and its site. Tell us where it is, how many houses you need and which services are on the plots."
+          ]
+        ],
+        "noun": "core house"
+      }
+    },
+    {
+      "slug": "relief-settlement",
+      "family": "disaster-relief",
+      "name": "Relief settlements",
+      "covers": "Serviced sites for 250 to 5 000 people",
+      "state": "coming-soon",
+      "icon": "hardstands-and-yards",
+      "picture": "Concept render of a relief settlement ablution block: grey block walls, a sloping roof, a ramp and a green water tank",
+      "page": {
+        "noun": "relief settlement",
+        "title": "Relief settlements for displaced families | Unicon Africa",
+        "meta": "A serviced site for families who have lost their homes: platforms, roads, toilets, washing, water points and lights for 250, 1 250 or 5 000 people.",
+        "status": "The relief settlement is part of the disaster relief range, which opens in 2027. The sample designs are drawn, and engineers still have to confirm them for each site.",
+        "h1": "Relief settlements",
+        "green": "A place that works.",
+        "lead": "A serviced site for families who have lost their homes: a dry platform for each family, roads a truck can use, toilets and washing nearby, water taps and light at night.",
+        "alt": "Concept render of the ablution block in a relief settlement: grey block walls, a sloping roof, a ramp and a green water tank",
+        "wa": "Hi Unicon, I would like to know more about relief settlements.",
+        "subject": "Relief settlement enquiry",
+        "facts": [
+          [
+            "250 to 5 000",
+            "people"
+          ],
+          [
+            "50",
+            "family platforms in a neighbourhood"
+          ],
+          [
+            "1 for 18",
+            "people to a toilet"
+          ],
+          [
+            "4",
+            "water taps in every neighbourhood"
+          ]
+        ],
+        "why": {
+          "h2": "After shelter comes the site",
+          "text": [
+            "A family that has lost its home needs more than a roof. It needs dry ground, a toilet within reach, clean water, a road for the truck and light after dark.",
+            "The settlement is planned as one neighbourhood of 250 people that repeats. A project can start with one and grow in the same pattern, with the drains and the roads already lined up."
+          ]
+        },
+        "blocks": {
+          "h2": "A kit of six parts",
+          "intro": "Every size is made from the same parts, set out again for each site.",
+          "items": [
+            {
+              "name": "Family platform",
+              "size": "8,0 x 7,0 m on a 9,25 x 13,0 m plot",
+              "text": "A raised gravel platform for a family's shelter, on a plot of its own."
+            },
+            {
+              "name": "Ablution block",
+              "size": "One for every 125 people",
+              "text": "Seven ventilated pit toilets, one of them accessible, with a urinal, bathing cubicles and hand-washing. It needs no flush water."
+            },
+            {
+              "name": "Water yard",
+              "size": "One for every 250 people",
+              "text": "A 5 000 litre tank on a block stand and four taps on a drained slab."
+            },
+            {
+              "name": "Refuse yard",
+              "size": "4,0 x 3,0 m",
+              "text": "A walled yard for bins and collection, open to the lane."
+            },
+            {
+              "name": "Site office",
+              "size": "Two or four rooms",
+              "text": "An office and a store, with rooms for registration, first aid and a guard in the larger one."
+            },
+            {
+              "name": "Roads, drains and lights",
+              "size": "5,0 m roads and 3,0 m lanes",
+              "text": "Gravel roads, open drains with pipe culverts at the crossings, and solar area lights."
+            }
+          ]
+        },
+        "spec": {
+          "h2": "What is included",
+          "cols": [
+            [
+              "In the settlement",
+              [
+                "Family platforms and plots",
+                "Ablution blocks and hand-washing",
+                "Water yards with taps",
+                "Refuse yards and a site office",
+                "Solar area lights"
+              ]
+            ],
+            [
+              "Chosen for each site",
+              [
+                "Houses or shelters for the platforms",
+                "The water source: a borehole, a main or a tanker",
+                "A school, a clinic or a store on the ground kept open for them",
+                "Pit emptying, refuse removal and site management"
+              ]
+            ],
+            [
+              "How it is built",
+              [
+                "Concrete block walls",
+                "Concrete mixed on site",
+                "Galvanised steel sheeting on sawn timber",
+                "Steel doors welded locally",
+                "Gravel from a local pit"
+              ]
+            ]
+          ]
+        },
+        "sizes": {
+          "h2": "Three sizes",
+          "intro": "The size follows the number of people. The houses in these pictures show scale and are not part of the product.",
+          "cols": [
+            "Small",
+            "Medium",
+            "Large"
+          ],
+          "rows": [
+            [
+              "People",
+              "250",
+              "1 250",
+              "5 000"
+            ],
+            [
+              "Family platforms",
+              "50",
+              "250",
+              "1 000"
+            ],
+            [
+              "Site area",
+              "1,1 ha",
+              "6,8 ha",
+              "30,2 ha"
+            ],
+            [
+              "Ablution blocks",
+              "2",
+              "10",
+              "40"
+            ],
+            [
+              "Toilets",
+              "14",
+              "70",
+              "280"
+            ],
+            [
+              "Bathing cubicles",
+              "6",
+              "30",
+              "120"
+            ],
+            [
+              "Water yards",
+              "1",
+              "5",
+              "20"
+            ],
+            [
+              "Solar area lights",
+              "10",
+              "42",
+              "172"
+            ]
+          ],
+          "alts": [
+            "Concept render from above of a settlement for 250 people",
+            "Concept render from above of a settlement for 1 250 people",
+            "Concept render from above of a settlement for 5 000 people"
+          ]
+        },
+        "fits": {
+          "h2": "Who it is for",
+          "items": [
+            [
+              "Human settlements departments",
+              "A planned site for families moved by a flood, a fire or a storm."
+            ],
+            [
+              "Municipalities",
+              "A layout that can be set out quickly on land that is already available."
+            ],
+            [
+              "Relief agencies and NGOs",
+              "One neighbourhood to fund, or several in the same pattern."
+            ]
+          ]
+        },
+        "gallery": [],
+        "faq": [
+          [
+            "Are houses included?",
+            "No. The product is the serviced site. Each platform has room for a shelter or a small house, which is chosen and priced separately."
+          ],
+          [
+            "Where does the water come from?",
+            "From a borehole, a connection to a main or a tanker. The source is a separate item, because it depends on the site."
+          ],
+          [
+            "Can it grow later?",
+            "Yes. The settlement grows one neighbourhood of 250 people at a time."
+          ],
+          [
+            "Is the design final?",
+            "No. These are sample designs. Engineers and planners confirm the layout, the drains and the buildings for your site and your country before anything is built."
+          ],
+          [
+            "How is a project priced?",
+            "We price each project for its country and its site. Tell us where it is, how many people need a place and what land is available."
+          ],
+          [
+            "When can we order?",
+            "The range opens in 2027. Until then we take this work on as an ordinary contract."
+          ]
+        ],
+        "countries": {
+          "h2": "Planned for seven countries",
+          "text": "The range covers Southern and East Africa. Each project is designed for its own soil, wind, flood level and local authority. The sample design is for inland wind, so a cyclone coast needs its own structural design."
+        }
+      }
+    },
+    {
+      "slug": "safe-haven-hall",
+      "family": "disaster-relief",
+      "name": "Safe-haven halls",
+      "covers": "Community halls planned as evacuation centres",
+      "state": "coming-soon",
+      "icon": "community-halls",
+      "picture": "Concept render of a safe-haven hall: a long plastered hall with high windows, a verandah and ramps",
+      "page": {
+        "noun": "safe-haven hall",
+        "title": "Safe-haven halls and evacuation centres | Unicon Africa",
+        "meta": "A community hall all year and an evacuation centre in an emergency. Three sizes, planned to shelter 100, 168 or 336 people for up to 72 hours. Opening 2027.",
+        "status": "The safe-haven hall is part of the disaster relief range, which opens in 2027. The sample designs are drawn, and engineers still have to confirm them for each site.",
+        "h1": "Safe-haven halls",
+        "green": "A hall every day. A refuge when it counts.",
+        "lead": "A community hall with the things an evacuation centre needs built in: a raised floor, stored water, toilets and showers, a kitchen and a locked relief store.",
+        "alt": "Concept render of the medium safe-haven hall: a plastered hall with high windows, a verandah, steps and ramps",
+        "wa": "Hi Unicon, I would like to know more about safe-haven halls.",
+        "subject": "Safe-haven hall enquiry",
+        "facts": [
+          [
+            "100 to 336",
+            "people sheltered, short stay"
+          ],
+          [
+            "150 to 504 m²",
+            "hall floor"
+          ],
+          [
+            "600 mm",
+            "floor above the ground"
+          ],
+          [
+            "3 days",
+            "of stored water planned"
+          ]
+        ],
+        "why": {
+          "h2": "One building that earns its keep",
+          "text": [
+            "After a flood or a storm, people shelter in whatever hall, school or church still stands. Few of those were built for it.",
+            "This hall is used all year for meetings, church, sport and exams. When a warning comes, the water, the wash rooms, the kitchen and the relief store are already there."
+          ]
+        },
+        "blocks": {
+          "h2": "Everything under one roof",
+          "intro": "The hall sits between two wings, so that one end can serve people while the other end works.",
+          "items": [
+            {
+              "name": "The hall",
+              "size": "150, 252 or 504 m²",
+              "text": "A clear floor under steel portal frames, with windows high and low on the long walls."
+            },
+            {
+              "name": "The front wing",
+              "size": "Foyer and toilets",
+              "text": "Separate toilets for women and men, and an accessible toilet with a level shower."
+            },
+            {
+              "name": "The rear wing",
+              "size": "Kitchen, stores and wash rooms",
+              "text": "A kitchen with a serving hatch, a locked relief store with its own loading platform, showers, and a room for registration and first aid."
+            }
+          ]
+        },
+        "spec": {
+          "h2": "What is included",
+          "cols": [
+            [
+              "For the emergency",
+              [
+                "Rainwater tanks on plinths",
+                "Solar power with a battery for lights",
+                "A relief store with double doors",
+                "An office and first aid room with its own outside door"
+              ]
+            ],
+            [
+              "For every day",
+              [
+                "A hall for 150, 250 or 500 people",
+                "A kitchen and a chair store",
+                "A verandah along one side",
+                "Ramps and steps at the doors"
+              ]
+            ],
+            [
+              "How it is built",
+              [
+                "Concrete block walls, plastered and painted",
+                "A reinforced concrete ring beam at roof level",
+                "Steel portal frames over the hall",
+                "Steel sheeting on closely spaced purlins",
+                "A raised concrete floor on compacted fill"
+              ]
+            ]
+          ]
+        },
+        "sizes": {
+          "h2": "Three sizes",
+          "intro": "Shelter numbers are planning figures: 1,5 m² of hall floor for each person for up to 72 hours, and 3,5 m² from the fourth day.",
+          "cols": [
+            "Small",
+            "Medium",
+            "Large"
+          ],
+          "rows": [
+            [
+              "Shelter, up to 72 hours",
+              "100 people",
+              "168 people",
+              "336 people"
+            ],
+            [
+              "Shelter, from day four",
+              "42 people",
+              "72 people",
+              "144 people"
+            ],
+            [
+              "Everyday use",
+              "150 people",
+              "250 people",
+              "500 people"
+            ],
+            [
+              "Hall",
+              "10,0 x 15,0 m",
+              "12,6 x 20,0 m",
+              "18,0 x 28,0 m"
+            ],
+            [
+              "Building",
+              "273 m²",
+              "414 m²",
+              "744 m²"
+            ],
+            [
+              "Toilets",
+              "7",
+              "10",
+              "16"
+            ],
+            [
+              "Showers",
+              "3",
+              "5",
+              "8"
+            ],
+            [
+              "Stored water",
+              "5 000 litres",
+              "10 000 litres",
+              "20 000 litres"
+            ]
+          ],
+          "alts": [
+            "Concept render from above of the small hall",
+            "Concept render from above of the medium hall",
+            "Concept render from above of the large hall"
+          ]
+        },
+        "fits": {
+          "h2": "Who it is for",
+          "items": [
+            [
+              "Municipalities",
+              "A hall for the ward that is also the place to go in an emergency."
+            ],
+            [
+              "Schools and churches",
+              "A hall for assembly, exams and services, open to the community when needed."
+            ],
+            [
+              "Donors and CSI programmes",
+              "One building with two uses and a clear handover."
+            ]
+          ]
+        },
+        "gallery": [
+          [
+            "street",
+            "Concept render of the large safe-haven hall from the road"
+          ],
+          [
+            "cutaway",
+            "Concept render of the medium hall with the roof lifted off, showing the hall and the rooms at each end"
+          ],
+          [
+            "small",
+            "Concept render of the small safe-haven hall"
+          ]
+        ],
+        "faq": [
+          [
+            "Can it be used as an ordinary hall?",
+            "Yes. That is how it is meant to be used most of the year. The relief store stays locked and the hall is free."
+          ],
+          [
+            "Can it be built on a flood plain?",
+            "The floor is 600 mm above the ground in the sample design. Where the flood level is known, the floor is set above it, or a better site is chosen."
+          ],
+          [
+            "Will it stand up to a cyclone?",
+            "The sample design is for inland wind. A cyclone coast needs its own roof, fixings and tie-down, designed by an engineer."
+          ],
+          [
+            "Is the design final?",
+            "No. These are sample designs. A registered engineer confirms the structure for your site and your country before anything is built."
+          ],
+          [
+            "How is a project priced?",
+            "We price each project for its country and its site. Tell us where it is, how many people it must hold and which services are on site."
+          ],
+          [
+            "When can we order?",
+            "The range opens in 2027. Until then we take halls on as an ordinary contract."
+          ]
+        ],
+        "countries": {
+          "h2": "Planned for seven countries",
+          "text": "The range covers Southern and East Africa. Each project is designed for its own soil, wind, flood level and local authority. The sample design is for inland wind, so a cyclone coast needs its own structural design."
+        }
+      }
+    },
+    {
+      "slug": "resilient-classroom-block",
+      "family": "disaster-relief",
+      "name": "Resilient classroom blocks",
+      "covers": "Schools that double as shelter, with teacher houses",
+      "state": "coming-soon",
+      "icon": "schools",
+      "picture": "Concept render from above of a school of four classrooms with toilets, a kitchen block and teacher houses",
+      "page": {
+        "noun": "school",
+        "title": "Resilient classroom blocks for schools | Unicon Africa",
+        "meta": "A small school planned to shelter people after a storm or a flood. Two, four or eight classrooms with toilets, stored water and teacher houses. Opening 2027.",
+        "status": "The resilient classroom block is part of the disaster relief range, which opens in 2027. The sample designs are drawn, and engineers still have to confirm them for each site.",
+        "h1": "Resilient classrooms",
+        "green": "A school every day. A shelter when it counts.",
+        "lead": "Two, four or eight classrooms with toilets, stored water and teacher houses, planned so that the school can also take in families after a storm or a flood.",
+        "alt": "Concept render from above of the medium school: a row of four classrooms, a toilet block, a kitchen block and a pair of teacher houses",
+        "wa": "Hi Unicon, I would like to know more about resilient classrooms.",
+        "subject": "Resilient classrooms enquiry",
+        "facts": [
+          [
+            "80 to 320",
+            "learners"
+          ],
+          [
+            "60 m²",
+            "each classroom"
+          ],
+          [
+            "600 mm",
+            "floors above the ground"
+          ],
+          [
+            "2 or 4",
+            "teacher houses"
+          ]
+        ],
+        "why": {
+          "h2": "Back to lessons sooner",
+          "text": [
+            "When a storm or a flood closes a school, lessons stop, and the classrooms that still stand fill up with families.",
+            "This school is planned for both. The floors are raised, the lower walls are finished to be washed down, and every block stores its own water, so the rooms can go back to teaching."
+          ]
+        },
+        "blocks": {
+          "h2": "Four blocks that work together",
+          "intro": "A project is made up from the same four blocks, so more classrooms can be added later.",
+          "items": [
+            {
+              "name": "Teaching block",
+              "size": "Two or four classrooms",
+              "text": "Classrooms of 8,0 x 7,5 m with windows on both sides and two doors each, an office, a store and a 2,0 m verandah."
+            },
+            {
+              "name": "Ablution block",
+              "size": "Girls, boys and accessible",
+              "text": "Separate toilet rooms for girls and boys, lockable showers and an accessible toilet with a level shower."
+            },
+            {
+              "name": "Kitchen block",
+              "size": "Medium and large schools",
+              "text": "A kitchen with two serving hatches, a scullery, a food store and a relief store."
+            },
+            {
+              "name": "Teacher houses",
+              "size": "Pairs of 48 m² each",
+              "text": "Two-bedroom houses, so that teachers can live at the school."
+            }
+          ]
+        },
+        "spec": {
+          "h2": "What is included",
+          "cols": [
+            [
+              "For the school",
+              [
+                "Classrooms with desks, chairs and boards",
+                "An office with a first aid corner, and a store",
+                "Toilets, showers and wash troughs",
+                "Teacher houses"
+              ]
+            ],
+            [
+              "On the site",
+              [
+                "Rainwater tanks at every block",
+                "Solar power with a battery at the teaching blocks",
+                "Ramps, steps and handrails",
+                "Footpaths, a fence and a gate",
+                "Septic tanks and soakaways"
+              ]
+            ],
+            [
+              "How it is built",
+              [
+                "Concrete block walls, plastered and painted",
+                "A reinforced concrete ring beam",
+                "Welded steel trusses from a local workshop",
+                "Steel sheeting on bolted steel purlins",
+                "Raised concrete floors"
+              ]
+            ]
+          ]
+        },
+        "sizes": {
+          "h2": "Three sizes",
+          "intro": "Learners are counted at 40 to a classroom. Shelter numbers are planning figures and use the classrooms only.",
+          "cols": [
+            "Small",
+            "Medium",
+            "Large"
+          ],
+          "rows": [
+            [
+              "Classrooms",
+              "2",
+              "4",
+              "8"
+            ],
+            [
+              "Learners",
+              "80",
+              "160",
+              "320"
+            ],
+            [
+              "Shelter, up to 72 hours",
+              "80 people",
+              "160 people",
+              "320 people"
+            ],
+            [
+              "Shelter, from day four",
+              "34 people",
+              "68 people",
+              "137 people"
+            ],
+            [
+              "Teacher houses",
+              "2",
+              "2",
+              "4"
+            ],
+            [
+              "Buildings",
+              "303 m²",
+              "525 m²",
+              "972 m²"
+            ],
+            [
+              "Stored water",
+              "10 000 litres",
+              "15 000 litres",
+              "25 000 litres"
+            ],
+            [
+              "Typical site",
+              "62 x 48 m",
+              "82 x 54 m",
+              "92 x 74 m"
+            ]
+          ],
+          "alts": [
+            "Concept render from above of the school with two classrooms",
+            "Concept render from above of the school with four classrooms",
+            "Concept render from above of the school with eight classrooms"
+          ]
+        },
+        "fits": {
+          "h2": "Who it is for",
+          "items": [
+            [
+              "Education departments",
+              "New classrooms where a school has been lost or was never finished."
+            ],
+            [
+              "Donors and CSI programmes",
+              "A complete small school with a clear scope."
+            ],
+            [
+              "Farm and rural communities",
+              "A first block of two classrooms, with room to add more."
+            ]
+          ]
+        },
+        "gallery": [],
+        "faq": [
+          [
+            "Can classrooms be added later?",
+            "Yes. The blocks stand on their own, so a school can start with two classrooms and grow."
+          ],
+          [
+            "Does it follow our country's school norms?",
+            "Norms differ from country to country. Room sizes, toilets and learner numbers are checked against yours before the design is fixed."
+          ],
+          [
+            "What happens in a flood?",
+            "The floors are 600 mm above the ground, and the lower part of the walls is block, concrete, plaster and steel that can be washed out. Where the flood level is known, the floor is set above it."
+          ],
+          [
+            "Is the design final?",
+            "No. These are sample designs. A registered engineer confirms the structure for your site and your country before anything is built."
+          ],
+          [
+            "How is a project priced?",
+            "We price each project for its country and its site. Tell us where it is, how many learners there are and which services are on site."
+          ],
+          [
+            "When can we order?",
+            "The range opens in 2027. Until then we take schools on as an ordinary contract."
+          ]
+        ],
+        "countries": {
+          "h2": "Planned for seven countries",
+          "text": "The range covers Southern and East Africa. Each project is designed for its own soil, wind, flood level and local authority. The sample design is for inland wind, so a cyclone coast needs its own structural design."
+        }
+      }
+    },
+    {
+      "slug": "rapid-clinic",
+      "family": "disaster-relief",
+      "name": "Rapid clinics",
+      "covers": "Health posts, clinics and a 12-bed ward",
+      "state": "coming-soon",
+      "icon": "clinics",
+      "picture": "Concept render from above of a rapid clinic: two long blocks around a courtyard, joined by a covered walkway",
+      "page": {
+        "noun": "clinic",
+        "title": "Rapid clinics for disaster recovery | Unicon Africa",
+        "meta": "A health post, a clinic or a clinic with a 12-bed ward for a place that has lost its health facility. Solar power, stored water, three sizes. Opening 2027.",
+        "status": "The rapid clinic is part of the disaster relief range, which opens in 2027. The sample layouts are drawn, and clinicians, engineers and the health authority still have to review them for each site.",
+        "h1": "Rapid clinics",
+        "green": "Care close to home again.",
+        "lead": "A health post, a clinic or a clinic with a 12-bed ward, for a place that has lost its health facility or never had one. It runs on solar power and stored water.",
+        "alt": "Concept render from above of the medium rapid clinic: two long blocks around a courtyard, joined by a covered walkway, with solar panels and a water tower",
+        "wa": "Hi Unicon, I would like to know more about rapid clinics.",
+        "subject": "Rapid clinic enquiry",
+        "facts": [
+          [
+            "2 or 4",
+            "consulting rooms"
+          ],
+          [
+            "100 to 200",
+            "outpatients a day, planned"
+          ],
+          [
+            "12",
+            "ward beds in the large size"
+          ],
+          [
+            "450 mm",
+            "floor above the ground"
+          ]
+        ],
+        "why": {
+          "h2": "Start from a layout, not a blank page",
+          "text": [
+            "When a flood or a storm takes a clinic away, someone has to decide what to build in its place. Here the layout, the building model and the quantities already exist, and the health authority has something to react to.",
+            "The ward is a block of its own on the same covered walkway. It can be built with the clinic, or added when the money is there."
+          ]
+        },
+        "blocks": {
+          "h2": "One kit, three clinics",
+          "intro": "The blocks stand around a courtyard and are joined by a 3,0 m covered walkway.",
+          "items": [
+            {
+              "name": "Outpatient block",
+              "size": "In every size",
+              "text": "Reception, vital signs, consulting rooms, treatment and emergency rooms, with a deep verandah for waiting."
+            },
+            {
+              "name": "Support block",
+              "size": "In every size",
+              "text": "Toilets, staff rooms, medicine store and dispensary, with a delivery room and observation beds in the larger sizes."
+            },
+            {
+              "name": "Ward block",
+              "size": "Large size",
+              "text": "Two six-bed wards, an isolation room, a nurse station, a sluice and a linen store, with a verandah on both sides."
+            }
+          ]
+        },
+        "spec": {
+          "h2": "What is included",
+          "cols": [
+            [
+              "In the clinic",
+              [
+                "Windows or doors on both long sides of the consulting rooms and wards",
+                "Hand basins throughout",
+                "Separate toilets for men, women, children and staff",
+                "Tiled floors, and walls that can be washed"
+              ]
+            ],
+            [
+              "On the site",
+              [
+                "A tank tower that feeds the building by gravity",
+                "Rainwater tanks for cleaning water",
+                "Solar panels and a battery",
+                "A septic tank and soakaway",
+                "Ramps with handrails"
+              ]
+            ],
+            [
+              "How it is built",
+              [
+                "Concrete block walls, plastered and painted",
+                "A reinforced concrete ring beam",
+                "Corrugated steel on timber trusses made on site",
+                "Steel windows with burglar bars and fly screens",
+                "A raised concrete floor"
+              ]
+            ]
+          ]
+        },
+        "sizes": {
+          "h2": "Three sizes",
+          "intro": "Outpatient numbers are planning figures at 50 consultations a day for each consulting room.",
+          "cols": [
+            "Small",
+            "Medium",
+            "Large"
+          ],
+          "rows": [
+            [
+              "Type",
+              "Health post",
+              "Clinic",
+              "Clinic with ward"
+            ],
+            [
+              "Consulting rooms",
+              "2",
+              "4",
+              "4"
+            ],
+            [
+              "Outpatients a day",
+              "100",
+              "200",
+              "200"
+            ],
+            [
+              "Delivery room",
+              "No",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "Ward beds",
+              "None",
+              "None",
+              "12, plus 1 isolation"
+            ],
+            [
+              "Enclosed area",
+              "200 m²",
+              "332 m²",
+              "566 m²"
+            ],
+            [
+              "Verandahs and walkway",
+              "143 m²",
+              "212 m²",
+              "435 m²"
+            ],
+            [
+              "Solar array",
+              "5 kWp",
+              "5 kWp",
+              "10 kWp"
+            ]
+          ],
+          "alts": [
+            "Concept render from above of the health post",
+            "Concept render from above of the clinic",
+            "Concept render from above of the clinic with its ward block"
+          ]
+        },
+        "fits": {
+          "h2": "Who it is for",
+          "items": [
+            [
+              "Health departments",
+              "A replacement clinic after a flood, a storm or a fire."
+            ],
+            [
+              "Relief agencies and NGOs",
+              "A health post to start with, and a ward to add later."
+            ],
+            [
+              "Donors and CSI programmes",
+              "One facility to fund, with a clear scope and a clear handover."
+            ]
+          ]
+        },
+        "gallery": [],
+        "faq": [
+          [
+            "Has the layout been approved by a health authority?",
+            "Not yet. It is a sample layout. Clinicians and the health authority of your country review it, and it is changed to suit them, before it is built."
+          ],
+          [
+            "Is medical equipment included?",
+            "No. Beds, furniture and medical equipment are priced for each site, so that they match the services the clinic will offer."
+          ],
+          [
+            "What if there is no power or water?",
+            "The design has solar panels with a battery, a tank tower and rainwater tanks. A borehole, a tanker or a main fills the tower, and that is chosen for each site."
+          ],
+          [
+            "How is a project priced?",
+            "We price each project for its country and its site. Tell us where it is, which services it must offer and what is on site."
+          ],
+          [
+            "When can we order?",
+            "The range opens in 2027. Until then we take clinics on as an ordinary contract."
+          ]
+        ],
+        "countries": {
+          "h2": "Planned for seven countries",
+          "text": "The range covers Southern and East Africa. Each project is designed for its own soil, wind, flood level and local authority. The sample design is for inland wind, so a cyclone coast needs its own structural design."
+        }
+      }
+    },
+    {
+      "slug": "cholera-treatment-unit",
+      "family": "disaster-relief",
+      "name": "Cholera treatment units",
+      "covers": "Treatment units with 20, 50 or 100 beds",
+      "state": "coming-soon",
+      "icon": "hospitals",
+      "picture": "Concept render from above of a cholera treatment unit: rows of ward blocks inside a fence, joined by a covered walkway",
+      "page": {
+        "noun": "cholera treatment unit",
+        "title": "Cholera treatment units, 20 to 100 beds | Unicon Africa",
+        "meta": "A permanent cholera treatment unit for places where the disease returns. Clean and contaminated zones, stored water and 20, 50 or 100 beds. Opening 2027.",
+        "status": "The cholera treatment unit is part of the disaster relief range, which opens in 2027. The sample layouts are drawn, and clinicians, engineers and the health authority still have to review them for each site.",
+        "h1": "Cholera treatment units",
+        "green": "A building before the outbreak.",
+        "lead": "In places where cholera returns, the treatment unit can be a building instead of a tent. Three sizes, with 20, 50 or 100 beds, inside one fenced site.",
+        "alt": "Concept render from above of the medium cholera treatment unit: ward and service blocks joined by a covered walkway inside a fence",
+        "wa": "Hi Unicon, I would like to know more about cholera treatment units.",
+        "subject": "Cholera treatment unit enquiry",
+        "facts": [
+          [
+            "20, 50 or 100",
+            "beds"
+          ],
+          [
+            "2",
+            "separate zones"
+          ],
+          [
+            "10 000 to 40 000",
+            "litres of stored water"
+          ],
+          [
+            "2 to 10",
+            "blocks"
+          ]
+        ],
+        "why": {
+          "h2": "Ready ground, clean floors, stored water",
+          "text": [
+            "A tented unit takes time to put up, and it comes down when the outbreak ends. A permanent unit has its drains, water, toilets and waste yard in place from the start.",
+            "The blocks open one at a time as patient numbers rise. How they are used between outbreaks is agreed with the health authority."
+          ]
+        },
+        "blocks": {
+          "h2": "Planned around two zones",
+          "intro": "Staff and clean supplies stay on one side of a barrier. Patients, laundry and waste stay on the other.",
+          "items": [
+            {
+              "name": "Ward block",
+              "size": "Up to 25 beds",
+              "text": "Wards on both sides of a duty room, with verandahs, windows on both long walls and floors that can be hosed down."
+            },
+            {
+              "name": "Service blocks",
+              "size": "Admission to discharge",
+              "text": "Admission and observation, recovery, laundry, staff rooms, kitchen and stores, each opening onto a shaded verandah."
+            },
+            {
+              "name": "Water and waste",
+              "size": "Inside the fence",
+              "text": "Raised tanks, a chlorine store, hand-washing at the gates, septic tanks and a fenced waste yard."
+            }
+          ]
+        },
+        "spec": {
+          "h2": "What is included",
+          "cols": [
+            [
+              "In the buildings",
+              [
+                "Wards, observation and recovery rooms",
+                "Toilets, showers, basins and sinks",
+                "Washable ceilings and walls",
+                "Steel windows with insect mesh"
+              ]
+            ],
+            [
+              "On the site",
+              [
+                "A tank tower and water tanks",
+                "Septic tanks, soakaways and a waste yard",
+                "A fence, gates and the barrier between zones",
+                "Paths and solar yard lights"
+              ]
+            ],
+            [
+              "How it is built",
+              [
+                "Concrete block walls, plastered and painted",
+                "Sealed concrete floors",
+                "Corrugated steel on timber trusses made on site",
+                "Concrete strip footings"
+              ]
+            ]
+          ]
+        },
+        "sizes": {
+          "h2": "Three sizes",
+          "intro": "In the medium and large units patients move one way: in through admission, to a ward, to recovery and out.",
+          "cols": [
+            "Small",
+            "Medium",
+            "Large"
+          ],
+          "rows": [
+            [
+              "Beds",
+              "20",
+              "50",
+              "100"
+            ],
+            [
+              "Observation places",
+              "6",
+              "15",
+              "30"
+            ],
+            [
+              "Recovery places",
+              "6",
+              "15",
+              "30"
+            ],
+            [
+              "Blocks",
+              "2",
+              "6",
+              "10"
+            ],
+            [
+              "Enclosed area",
+              "406 m²",
+              "1 117 m²",
+              "1 928 m²"
+            ],
+            [
+              "Toilets and showers",
+              "8 and 6",
+              "16 and 12",
+              "28 and 20"
+            ],
+            [
+              "Stored water",
+              "10 000 litres",
+              "20 000 litres",
+              "40 000 litres"
+            ],
+            [
+              "Fenced site",
+              "2 532 m²",
+              "7 071 m²",
+              "9 969 m²"
+            ]
+          ],
+          "alts": [
+            "Concept render from above of the unit with 20 beds",
+            "Concept render from above of the unit with 50 beds",
+            "Concept render from above of the unit with 100 beds"
+          ]
+        },
+        "fits": {
+          "h2": "Who it is for",
+          "items": [
+            [
+              "Health departments",
+              "A standing unit in a district where cholera returns."
+            ],
+            [
+              "Relief agencies and NGOs",
+              "A building that stays after the emergency team leaves."
+            ],
+            [
+              "Hospitals",
+              "A separate unit on the hospital's own ground."
+            ]
+          ]
+        },
+        "gallery": [],
+        "faq": [
+          [
+            "Has the layout been approved by a health authority?",
+            "Not yet. It is a sample layout. Clinicians and the health ministry review the zones, the bed spacing and the waste handling before a unit is built."
+          ],
+          [
+            "Is medical equipment included?",
+            "No. Cholera beds, medicines, chlorine and equipment are added for each site."
+          ],
+          [
+            "What does the site need?",
+            "Enough water every day, ground above the flood line and a water table deep enough for the pits and soakaways. A survey confirms each of these first."
+          ],
+          [
+            "How is a project priced?",
+            "We price each project for its country and its site. Tell us where it is, how many beds you need and what water is available."
+          ],
+          [
+            "When can we order?",
+            "The range opens in 2027. Until then we take this work on as an ordinary contract."
+          ]
+        ],
+        "countries": {
+          "h2": "Planned for seven countries",
+          "text": "The range covers Southern and East Africa. Each project is designed for its own soil, wind, flood level and local authority. The sample design is for inland wind, so a cyclone coast needs its own structural design."
+        }
+      }
+    },
+    {
+      "slug": "water-and-sanitation-point",
+      "family": "disaster-relief",
+      "name": "Water and sanitation points",
+      "covers": "Solar boreholes, taps, laundry and raised toilets",
+      "state": "coming-soon",
+      "icon": "reticulation-and-standpipes",
+      "picture": "Concept render of a water point: a green tank on a tower, tap stands and laundry slabs joined by paths",
+      "page": {
+        "noun": "water and sanitation",
+        "title": "Water and sanitation points | Unicon Africa",
+        "meta": "A solar borehole, a raised tank, taps, laundry places and raised toilets on one site for 250, 500 or 1 250 people. Three sizes. Opening 2027.",
+        "status": "The water and sanitation point is part of the disaster relief range, which opens in 2027. The sample designs are drawn, and engineers still have to confirm them for each site.",
+        "h1": "Water and sanitation points",
+        "green": "Water and toilets on one site.",
+        "lead": "A borehole pumped by the sun, a raised tank, taps, a laundry slab and raised toilets for 250, 500 or 1 250 people.",
+        "alt": "Concept render of the medium water and sanitation point: a green tank on a tower with solar panels behind it, tap stands and laundry slabs",
+        "wa": "Hi Unicon, I would like to know more about water and sanitation points.",
+        "subject": "Water and sanitation point enquiry",
+        "enquiry": "water",
+        "behind": [
+          "Water projects we have completed",
+          "build/water-engineering.html"
+        ],
+        "facts": [
+          [
+            "250 to 1 250",
+            "people"
+          ],
+          [
+            "15 litres",
+            "a person a day, planned"
+          ],
+          [
+            "1 200 mm",
+            "toilet floor above the ground"
+          ],
+          [
+            "0",
+            "litres of flush water"
+          ]
+        ],
+        "why": {
+          "h2": "Floods and droughts break the same things",
+          "text": [
+            "Floods swamp pit toilets and shallow wells, and drought dries the wells out. A community can lose clean water and sanitation in the same week.",
+            "This product lifts the wellhead, the toilet floors and the waste vaults above the ground, and pumps from a borehole with solar power."
+          ]
+        },
+        "blocks": {
+          "h2": "Three parts, repeated",
+          "intro": "A size is made by repeating the same three parts. Toilet blocks can stand closer to the homes they serve.",
+          "items": [
+            {
+              "name": "Water yard",
+              "size": "One on every site",
+              "text": "A raised wellhead, a solar pump and an elevated tank that holds at least one day of water."
+            },
+            {
+              "name": "Water point",
+              "size": "Four taps, four laundry places",
+              "text": "Self-closing taps with bucket stands and a laundry slab, on one drained surface with a ramp."
+            },
+            {
+              "name": "Raised toilet block",
+              "size": "13 toilets",
+              "text": "Nine for women, three for men and one accessible, over sealed vaults that are used in turn. Hand-washing at both ends."
+            }
+          ]
+        },
+        "spec": {
+          "h2": "What is included",
+          "cols": [
+            [
+              "Water",
+              [
+                "Borehole drilling and test pumping to a stated depth",
+                "A solar pump, solar panels and tanks",
+                "A chlorine doser at the tank",
+                "Taps and laundry places"
+              ]
+            ],
+            [
+              "Sanitation",
+              [
+                "Dry toilets that need no flushing",
+                "Locks inside and a privacy wall",
+                "An accessible toilet in every block, with a ramp",
+                "Hand-washing taps",
+                "Soakaways at least 30 m from the borehole"
+              ]
+            ],
+            [
+              "How it is built",
+              [
+                "Concrete block walls, plastered and painted",
+                "A reinforced concrete raft under the toilets",
+                "Corrugated steel roofs with gutters to tanks",
+                "Steel doors made by a local workshop"
+              ]
+            ]
+          ]
+        },
+        "sizes": {
+          "h2": "Three sizes",
+          "intro": "The sizes are planned at 15 litres of water a person a day. The borehole test on your site sets the real yield.",
+          "cols": [
+            "Small",
+            "Medium",
+            "Large"
+          ],
+          "rows": [
+            [
+              "People",
+              "250",
+              "500",
+              "1 250"
+            ],
+            [
+              "Water a day",
+              "3 750 litres",
+              "7 500 litres",
+              "18 750 litres"
+            ],
+            [
+              "Raised tanks",
+              "5 000 litres",
+              "10 000 litres",
+              "20 000 litres"
+            ],
+            [
+              "Taps",
+              "4",
+              "8",
+              "16"
+            ],
+            [
+              "Laundry places",
+              "4",
+              "8",
+              "16"
+            ],
+            [
+              "Toilets",
+              "13",
+              "26",
+              "65"
+            ],
+            [
+              "Solar array",
+              "1,1 kWp",
+              "2,2 kWp",
+              "3,3 kWp"
+            ],
+            [
+              "Ground, as drawn",
+              "76 x 19 m",
+              "78 x 33 m",
+              "109 x 47 m"
+            ]
+          ],
+          "alts": [
+            "Concept render from above of the point for 250 people",
+            "Concept render from above of the point for 500 people",
+            "Concept render from above of the point for 1 250 people"
+          ]
+        },
+        "fits": {
+          "h2": "Who it is for",
+          "items": [
+            [
+              "Municipalities and water authorities",
+              "A complete point for a village or a settlement without a network."
+            ],
+            [
+              "Relief agencies and NGOs",
+              "Water and sanitation for people who have been moved."
+            ],
+            [
+              "Schools and clinics",
+              "Water and toilets where neither is on site."
+            ]
+          ]
+        },
+        "gallery": [
+          [
+            "point",
+            "Concept render of the tap stands and laundry slabs with the tank tower behind"
+          ],
+          [
+            "toilets",
+            "Concept render of the raised toilet block with its ramp, steps and rainwater tank"
+          ]
+        ],
+        "faq": [
+          [
+            "Does it keep working in a flood?",
+            "It is planned so that the raised toilets can stay in use in shallow flooding, while the tap stands and paths wait for the water to drop. An engineer has to prove this for each site."
+          ],
+          [
+            "What if there is no groundwater?",
+            "Then the tank is filled from a main, a spring or a tanker. A hydrogeologist chooses the borehole position before drilling starts."
+          ],
+          [
+            "Who looks after it?",
+            "A caretaker keeps the point clean and has the vaults emptied. The plan for that is agreed before the point is built."
+          ],
+          [
+            "Is the design final?",
+            "No. These are sample designs. A water engineer and a structural engineer confirm the design for your site and your country before anything is built."
+          ],
+          [
+            "How is a project priced?",
+            "We price each project for its country and its site. Tell us where it is, how many people will use it and what is known about the groundwater."
+          ],
+          [
+            "When can we order?",
+            "The range opens in 2027. Until then we take water and sanitation work on as an ordinary contract."
+          ]
+        ],
+        "countries": {
+          "h2": "Planned for seven countries",
+          "text": "The range covers Southern and East Africa. Each project is designed for its own soil, wind, flood level and local authority. The sample design is for inland wind, so a cyclone coast needs its own structural design."
+        }
+      }
+    },
+    {
+      "slug": "relief-store",
+      "family": "disaster-relief",
+      "name": "Relief stores",
+      "covers": "Relief stock and distribution points",
+      "state": "coming-soon",
+      "icon": "workshops-and-stores",
+      "picture": "Concept render of a relief store: a long plastered store with a covered area at one end where people collect supplies",
+      "page": {
+        "noun": "relief store",
+        "title": "Relief stores and distribution points | Unicon Africa",
+        "meta": "A store for food, blankets and kits close to the people who will need them, with a covered area to hand them out. 240, 480 or 960 m². Opening 2027.",
+        "status": "The relief store is part of the disaster relief range, which opens in 2027. The sample designs are drawn, and engineers still have to confirm them for each site.",
+        "h1": "Relief stores",
+        "green": "Stock in place before it is needed.",
+        "lead": "A store for food, blankets, tarpaulins and kits, close to the people who will need them. Trucks unload at one end and people collect under cover at the other.",
+        "alt": "Concept render of the medium relief store: a long plastered store with a covered issue area, queue rails and a ramp",
+        "wa": "Hi Unicon, I would like to know more about relief stores.",
+        "subject": "Relief store enquiry",
+        "facts": [
+          [
+            "240, 480 or 960 m²",
+            "of store"
+          ],
+          [
+            "1",
+            "direction of flow"
+          ],
+          [
+            "2",
+            "issue shutters under cover"
+          ],
+          [
+            "450 mm",
+            "floor above the ground"
+          ]
+        ],
+        "why": {
+          "h2": "The first days are won in the store",
+          "text": [
+            "Supplies that sit in a city do not help a village that has been cut off. A store in the district shortens the first journey.",
+            "Goods come in at one end, are stacked in the middle and are handed out at the other end. Vehicles stay away from the queue, and people wait out of the sun and the rain."
+          ]
+        },
+        "blocks": {
+          "h2": "Receive, store, issue",
+          "intro": "One building, laid out in the order the work happens.",
+          "items": [
+            {
+              "name": "Receiving end",
+              "size": "3,0 x 3,0 m shutter",
+              "text": "A platform, a ramp and a large roller shutter, away from the public."
+            },
+            {
+              "name": "The store",
+              "size": "12 or 16 m clear width",
+              "text": "A hall with no columns inside, high vents with bird and insect mesh, and a floor for stacks 2,5 m high."
+            },
+            {
+              "name": "Issue area",
+              "size": "62 or 98 m² under cover",
+              "text": "Two issue shutters and queue rails under a roof, with a packing room, an office and an accessible toilet behind."
+            }
+          ]
+        },
+        "spec": {
+          "h2": "What is included",
+          "cols": [
+            [
+              "In the building",
+              [
+                "A clear store and a packing room",
+                "An office for stock records",
+                "An accessible toilet",
+                "A caged secure store in the medium and large sizes",
+                "Fire extinguishers and signs"
+              ]
+            ],
+            [
+              "On the site",
+              [
+                "A gravel yard for trucks",
+                "A fence and a vehicle gate",
+                "Ramps to the issue area and the platform",
+                "Rainwater tanks"
+              ]
+            ],
+            [
+              "How it is built",
+              [
+                "Concrete block walls, plastered and painted",
+                "Steel portal frames",
+                "Steel sheeting on steel purlins",
+                "A 150 mm reinforced concrete floor",
+                "Steel doors and roller shutters"
+              ]
+            ]
+          ]
+        },
+        "sizes": {
+          "h2": "Three sizes",
+          "intro": "Tonnes are for bagged grain in stacks 2,5 m high. Blankets and tents weigh much less for the same space.",
+          "cols": [
+            "Small",
+            "Medium",
+            "Large"
+          ],
+          "rows": [
+            [
+              "Store",
+              "240 m²",
+              "480 m²",
+              "960 m²"
+            ],
+            [
+              "Clear width",
+              "12 m",
+              "16 m",
+              "16 m"
+            ],
+            [
+              "Eaves height",
+              "4,2 m",
+              "4,8 m",
+              "4,8 m"
+            ],
+            [
+              "Stacks",
+              "6",
+              "10",
+              "20"
+            ],
+            [
+              "Bagged grain",
+              "186 tonnes",
+              "375 tonnes",
+              "750 tonnes"
+            ],
+            [
+              "Covered issue area",
+              "62 m²",
+              "98 m²",
+              "98 m²"
+            ],
+            [
+              "Building",
+              "310 m²",
+              "574 m²",
+              "1 094 m²"
+            ]
+          ],
+          "alts": [
+            "Concept render from above of the 240 m² store",
+            "Concept render from above of the 480 m² store",
+            "Concept render from above of the 960 m² store"
+          ]
+        },
+        "fits": {
+          "h2": "Who it is for",
+          "items": [
+            [
+              "Disaster management centres",
+              "Stock held in the district, not a day's drive away."
+            ],
+            [
+              "Relief agencies and NGOs",
+              "A forward store with a place to hand goods out."
+            ],
+            [
+              "Municipalities",
+              "A secure store that can serve other programmes between emergencies."
+            ]
+          ]
+        },
+        "gallery": [
+          [
+            "receiving",
+            "Concept render of the receiving end of the relief store, with its large roller shutter"
+          ],
+          [
+            "cutaway",
+            "Concept render of the medium store with the roof lifted off, showing the stacks and the rooms at the issue end"
+          ],
+          [
+            "large",
+            "Concept render of the large relief store"
+          ]
+        ],
+        "faq": [
+          [
+            "Can it store food?",
+            "It is laid out for bagged food, with a raised floor, high vents and mesh against birds and insects. Pest control and stock rotation are up to the operator."
+          ],
+          [
+            "Can trucks turn on the site?",
+            "The sample layout has a gravel yard at the receiving end. The yard is sized for your largest truck when the site is known."
+          ],
+          [
+            "Will it stand up to a cyclone?",
+            "The sample design is for inland wind. A cyclone coast needs its own roof, fixings and tie-down, designed by an engineer."
+          ],
+          [
+            "Is the design final?",
+            "No. These are sample designs. A registered engineer confirms the structure for your site and your country before anything is built."
+          ],
+          [
+            "How is a project priced?",
+            "We price each project for its country and its site. Tell us where it is, what you need to store and how trucks reach the site."
+          ],
+          [
+            "When can we order?",
+            "The range opens in 2027. Until then we take stores on as an ordinary contract."
+          ]
+        ],
+        "countries": {
+          "h2": "Planned for seven countries",
+          "text": "The range covers Southern and East Africa. Each project is designed for its own soil, wind, flood level and local authority. The sample design is for inland wind, so a cyclone coast needs its own structural design."
+        }
+      }
+    },
+    {
+      "slug": "disaster-management-centre",
+      "family": "disaster-relief",
+      "name": "Disaster management centres",
+      "covers": "Operations rooms, response vehicles and stores",
+      "state": "coming-soon",
+      "icon": "courts-and-offices",
+      "picture": "Concept render from above of a disaster management centre: an operations building and a vehicle building around a yard",
+      "page": {
+        "noun": "disaster management centre",
+        "title": "Disaster management centres | Unicon Africa",
+        "meta": "One fenced site to watch, warn, coordinate and send out teams. An operations room, vehicle bays and relief stores in three sizes. Opening 2027.",
+        "status": "The disaster management centre is part of the disaster relief range, which opens in 2027. The sample designs are drawn, and engineers still have to confirm them for each site.",
+        "h1": "Disaster management centres",
+        "green": "Watch, warn, respond.",
+        "lead": "One fenced site from which a municipality, a district or a relief agency can watch, warn, coordinate and send out teams.",
+        "alt": "Concept render from above of the local disaster management centre: an operations building and a vehicle building around a yard, inside a fence",
+        "wa": "Hi Unicon, I would like to know more about disaster management centres.",
+        "subject": "Disaster management centre enquiry",
+        "facts": [
+          [
+            "16, 24 or 40",
+            "operations room seats"
+          ],
+          [
+            "2, 4 or 6",
+            "response vehicle bays"
+          ],
+          [
+            "558 to 1 795 m²",
+            "building area"
+          ],
+          [
+            "12 hours",
+            "of generator fuel planned"
+          ]
+        ],
+        "why": {
+          "h2": "Everyone in one place when it matters",
+          "text": [
+            "In the first hours the call centre, the vehicles, the stores and the decision makers are often in different buildings. Time goes into finding each other.",
+            "Here the operations room, the radio room, the vehicle bays and the relief store share one site. Responders come in from the yard through their own lobby, away from the public entrance."
+          ]
+        },
+        "blocks": {
+          "h2": "Three kinds of building",
+          "intro": "Each centre is put together from standard single-storey blocks, so a small centre can grow on the same site.",
+          "items": [
+            {
+              "name": "Operations block",
+              "size": "In every size",
+              "text": "An operations room with desks facing a display wall, a radio and call room, offices, a kitchen and an accessible toilet. The larger sizes add rest rooms and showers."
+            },
+            {
+              "name": "Vehicle and stores block",
+              "size": "In every size",
+              "text": "Drive-in bays with 3,8 x 3,8 m shutters, crew and change rooms, a kit drying room, an equipment store and a relief store."
+            },
+            {
+              "name": "Training block",
+              "size": "District centre",
+              "text": "Ten offices, a library and a training and media room of 128 m²."
+            }
+          ]
+        },
+        "spec": {
+          "h2": "What is included",
+          "cols": [
+            [
+              "In the buildings",
+              [
+                "An operations room and a separate radio room",
+                "Rooms for strategy meetings",
+                "Vehicle bays, crew rooms and showers",
+                "A relief store with its own loading door"
+              ]
+            ],
+            [
+              "On the site",
+              [
+                "A standby generator",
+                "Drinking water and rainwater tanks",
+                "An open hard area of 30 x 30 m in the larger sizes",
+                "Paved parking, a guard house and a 2,1 m fence"
+              ]
+            ],
+            [
+              "How it is built",
+              [
+                "Concrete block walls, plastered and painted",
+                "Steel sheeting on welded steel trusses",
+                "Fibre-cement ceilings and tiled floors",
+                "Steel windows with burglar bars, made locally"
+              ]
+            ]
+          ]
+        },
+        "sizes": {
+          "h2": "Satellite, local or district",
+          "intro": "The satellite centre serves an outlying area, the local centre suits one municipality, and the district centre adds a second building for training and the media.",
+          "cols": [
+            "Satellite",
+            "Local",
+            "District"
+          ],
+          "pics": [
+            "size-small",
+            "size-medium",
+            "size-large"
+          ],
+          "rows": [
+            [
+              "Operations room seats",
+              "16",
+              "24",
+              "40"
+            ],
+            [
+              "Radio and call desks",
+              "2",
+              "4",
+              "6"
+            ],
+            [
+              "Offices",
+              "2",
+              "7",
+              "11"
+            ],
+            [
+              "Vehicle bays",
+              "2",
+              "4",
+              "6"
+            ],
+            [
+              "Stores",
+              "115 m²",
+              "179 m²",
+              "255 m²"
+            ],
+            [
+              "Buildings",
+              "558 m²",
+              "1 055 m²",
+              "1 795 m²"
+            ],
+            [
+              "Parking bays",
+              "7",
+              "22",
+              "46"
+            ],
+            [
+              "Typical site",
+              "64 x 56 m",
+              "102 x 74 m",
+              "114 x 106 m"
+            ]
+          ],
+          "alts": [
+            "Concept render from above of the satellite centre",
+            "Concept render from above of the local centre",
+            "Concept render from above of the district centre"
+          ]
+        },
+        "fits": {
+          "h2": "Who it is for",
+          "items": [
+            [
+              "District and local municipalities",
+              "A centre to run warnings, call-outs and relief from."
+            ],
+            [
+              "Fire and rescue services",
+              "Vehicle bays, crew rooms and stores beside the operations room."
+            ],
+            [
+              "Relief agencies",
+              "A country or regional base with its own store."
+            ]
+          ]
+        },
+        "gallery": [],
+        "faq": [
+          [
+            "Is the radio and computer equipment included?",
+            "No. Radios, computers, screens, furniture and vehicles come from the client or are added to the project on request."
+          ],
+          [
+            "Can a satellite centre grow?",
+            "Yes. The buildings share one width and one set of details, so more blocks can be added on the same site if there is room."
+          ],
+          [
+            "What if the power fails?",
+            "The sample design has a standby generator with fuel for 12 hours. Its size is confirmed once your equipment list is known."
+          ],
+          [
+            "Is the design final?",
+            "No. These are sample designs. A registered engineer confirms the structure for your site and your country before anything is built."
+          ],
+          [
+            "How is a project priced?",
+            "We price each project for its country and its site. Tell us the country, the area the centre must serve and how many people will work there in an emergency."
+          ],
+          [
+            "When can we order?",
+            "The range opens in 2027. Until then we take this work on as an ordinary contract."
+          ]
+        ],
+        "countries": {
+          "h2": "Planned for seven countries",
+          "text": "The range covers Southern and East Africa. Each project is designed for its own soil, wind, flood level and local authority. The sample design is for inland wind, so a cyclone coast needs its own structural design."
+        }
+      }
+    },
+    {
+      "slug": "transit-centre",
+      "family": "disaster-relief",
+      "name": "Transit centres",
+      "covers": "Family rooms, kitchens and responder base camps",
+      "state": "coming-soon",
+      "icon": "staff-housing",
+      "picture": "Concept render from above of a transit centre: rows of family rooms, wash blocks and a kitchen hall inside a fence",
+      "page": {
+        "noun": "transit centre",
+        "title": "Transit centres and base camps | Unicon Africa",
+        "meta": "Lockable family rooms, toilets and showers, a kitchen hall and a reception for 100, 250 or 500 people. Also a base camp for responders. Opening 2027.",
+        "status": "The transit centre is part of the disaster relief range, which opens in 2027. The sample designs are drawn, and engineers still have to confirm them for each site.",
+        "h1": "Transit centres",
+        "green": "A place to arrive.",
+        "lead": "Lockable family rooms, clean toilets and showers, a kitchen and mess hall, and a reception with a health room. Between emergencies it works as a base camp for response teams.",
+        "alt": "Concept render from above of the medium transit centre: rows of family rooms, wash blocks, kitchens and a reception block inside a fence",
+        "wa": "Hi Unicon, I would like to know more about transit centres.",
+        "subject": "Transit centre enquiry",
+        "facts": [
+          [
+            "100, 250 or 500",
+            "people"
+          ],
+          [
+            "17,7 m²",
+            "a room for each family"
+          ],
+          [
+            "4",
+            "standard blocks"
+          ],
+          [
+            "40 to 200",
+            "responders, as a base camp"
+          ]
+        ],
+        "why": {
+          "h2": "A door that locks",
+          "text": [
+            "People who arrive with what they could carry need a safe night first. A shared hall gives them a roof and very little else.",
+            "Here every family has a room with its own door on a shaded verandah. It is a permanent building, so the same rooms can house response teams, two to a room, when they are not needed for families."
+          ]
+        },
+        "blocks": {
+          "h2": "Four blocks, one kit",
+          "intro": "All four share one section and one set of details. Rows, wash blocks and kitchens are added as numbers grow.",
+          "items": [
+            {
+              "name": "Family rooms",
+              "size": "Rows of ten",
+              "text": "Rooms of 17,7 m² for five people, each with a lockable door and windows on two sides."
+            },
+            {
+              "name": "Ablution block",
+              "size": "7 toilets and 5 showers",
+              "text": "Separate sides for women and men, a step-free toilet and shower, and wash troughs outside."
+            },
+            {
+              "name": "Kitchen and mess hall",
+              "size": "64 seats",
+              "text": "A food store, a kitchen for large pots and a serving hatch into the hall."
+            },
+            {
+              "name": "Reception and store",
+              "size": "Beside the gates",
+              "text": "Registration, an office, a health screening room and a lockable relief store."
+            }
+          ]
+        },
+        "spec": {
+          "h2": "What is included",
+          "cols": [
+            [
+              "In the buildings",
+              [
+                "Family rooms with lockable doors",
+                "Toilets, showers and wash troughs",
+                "Kitchens, food stores and mess halls",
+                "Reception, office and health room"
+              ]
+            ],
+            [
+              "On the site",
+              [
+                "Rainwater tanks",
+                "Solar area lights at the wash blocks and kitchens",
+                "Septic tanks and soakaways",
+                "Open ground for assembly and play"
+              ]
+            ],
+            [
+              "How it is built",
+              [
+                "Concrete block walls with a concrete ring beam",
+                "Timber trusses made on site",
+                "Galvanised corrugated sheeting",
+                "Steel windows, plaster and paint"
+              ]
+            ]
+          ]
+        },
+        "sizes": {
+          "h2": "Three sizes",
+          "intro": "People are counted at five to a room for families and two to a room for responders. The layout is set again for each site.",
+          "cols": [
+            "Small",
+            "Medium",
+            "Large"
+          ],
+          "rows": [
+            [
+              "People, in families",
+              "100",
+              "250",
+              "500"
+            ],
+            [
+              "Or responders",
+              "40",
+              "100",
+              "200"
+            ],
+            [
+              "Family rooms",
+              "20",
+              "50",
+              "100"
+            ],
+            [
+              "Toilets and showers",
+              "7 and 5",
+              "14 and 10",
+              "28 and 20"
+            ],
+            [
+              "Mess hall seats",
+              "64",
+              "128",
+              "256"
+            ],
+            [
+              "Rainwater storage",
+              "45 000 litres",
+              "95 000 litres",
+              "190 000 litres"
+            ],
+            [
+              "Buildings",
+              "738 m²",
+              "1 555 m²",
+              "3 109 m²"
+            ],
+            [
+              "Site, as drawn",
+              "100 x 48 m",
+              "100 x 80 m",
+              "100 x 128 m"
+            ]
+          ],
+          "alts": [
+            "Concept render from above of the centre for 100 people",
+            "Concept render from above of the centre for 250 people",
+            "Concept render from above of the centre for 500 people"
+          ]
+        },
+        "fits": {
+          "h2": "Who it is for",
+          "items": [
+            [
+              "Governments and border districts",
+              "A place to receive, register and rest people on the move."
+            ],
+            [
+              "Relief agencies",
+              "Rooms for families in one emergency and for teams in the next."
+            ],
+            [
+              "Municipalities",
+              "Emergency housing that can take people the same day once it is built."
+            ]
+          ]
+        },
+        "gallery": [],
+        "faq": [
+          [
+            "How long do people stay?",
+            "A transit centre is planned for days or weeks, not years. A longer stay needs more space for each person."
+          ],
+          [
+            "Can it start small?",
+            "Yes. The smallest centre takes 100 people. Rows, wash blocks and kitchens can be added in the same pattern."
+          ],
+          [
+            "What if there is no sewer?",
+            "The design has septic tanks and soakaways. A soil test shows whether the ground can take them."
+          ],
+          [
+            "Is the design final?",
+            "No. These are sample designs. A registered engineer confirms the structure for your site and your country before anything is built."
+          ],
+          [
+            "How is a project priced?",
+            "We price each project for its country and its site. Tell us where it is, how many people it must take and which services are on site."
+          ],
+          [
+            "When can we order?",
+            "The range opens in 2027. Until then we take this work on as an ordinary contract."
+          ]
+        ],
+        "countries": {
+          "h2": "Planned for seven countries",
+          "text": "The range covers Southern and East Africa. Each project is designed for its own soil, wind, flood level and local authority. The sample design is for inland wind, so a cyclone coast needs its own structural design."
+        }
+      }
+    },
+    {
+      "slug": "crossing-package",
+      "family": "disaster-relief",
+      "name": "Crossing packages",
+      "covers": "Drifts, culverts, bridge abutments and footbridges",
+      "state": "coming-soon",
+      "icon": "bridges",
+      "picture": "Concept render of a concrete slab culvert crossing with a pickup driving over it and people walking",
+      "page": {
+        "noun": "river crossing",
+        "title": "River crossings after a flood | Unicon Africa",
+        "meta": "Six river crossings to reopen a route after a flood: three for vehicles and three for people on foot, from a low drift to a 30 m footbridge. Opening 2027.",
+        "status": "The crossing package is part of the disaster relief range, which opens in 2027. The sample designs are drawn, and engineers still have to confirm them for each site.",
+        "h1": "Crossing packages",
+        "green": "Reopen the route.",
+        "lead": "River crossings to use again after a flood. Three are for vehicles and three are for people on foot, each designed as a sample and measured, to be engineered for your river.",
+        "alt": "Concept render of the slab culvert crossing: a concrete deck on three openings with a pickup driving over it",
+        "wa": "Hi Unicon, I would like to know more about river crossings.",
+        "subject": "River crossing enquiry",
+        "enquiry": "civil",
+        "behind": [
+          "Bridges and roads we have completed",
+          "build/civil-engineering.html"
+        ],
+        "facts": [
+          [
+            "6",
+            "crossings to choose from"
+          ],
+          [
+            "4,2 m",
+            "clear roadway for vehicles"
+          ],
+          [
+            "2,0 m",
+            "clear path on the footbridges"
+          ],
+          [
+            "10 to 30 m",
+            "footbridge length, longer on request"
+          ]
+        ],
+        "why": {
+          "h2": "One lost crossing can cut off a valley",
+          "text": [
+            "When a flood takes out a crossing, the clinic, the school and the market on the far bank are out of reach, and relief cannot get in.",
+            "The package gives a funder, a municipality or a road authority a starting point that is already drawn and measured. Each river then gets its own flood study and engineering before anything is built."
+          ]
+        },
+        "blocks": {
+          "h2": "Choose by the river",
+          "intro": "The banks, the flow and what has to cross decide which one fits.",
+          "items": [
+            {
+              "name": "Low banks, shallow flow",
+              "size": "Drift or foot causeway",
+              "text": "Normal flow passes underneath. In a flood the river runs over the top and the crossing is closed until the water drops."
+            },
+            {
+              "name": "Banks of about 2 m",
+              "size": "Slab culvert or one-span footbridge",
+              "text": "The deck stays level with the banks, with openings below that are sized by the flood study."
+            },
+            {
+              "name": "Wider rivers",
+              "size": "Bridge abutments or three-span footbridge",
+              "text": "Concrete abutments for a modular steel bridge from a specialist supplier, or a footbridge on two piers."
+            }
+          ]
+        },
+        "spec": {
+          "h2": "What is included",
+          "cols": [
+            [
+              "In the package",
+              [
+                "A 3D model of each crossing",
+                "Plans, sections and elevations",
+                "Quantities measured from the model",
+                "A budget for your country, on request"
+              ]
+            ],
+            [
+              "On the river",
+              [
+                "River diversion and excavation",
+                "Concrete works",
+                "Stone-filled gabions against scour",
+                "Gravel approaches",
+                "Steel railings on the footbridges"
+              ]
+            ],
+            [
+              "How it is built",
+              [
+                "Concrete mixed on site",
+                "Concrete pipes and reinforcing bar",
+                "Standard steel beams on the footbridges",
+                "Stone masonry where good stone is at hand"
+              ]
+            ]
+          ]
+        },
+        "sizes": [
+          {
+            "h2": "For vehicles",
+            "intro": "One lane with a 4,2 m clear roadway. The steel bridge on the large size is supplied and placed by a specialist.",
+            "cols": [
+              "Vented drift",
+              "Slab culvert",
+              "Bridge abutments"
+            ],
+            "pics": [
+              "size-small",
+              "size-medium",
+              "size-large"
+            ],
+            "rows": [
+              [
+                "Suits",
+                "Low banks, shallow flow",
+                "Banks of about 2 m",
+                "Banks of about 3,5 m"
+              ],
+              [
+                "Openings",
+                "Six 600 mm pipes",
+                "Three of 3,0 x 2,0 m",
+                "28 m clear"
+              ],
+              [
+                "Road above the river bed",
+                "1,0 m",
+                "2,3 m",
+                "3,6 m"
+              ],
+              [
+                "Length",
+                "22 m",
+                "11,4 m",
+                "30 m bridge"
+              ],
+              [
+                "In a flood",
+                "Closed, water runs over",
+                "Set by the flood study",
+                "Set by the flood study"
+              ]
+            ],
+            "alts": [
+              "Concept render of a low concrete drift with pipe openings and a pickup crossing",
+              "Concept render from above of a slab culvert with a pickup on it",
+              "Concept render from above of a steel bridge on concrete abutments"
+            ]
+          },
+          {
+            "h2": "For people on foot",
+            "intro": "Ramps on all three are at 1 in 12, for wheelchairs, bicycles and barrows.",
+            "cols": [
+              "Foot causeway",
+              "One-span footbridge",
+              "Three-span footbridge"
+            ],
+            "pics": [
+              "foot-small",
+              "foot-medium",
+              "foot-large"
+            ],
+            "rows": [
+              [
+                "Suits",
+                "Low banks, shallow flow",
+                "Gully about 9 m wide",
+                "River about 30 m wide"
+              ],
+              [
+                "Clear path",
+                "1,5 m",
+                "2,0 m",
+                "2,0 m"
+              ],
+              [
+                "Path above the river bed",
+                "0,75 m",
+                "2,6 m",
+                "4,0 m"
+              ],
+              [
+                "Length",
+                "12 m",
+                "10 m",
+                "30 m"
+              ],
+              [
+                "In a flood",
+                "Closed, water runs over",
+                "Set by the flood study",
+                "Set by the flood study"
+              ]
+            ],
+            "alts": [
+              "Concept render from above of a low concrete causeway for people on foot",
+              "Concept render from above of a single-span footbridge",
+              "Concept render from above of a three-span footbridge"
+            ]
+          }
+        ],
+        "fits": {
+          "h2": "Who it is for",
+          "items": [
+            [
+              "Municipalities and road authorities",
+              "A drawn and measured starting point for a crossing that has washed away."
+            ],
+            [
+              "Relief agencies and NGOs",
+              "A footbridge or a causeway that reconnects a community."
+            ],
+            [
+              "Donors and CSI programmes",
+              "One crossing, or several along the same road."
+            ]
+          ]
+        },
+        "gallery": [],
+        "faq": [
+          [
+            "Is it engineered?",
+            "Not yet. A registered engineer does the flood study, the ground investigation and the structural design for each river, and may change the type, the size or the founding depth."
+          ],
+          [
+            "What vehicles can it carry?",
+            "The sample designs do not state a load. The engineer sets it for the vehicles that must cross."
+          ],
+          [
+            "Can a footbridge be longer than 30 m?",
+            "Yes. The deck repeats in 10 m spans on piers. A crossing without piers needs a different bridge."
+          ],
+          [
+            "What do you need from us?",
+            "The position of the crossing, the channel width and bank height with photos, what must cross, and your funding dates."
+          ],
+          [
+            "How is a project priced?",
+            "We price each project for its country and its site. Send us the position and a few photos to start."
+          ],
+          [
+            "When can we order?",
+            "The range opens in 2027. Until then we take crossings on as an ordinary contract."
+          ]
+        ],
+        "countries": {
+          "h2": "Planned for seven countries",
+          "text": "The range covers Southern and East Africa. Each project is designed for its own soil, wind, flood level and local authority. The sample design is for inland wind, so a cyclone coast needs its own structural design."
+        }
+      }
+    },
+    {
+      "slug": "fire-rebuild-kit",
+      "family": "disaster-relief",
+      "name": "Fire rebuild kits",
+      "covers": "Starter homes and spaced layouts after a settlement fire",
+      "state": "coming-soon",
+      "icon": "community-housing",
+      "picture": "Concept render of a fire rebuild starter home: solid side walls that rise above a steel roof, a green door and a window",
+      "page": {
+        "noun": "fire rebuild",
+        "title": "Fire rebuild kits for settlements | Unicon Africa",
+        "meta": "A masonry starter home of 24 m² and a settlement layout with open gaps, planned together for rebuilding after a fire. 1, 50 or 250 homes. Opening 2027.",
+        "status": "The fire rebuild kit is part of the disaster relief range, which opens in 2027. The sample designs are drawn, and the walls and safety distances still have to be proved against the fire rules for each site.",
+        "h1": "Fire rebuild kits",
+        "green": "Rebuild with space between.",
+        "lead": "A block starter home and a settlement layout, planned together, for communities that rebuild after a fire in an informal settlement.",
+        "alt": "Concept render of the starter home: plastered block walls that rise above a steel roof at the sides, with a green door and a window in front",
+        "wa": "Hi Unicon, I would like to know more about the fire rebuild kit.",
+        "subject": "Fire rebuild kit enquiry",
+        "facts": [
+          [
+            "24 m²",
+            "one-room starter home"
+          ],
+          [
+            "2,0 m",
+            "kept open between homes"
+          ],
+          [
+            "2",
+            "doors, front and back"
+          ],
+          [
+            "4,0 m",
+            "gravel lane at every home"
+          ]
+        ],
+        "why": {
+          "h2": "Space is part of the kit",
+          "text": [
+            "Fire moves through a settlement when homes touch. Rebuilding in the same place in the same way leaves the next fire the same path.",
+            "This kit plans the home and the layout together. Each household gets its own plot on a lane, with gaps that stay open and room at the back to add on later."
+          ]
+        },
+        "blocks": {
+          "h2": "The home and the ground around it",
+          "intro": "The home is built once and stays. The family adds a bay at the back when it can.",
+          "items": [
+            {
+              "name": "Starter home",
+              "size": "4,0 x 6,0 m inside",
+              "text": "One room with a concrete floor, plastered block walls and a steel roof. No timber in the roof or anywhere else in the base unit."
+            },
+            {
+              "name": "The plot",
+              "size": "6,3 x 13,5 m",
+              "text": "Room for the home, a gap of 2,0 m between homes and one more bay of 4,28 x 2,72 m at the back."
+            },
+            {
+              "name": "The block",
+              "size": "50 homes in five rows",
+              "text": "Rows no longer than 63 m, gravel lanes open at both ends, and a strip kept clear for assembly and a water point."
+            }
+          ]
+        },
+        "spec": {
+          "h2": "What is included",
+          "cols": [
+            [
+              "In the home",
+              [
+                "Two steel doors, so there is a second way out",
+                "A smoke alarm",
+                "A wired electrical ready board, for light and cooking without a flame",
+                "Two windows"
+              ]
+            ],
+            [
+              "Planned with the municipality",
+              [
+                "Water, toilets and drainage",
+                "Lighting and hydrants",
+                "Clearing the burnt ground",
+                "The land and the layout approval"
+              ]
+            ],
+            [
+              "How it is built",
+              [
+                "140 mm concrete block walls, plastered",
+                "Side walls with no openings, carried 300 mm above the roof",
+                "Steel sheeting on steel purlins",
+                "Concrete floor and strip footings"
+              ]
+            ]
+          ]
+        },
+        "sizes": {
+          "h2": "One home, a block or a neighbourhood",
+          "intro": "People are counted at five to a home.",
+          "cols": [
+            "Single home",
+            "Block",
+            "Neighbourhood"
+          ],
+          "pics": [
+            "size-small",
+            "size-medium",
+            "size-large"
+          ],
+          "rows": [
+            [
+              "Homes",
+              "1",
+              "50",
+              "250"
+            ],
+            [
+              "People",
+              "5",
+              "250",
+              "1 250"
+            ],
+            [
+              "Ground",
+              "6,3 x 13,5 m",
+              "63 x 97,5 m",
+              "221 x 219 m"
+            ],
+            [
+              "Area",
+              "85 m²",
+              "0,61 ha",
+              "4,84 ha"
+            ]
+          ],
+          "alts": [
+            "Concept render of a single starter home",
+            "Concept render from above of a block of 50 homes in five rows",
+            "Concept render from above of a neighbourhood of 250 homes"
+          ]
+        },
+        "fits": {
+          "h2": "Who it is for",
+          "items": [
+            [
+              "Municipalities and housing departments",
+              "A layout and a home to rebuild with, planned together."
+            ],
+            [
+              "NGOs and community groups",
+              "A starter home that a family can add to."
+            ],
+            [
+              "Corporate funders",
+              "One home, a row or a whole block to fund."
+            ]
+          ]
+        },
+        "gallery": [
+          [
+            "lane",
+            "Concept render along a lane in the block of 50 homes"
+          ],
+          [
+            "high",
+            "Concept render of the starter home from above, showing the side walls that rise above the roof"
+          ]
+        ],
+        "faq": [
+          [
+            "Are the walls fire rated?",
+            "No rating is claimed. The side walls are concrete block with no openings, but the rating and the distances between homes have to be proved by a competent person against the fire rules of the place."
+          ],
+          [
+            "Can the family extend the home?",
+            "Yes, by one bay at the back. The gaps at the sides and the lanes have to stay open."
+          ],
+          [
+            "Are toilets and water included?",
+            "No. They are planned with the municipality, and each block keeps a strip open for them."
+          ],
+          [
+            "Is the design final?",
+            "No. These are sample designs. A registered engineer confirms the structure for your site and your country before anything is built."
+          ],
+          [
+            "How is a project priced?",
+            "We price each project for its country and its site. Tell us where it is, how many households lost their homes and what land is available."
+          ],
+          [
+            "When can we order?",
+            "The range opens in 2027. Until then we take this work on as an ordinary contract."
+          ]
+        ],
+        "countries": {
+          "h2": "Planned for seven countries",
+          "text": "The range covers Southern and East Africa. Each project is designed for its own soil, wind, flood level and local authority. The sample design is for inland wind, so a cyclone coast needs its own structural design."
+        }
+      }
     }
-  ]
+  ],
+  "look": {
+    "h2": "A first look at the designs",
+    "intro": "Concept renders from the community and disaster relief ranges. More follow as each design is finished.",
+    "items": [
+      [
+        "retail-centres",
+        "hero-small",
+        "Retail centres",
+        "Concept render of a retail centre: a covered walkway along the shopfronts and shade trees beside the parking"
+      ],
+      [
+        "crossing-package",
+        "size-medium",
+        "Crossing packages",
+        "Concept render from above of a slab culvert crossing with a pickup on it"
+      ],
+      [
+        "sport-facilities",
+        "gallery-04",
+        "Sport facilities",
+        "Concept render of people playing on a blue sports court"
+      ],
+      [
+        "core-house",
+        "hero-small",
+        "Core houses",
+        "Concept render from above of a small block house with a dark steel roof and a green water tank"
+      ],
+      [
+        "fuel-stations",
+        "hero-small",
+        "Fuel stations",
+        "Concept render of a fuel station: a level canopy over the pumps, a shop behind it and a price sign at the road"
+      ],
+      [
+        "crossing-package",
+        "foot-large",
+        "Footbridges",
+        "Concept render from above of a three-span footbridge over a river"
+      ],
+      [
+        "courts-and-offices",
+        "gallery-04",
+        "Courts & offices",
+        "Concept render of the inside of a small courtroom with timber benches"
+      ],
+      [
+        "hospitals",
+        "gallery-01",
+        "Hospitals",
+        "Concept render from above of a hospital: ward blocks joined by covered walkways"
+      ]
+    ]
+  }
 }
