@@ -238,7 +238,7 @@ def product_card(p: dict, pictured: bool = False) -> str:
                 </li>"""
 
 
-def status_band(doc: dict, what: str) -> str:
+def status_band(doc: dict, what: str, enquiry: str = "") -> str:
     """Said in words, on every page, because grey is not a statement."""
     return f"""    <section class="border-b border-unicon-border bg-unicon-green-tint" aria-labelledby="status-heading">
         <div class="mx-auto max-w-[90rem] px-6 py-8 sm:px-8 lg:px-12">
@@ -250,7 +250,7 @@ def status_band(doc: dict, what: str) -> str:
                         on as an ordinary contract: tell us what you need built and we will price it.
                     </p>
                 </div>
-                <a href="{BASE}/contact.html" target="_top" class="shrink-0 whitespace-nowrap rounded-sm bg-unicon-green px-7 py-4 text-center text-[10px] font-bold uppercase tracking-widest text-white transition-colors hover:bg-unicon-black">
+                <a href="{BASE}/contact.html{enquiry}" target="_top" class="shrink-0 whitespace-nowrap rounded-sm bg-unicon-green px-7 py-4 text-center text-[10px] font-bold uppercase tracking-widest text-white transition-colors hover:bg-unicon-black">
                     Talk to us now
                 </a>
             </div>
@@ -489,6 +489,11 @@ def product_body(doc: dict, p: dict) -> str:
     g, slug, launch = p["page"], p["slug"], doc["launch"]
     fam = doc["fams"][p["family"]]
     mail = f"mailto:info@uniconsa.co.za?subject={quote(g['subject'])}"
+    # Every enquiry from this page names the solution it came from, the same
+    # way the home page cards do. These used to go to the general building or
+    # civil queue, which threw away the one thing worth knowing: which
+    # solution the reader was looking at when they decided to ask.
+    named = "?about=solutions&amp;solution=" + quote(p["name"])
 
     facts = "\n".join(f"""                <div class="border-l-2 border-unicon-green pl-5">
                     <dd class="text-2xl font-extrabold tracking-tight text-unicon-black sm:text-3xl">{e(v)}</dd>
@@ -566,7 +571,7 @@ def product_body(doc: dict, p: dict) -> str:
                 <h1 class="mt-5 text-4xl font-black uppercase leading-[0.95] tracking-tighter text-unicon-black sm:text-5xl xl:text-6xl">{e(g['h1'])}<br><span class="text-unicon-green">{e(g['green'])}</span></h1>
                 <p class="mt-7 max-w-xl text-lg font-light leading-relaxed text-unicon-ink-soft">{e(g['lead'])}</p>
                 <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-                    <a href="{BASE}/contact.html?about={g.get('enquiry', 'building')}" target="_top" class="bg-unicon-green px-7 py-4 text-center text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-unicon-black">Enquire about {e(p['name'].lower())}</a>
+                    <a href="{BASE}/contact.html{named}" target="_top" class="bg-unicon-green px-7 py-4 text-center text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-unicon-black">Enquire about {e(p['name'].lower())}</a>
                     {second} class="border border-unicon-black px-7 py-4{nowrap} text-center text-xs font-bold uppercase tracking-widest text-unicon-black transition-colors hover:bg-unicon-black hover:text-white">{second_text}</a>
                 </div>
             </div>
@@ -577,7 +582,7 @@ def product_body(doc: dict, p: dict) -> str:
         </div>
     </header>
 
-{status_band(doc, g.get("status") or f'{p["name"]} opens in {launch} as part of the Rural Solutions range.') if soon else ''}
+{status_band(doc, g.get("status") or f'{p["name"]} opens in {launch} as part of the Rural Solutions range.', named) if soon else ''}
 
     <section class="bg-white py-16 md:py-20" aria-labelledby="why-heading">
         <div class="{WRAP}">

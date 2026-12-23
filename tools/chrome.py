@@ -22,6 +22,7 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -693,14 +694,24 @@ SECTOR_KEYS = {
     "Residential & Estate": ("building", "building"),
 }
 PROJECT_PAGES = json.load(open(os.path.join(ROOT, "tools", "project_pages.json"), encoding="utf-8"))
-# Rural Solutions products with a page of their own.
+# Rural Solutions solutions with a page of their own.
+#
+# These used to send their enquiries to the general building or civil queue,
+# which lost the one fact worth keeping: which solution the reader was looking
+# at when they decided to ask. Every one now carries the "solutions" enquiry
+# type and the solution's own name, the same way the home page cards do, so
+# the subject line, the hidden field and the solution_enquiry event in GA4 all
+# say which it was.
+_RS_PRODUCTS = json.load(open(os.path.join(ROOT, "tools", "products.json"),
+                              encoding="utf-8"))["products"]
 PRODUCT_PAGES = {
-    p["slug"]: (p["page"].get("enquiry") or
-                {"community": "building", "infrastructure": "civil", "agri-engineering": "agri",
-                 "disaster-relief": "building"}[p["family"]],
-                p["page"].get("noun") or p["name"].lower())
-    for p in json.load(open(os.path.join(ROOT, "tools", "products.json"), encoding="utf-8"))["products"]
-    if p.get("page")}
+    p["slug"]: ("solutions", p["page"].get("noun") or p["name"].lower())
+    for p in _RS_PRODUCTS if p.get("page")}
+# slug -> the name as the range writes it, for the &solution= parameter.
+SOLUTION_NAMES = {p["slug"]: p["name"] for p in _RS_PRODUCTS if p.get("page")}
+SOLUTION_NAMES.update({f["slug"]: f["name"] for f in
+                       json.load(open(os.path.join(ROOT, "tools", "products.json"),
+                                      encoding="utf-8"))["families"]})
 
 
 # An article ends and the reader is left on a page with no next step. Each one
@@ -801,6 +812,14 @@ def enquiry(page: str) -> str:
             f"If you have {article} {words} project coming up, tell us what you are planning. "
             f"We reply within one business day.")
     projects = article_projects(page) if page.startswith("communications/insights/") else ""
+    # On a Rural Solutions page the link carries the solution's own name, so
+    # the contact form opens knowing which one prompted the enquiry.
+    named, cta = "", "Discuss a project"
+    if page.startswith("solutions/"):
+        name = SOLUTION_NAMES.get(page[len("solutions/"):-len(".html")])
+        if name:
+            named = "&solution=" + urllib.parse.quote(name)
+            cta = "Enquire about this solution"
     return f"""    <section class="bg-unicon-black text-white" aria-labelledby="enquiry-heading">
         <div class="max-w-[90rem] mx-auto px-6 sm:px-8 lg:px-12 py-14 md:py-16">
 {projects}            <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
@@ -809,8 +828,8 @@ def enquiry(page: str) -> str:
                     <p class="mt-3 text-sm md:text-base font-light leading-relaxed text-gray-300">{line}</p>
                 </div>
                 <div class="flex flex-col sm:flex-row gap-3 shrink-0">
-                    <a href="{BASE}/contact.html?about={key}" target="_top" class="px-7 py-4 bg-unicon-green text-white font-bold uppercase tracking-widest text-xs text-center rounded-sm transition-colors hover:bg-white hover:text-unicon-black">
-                        Discuss a project
+                    <a href="{BASE}/contact.html?about={key}{named}" target="_top" class="px-7 py-4 bg-unicon-green text-white font-bold uppercase tracking-widest text-xs text-center rounded-sm transition-colors hover:bg-white hover:text-unicon-black">
+                        {cta}
                     </a>
                     <a href="https://wa.me/27664834709?text=Hello%20Unicon%2C%20I%20have%20an%20enquiry%20regarding%20your%20services." target="_blank" rel="noopener noreferrer" class="px-7 py-4 border border-gray-600 text-white font-bold uppercase tracking-widest text-xs text-center rounded-sm transition-colors hover:border-white">
                         <i class="fa-brands fa-whatsapp mr-2"></i>WhatsApp
