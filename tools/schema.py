@@ -354,10 +354,11 @@ def blocks_for(page: str, s: str) -> list:
                     "name": title_of(s), "description": meta(s, "description"), "url": url(page),
                     "isPartOf": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID},
                     "about": {"@type": "Thing", "name": pr["name"], "description": pr["page"]["lead"]}})
-        out.append({"@context": "https://schema.org", "@type": "FAQPage",
-                    "mainEntity": [{"@type": "Question", "name": q,
-                                    "acceptedAnswer": {"@type": "Answer", "text": a}}
-                                   for q, a in pr["page"]["faq"]]})
+        if pr["page"].get("faq"):
+            out.append({"@context": "https://schema.org", "@type": "FAQPage",
+                        "mainEntity": [{"@type": "Question", "name": q,
+                                        "acceptedAnswer": {"@type": "Answer", "text": a}}
+                                       for q, a in pr["page"]["faq"]]})
 
     if page in ABOUT and "AboutPage" not in have:
         out.append({"@context": "https://schema.org", "@type": "AboutPage",

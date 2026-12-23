@@ -77,7 +77,81 @@
       "name": "Clinics",
       "covers": "Clinics, with a maternity block in the large size",
       "state": "coming-soon",
-      "picture": "Concept render of a clinic: long single-storey blocks with covered walkways either side of a court"
+      "picture": "Concept render of two long white clinic blocks with verandahs facing each other across a courtyard",
+      "page": {
+        "short": true,
+        "title": "Rural clinics in three sizes | Unicon Africa",
+        "meta": "A health post, a clinic or a health centre with maternity. Standard designs with 2, 4 or 8 consulting rooms, built with local materials across southern Africa.",
+        "h1": "Clinics",
+        "green": "Care within reach.",
+        "lead": "A health post, a clinic or a health centre with maternity, planned around a shaded courtyard where patients wait and staff can see everyone.",
+        "alt": "Concept render of two long white clinic blocks with verandahs facing each other across a courtyard",
+        "aerial_alt": "Concept render of the clinic from the air: two blocks under grey steel roofs with a courtyard between them",
+        "wa": "Hi Unicon, I would like to know more about clinics.",
+        "subject": "Clinics enquiry (UA-PD-01)",
+        "who": "Health departments, mission hospitals, NGOs, mines and farms that need primary care close to where people live.",
+        "cols": [
+          "Health post",
+          "Clinic",
+          "Health centre"
+        ],
+        "rows": [
+          [
+            "Consulting rooms",
+            "2",
+            "4",
+            "8"
+          ],
+          [
+            "Beds",
+            "none",
+            "2",
+            "9"
+          ],
+          [
+            "Rooms in all",
+            "13",
+            "20",
+            "37"
+          ],
+          [
+            "Floor area",
+            "171 m²",
+            "288 m²",
+            "577 m²"
+          ],
+          [
+            "Verandah",
+            "88 m²",
+            "149 m²",
+            "297 m²"
+          ]
+        ],
+        "included": [
+          "Consulting rooms, emergency room and dispensary",
+          "Separate room for patients who cough",
+          "Verandahs wide enough to wait on",
+          "Public, staff and accessible toilets",
+          "Waste store, sluice and staff room",
+          "Delivery and postnatal rooms in the large size"
+        ],
+        "materials": [
+          "Local brick walls, plastered and painted, in South Africa",
+          "Local concrete block walls in the other countries",
+          "Steel roof sheeting on pine or local timber trusses",
+          "Rainwater tanks at the blocks"
+        ],
+        "buyer": [
+          "A cleared site with a road to it",
+          "Water and power brought to the boundary",
+          "Medical equipment, beds and loose furniture"
+        ],
+        "noun": "clinic",
+        "plan": "Medium clinic: two blocks around a courtyard",
+        "plan_w": 1600,
+        "plan_h": 1194,
+        "noun_a": "a clinic"
+      }
     },
     {
       "slug": "hospitals",
@@ -85,7 +159,89 @@
       "name": "Hospitals",
       "covers": "Hospitals with 12, 24 or 48 beds",
       "state": "coming-soon",
-      "picture": "Concept render of a hospital court: two ward blocks with covered verandahs facing each other across a lawn"
+      "picture": "Concept render of the hospital entrance with a pierced block screen, a water tank and visitors on the path",
+      "page": {
+        "short": true,
+        "title": "District hospitals in three sizes | Unicon Africa",
+        "meta": "District hospitals with 12, 24 or 48 ward beds, in pavilions along one covered street. Standard designs built with local materials across southern Africa.",
+        "h1": "Hospitals",
+        "green": "Ward by ward.",
+        "lead": "A district hospital in pavilions along one covered street, with 12, 24 or 48 ward beds and garden courts between the wards.",
+        "alt": "Concept render of the hospital entrance with a pierced block screen, a water tank and visitors on the path",
+        "aerial_alt": "Concept render of the hospital from the air: seven roofed blocks joined by a covered street",
+        "wa": "Hi Unicon, I would like to know more about hospitals.",
+        "subject": "Hospitals enquiry (UA-PD-02)",
+        "who": "Health departments, mission and private hospital groups, and mines serving districts far from the nearest hospital.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Ward beds",
+            "12",
+            "24",
+            "48"
+          ],
+          [
+            "Isolation beds",
+            "1",
+            "2",
+            "4"
+          ],
+          [
+            "Delivery rooms",
+            "1",
+            "2",
+            "3"
+          ],
+          [
+            "Consulting rooms",
+            "2",
+            "4",
+            "6"
+          ],
+          [
+            "Buildings",
+            "4",
+            "7",
+            "12"
+          ],
+          [
+            "Floor area",
+            "670 m²",
+            "1 195 m²",
+            "2 195 m²"
+          ]
+        ],
+        "included": [
+          "Outpatient, emergency and treatment rooms",
+          "Ward pavilions with a nurse station in each",
+          "Delivery rooms and a mother and child clinic",
+          "Laboratory, dispensary and sterile store",
+          "Kitchen, laundry and service yard",
+          "Isolation rooms with their own toilet and shower"
+        ],
+        "materials": [
+          "Local brick walls, plastered and painted, in South Africa",
+          "Local concrete block walls in the other countries",
+          "Steel roof sheeting on pine or local timber trusses",
+          "Rainwater tanks at the blocks"
+        ],
+        "buyer": [
+          "A cleared site with a road to it",
+          "Water and power brought to the boundary",
+          "Fence and gates",
+          "Medical equipment, beds and loose furniture",
+          "Specialist fit-out of an operating theatre"
+        ],
+        "noun": "hospital",
+        "plan": "Medium hospital: seven buildings on one covered street",
+        "plan_w": 1600,
+        "plan_h": 1101,
+        "noun_a": "a hospital"
+      }
     },
     {
       "slug": "schools",
@@ -93,7 +249,87 @@
       "name": "Schools",
       "covers": "Classrooms, laboratory and media rooms, a hall",
       "state": "coming-soon",
-      "picture": "Concept render of a school from above: classroom blocks around a courtyard with sports courts in front"
+      "picture": "Concept render of learners in white shirts walking along the shaded veranda of a classroom block",
+      "page": {
+        "short": true,
+        "title": "Rural schools for 310 to 930 learners | Unicon Africa",
+        "meta": "A complete school for 310, 620 or 930 learners, with Grade R, laboratory and media room. Standard designs built with local materials across southern Africa.",
+        "h1": "Schools",
+        "green": "Room to learn.",
+        "lead": "A complete school of one, two or three streams, with Grade R, a science laboratory and a media room, set around shaded courts and a sports field.",
+        "alt": "Concept render of learners in white shirts walking along the shaded veranda of a classroom block",
+        "aerial_alt": "Concept render of the school from the air: green-roofed classroom blocks in rows, with a guard house at the gate",
+        "wa": "Hi Unicon, I would like to know more about schools.",
+        "subject": "Schools enquiry (UA-PD-03)",
+        "who": "Education departments, school trusts, mission schools and companies putting social investment into the communities around them.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Learners",
+            "310",
+            "620",
+            "930"
+          ],
+          [
+            "Classrooms",
+            "7 + Grade R",
+            "14 + 2 Grade R",
+            "21 + 3 Grade R"
+          ],
+          [
+            "Laboratories",
+            "1",
+            "1",
+            "2"
+          ],
+          [
+            "Media and computer rooms",
+            "1",
+            "1",
+            "2"
+          ],
+          [
+            "Floor area",
+            "1 064 m²",
+            "1 804 m²",
+            "2 789 m²"
+          ],
+          [
+            "Site",
+            "175 x 112 m",
+            "210 x 127 m",
+            "210 x 144 m"
+          ]
+        ],
+        "included": [
+          "Classrooms with covered verandas",
+          "Grade R rooms with their own toilets",
+          "Science laboratory, media and computer room",
+          "Staff and administration block",
+          "Kitchen and tuck shop",
+          "Guard house, playground and sports field",
+          "Hall in the large size"
+        ],
+        "materials": [
+          "Local brick walls, plastered and painted, in South Africa",
+          "Local concrete block walls in the other countries",
+          "Steel roof sheeting on pine or local timber trusses"
+        ],
+        "buyer": [
+          "A cleared site with a road to it",
+          "Water and power brought to the boundary",
+          "Laboratory benches, computers and books"
+        ],
+        "noun": "school",
+        "plan": "Medium school: teaching blocks, assembly court and sports field",
+        "plan_w": 1600,
+        "plan_h": 1019,
+        "noun_a": "a school"
+      }
     },
     {
       "slug": "colleges-and-universities",
@@ -101,7 +337,87 @@
       "name": "Colleges & universities",
       "covers": "Skills centres, vocational colleges, campuses",
       "state": "coming-soon",
-      "picture": "Concept render of a college courtyard: a shade tree, stone piers and covered walkways between teaching blocks"
+      "picture": "Concept render of a stone seat under a tree in the college court, with covered walkways on both sides",
+      "page": {
+        "short": true,
+        "title": "Colleges and campuses for rural areas | Unicon Africa",
+        "meta": "A skills centre, a vocational college or a campus for 210 to 680 students, with workshops, lecture rooms and student housing. Built with local materials.",
+        "h1": "Colleges & universities",
+        "green": "Skills where the work is.",
+        "lead": "From a skills centre with two workshops to a campus for 680 students, set out along a planted walk with rooms to live in close by.",
+        "alt": "Concept render of a stone seat under a tree in the college court, with covered walkways on both sides",
+        "aerial_alt": "Concept render of the college from the air: teaching blocks along a planted walk, with student housing beside them",
+        "wa": "Hi Unicon, I would like to know more about colleges & universities.",
+        "subject": "Colleges & universities enquiry (UA-PD-04)",
+        "who": "Colleges, universities, training authorities, mines and agricultural groups that train people where the work is.",
+        "cols": [
+          "Skills centre",
+          "Vocational college",
+          "Campus"
+        ],
+        "rows": [
+          [
+            "Students",
+            "210",
+            "420",
+            "680"
+          ],
+          [
+            "Student beds",
+            "none",
+            "60",
+            "120"
+          ],
+          [
+            "Workshops",
+            "2",
+            "4",
+            "8"
+          ],
+          [
+            "Lecture rooms",
+            "4",
+            "8",
+            "12"
+          ],
+          [
+            "Floor area",
+            "897 m²",
+            "3 154 m²",
+            "5 705 m²"
+          ],
+          [
+            "Site",
+            "121 x 84 m",
+            "280 x 136 m",
+            "268 x 187 m"
+          ]
+        ],
+        "included": [
+          "Workshops that open on to covered practice verandas",
+          "Lecture rooms and lecturers’ offices",
+          "Library and computer room",
+          "Student bedrooms from the medium size",
+          "Dining hall and kitchen from the medium size",
+          "Covered walkways and shade trees"
+        ],
+        "materials": [
+          "Local brick walls, plastered and painted, in South Africa",
+          "Local concrete block walls in the other countries",
+          "Steel roof sheeting on pine or local timber trusses",
+          "Rainwater tanks with first-flush diverters"
+        ],
+        "buyer": [
+          "A cleared site with a road to it",
+          "Water and power brought to the boundary",
+          "Workshop machines and tools"
+        ],
+        "noun": "college",
+        "plan": "Medium college: teaching blocks along a planted walk, with student housing",
+        "plan_w": 1600,
+        "plan_h": 853,
+        "noun_a": "a college"
+      }
     },
     {
       "slug": "ecd-centres",
@@ -109,7 +425,87 @@
       "name": "ECD centres",
       "covers": "Early childhood centres and play areas",
       "state": "coming-soon",
-      "picture": "Concept render of an early childhood centre: playrooms along a shaded verandah, with children at a sandpit in the play court"
+      "picture": "Concept render of children and carers in front of an ECD centre with a long verandah and green doors",
+      "page": {
+        "short": true,
+        "title": "ECD centres for 30 to 120 children | Unicon Africa",
+        "meta": "Early childhood centres for 30, 60 or 120 children, with playrooms, child toilets, a kitchen and a fenced garden. Built with local materials.",
+        "h1": "ECD centres",
+        "green": "A safe place to start.",
+        "lead": "Playrooms in pairs with small toilets between them, a verandah to play under when it rains, and a fenced garden every carer can see across.",
+        "alt": "Concept render of children and carers in front of an ECD centre with a long verandah and green doors",
+        "aerial_alt": "Concept render of the ECD centre from the air: three buildings with play courts between them inside a fence",
+        "wa": "Hi Unicon, I would like to know more about ECD centres.",
+        "subject": "ECD centres enquiry (UA-PD-05)",
+        "who": "Municipalities, community trusts, NGOs, farms and companies with social investment budgets.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Children",
+            "30",
+            "60",
+            "120"
+          ],
+          [
+            "Playrooms",
+            "2",
+            "4",
+            "6"
+          ],
+          [
+            "Child toilets",
+            "2",
+            "4",
+            "6"
+          ],
+          [
+            "Building",
+            "147 m²",
+            "309 m²",
+            "456 m²"
+          ],
+          [
+            "Verandah",
+            "56 m²",
+            "119 m²",
+            "175 m²"
+          ],
+          [
+            "Site",
+            "40 x 36,5 m",
+            "35,5 x 63 m",
+            "37,5 x 83 m"
+          ]
+        ],
+        "included": [
+          "Playrooms for each age group",
+          "Child-height toilets and nappy change",
+          "Kitchen",
+          "Covered verandah on the sunny side",
+          "Fenced play garden with self-closing gates",
+          "Accessible toilet and ramp"
+        ],
+        "materials": [
+          "Hollow concrete blocks that can be made near the site",
+          "Screens of open blocks for shade and air",
+          "Steel roof sheeting on pine or local timber trusses",
+          "Rainwater tanks at the blocks"
+        ],
+        "buyer": [
+          "A cleared site with a road to it",
+          "Water and power brought to the boundary",
+          "Toys and teaching material"
+        ],
+        "noun": "ECD centre",
+        "plan": "Two playrooms with the toilets between them",
+        "plan_w": 1600,
+        "plan_h": 827,
+        "noun_a": "an ECD centre"
+      }
     },
     {
       "slug": "police-stations",
@@ -117,7 +513,74 @@
       "name": "Police stations",
       "covers": "Stations with holding cells",
       "state": "coming-soon",
-      "picture": "Concept render of a face brick police station with a covered verandah along the front"
+      "picture": "Concept render of the brick gate house of a police station with its sliding gate and yard lights",
+      "page": {
+        "short": true,
+        "title": "Police stations in three sizes | Unicon Africa",
+        "meta": "Satellite, rural and district police stations with a shaded public front, victim-friendly room and holding cells. Standard designs built with local materials.",
+        "h1": "Police stations",
+        "green": "Help, closer to home.",
+        "lead": "A station with a shaded public front, private rooms for people who need to talk, and holding cells kept well apart at the back.",
+        "alt": "Concept render of the brick gate house of a police station with its sliding gate and yard lights",
+        "aerial_alt": "Concept render of the police station from the air: brick blocks inside a lit fence, with a gate house on the road",
+        "wa": "Hi Unicon, I would like to know more about police stations.",
+        "subject": "Police stations enquiry (UA-PD-06)",
+        "who": "Police services, public works departments and district administrations.",
+        "cols": [
+          "Satellite station",
+          "Rural station",
+          "District station"
+        ],
+        "rows": [
+          [
+            "Holding cells",
+            "3",
+            "4",
+            "8"
+          ],
+          [
+            "Rooms",
+            "15",
+            "27",
+            "47"
+          ],
+          [
+            "Floor area",
+            "290 m²",
+            "537 m²",
+            "1 037 m²"
+          ],
+          [
+            "Site",
+            "46 x 56 m",
+            "49 x 73 m",
+            "83 x 89 m"
+          ]
+        ],
+        "included": [
+          "Charge office and waiting verandah",
+          "Victim-friendly room and statement rooms",
+          "Commander, staff and briefing rooms",
+          "Holding cells in a block of their own",
+          "Gate house and perimeter fence with lights",
+          "Accessible toilets and ramps"
+        ],
+        "materials": [
+          "Local brick walls, plastered and painted, in South Africa",
+          "Local concrete block walls in the other countries",
+          "Steel roof sheeting on pine or local timber trusses"
+        ],
+        "buyer": [
+          "A cleared site with a road to it",
+          "Water and power brought to the boundary",
+          "Furniture, radios and computers"
+        ],
+        "noun": "police station",
+        "plan": "Public block of the small station",
+        "plan_w": 1600,
+        "plan_h": 578,
+        "noun_a": "a police station"
+      }
     },
     {
       "slug": "courts-and-offices",
@@ -125,7 +588,81 @@
       "name": "Courts & offices",
       "covers": "Courts and government offices",
       "state": "coming-soon",
-      "picture": "Concept render of a court and office building with timber trusses over a covered entrance"
+      "picture": "Concept render of the porch of a court building with timber trusses and a patterned brick screen",
+      "page": {
+        "short": true,
+        "title": "Courts and government offices | Unicon Africa",
+        "meta": "Government offices with a hearing room, or a court with one or two courtrooms and 16 or 30 offices. Standard designs built with local materials.",
+        "h1": "Courts & offices",
+        "green": "Public service, close by.",
+        "lead": "Government offices with a hearing room, or a full court with one or two courtrooms, on one site with shaded parking.",
+        "alt": "Concept render of the porch of a court building with timber trusses and a patterned brick screen",
+        "aerial_alt": "Concept render of the court and office blocks from the air, with tree-lined parking beside them",
+        "wa": "Hi Unicon, I would like to know more about courts & offices.",
+        "subject": "Courts & offices enquiry (UA-PD-07)",
+        "who": "Justice and public works departments, district councils, traditional councils and home affairs services.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Offices",
+            "8",
+            "16",
+            "30"
+          ],
+          [
+            "Courtrooms",
+            "hearing room",
+            "1",
+            "2"
+          ],
+          [
+            "Holding cells",
+            "none",
+            "3",
+            "4"
+          ],
+          [
+            "Floor area",
+            "419 m²",
+            "1 043 m²",
+            "1 819 m²"
+          ],
+          [
+            "Site",
+            "72 x 46 m",
+            "104 x 78 m",
+            "136 x 102 m"
+          ]
+        ],
+        "included": [
+          "Offices with public counters and waiting",
+          "Courtrooms of 128 m² from the medium size",
+          "Private suite for complainants",
+          "Separate ways in for judges, public and custody",
+          "Public, staff and accessible toilets",
+          "Shade trees between the parking bays"
+        ],
+        "materials": [
+          "Local brick walls, plastered and painted, in South Africa",
+          "Local concrete block walls in the other countries",
+          "Steel roof sheeting on pine or local timber trusses",
+          "Rainwater tanks that feed the garden taps"
+        ],
+        "buyer": [
+          "A cleared site with a road to it",
+          "Water and power brought to the boundary",
+          "Loose furniture, computers and recording equipment"
+        ],
+        "noun": "court or office",
+        "plan": "Medium: office block and a one-courtroom court",
+        "plan_w": 1600,
+        "plan_h": 1185,
+        "noun_a": "a court or office"
+      }
     },
     {
       "slug": "community-halls",
@@ -133,7 +670,87 @@
       "name": "Community halls",
       "covers": "Halls and multipurpose centres",
       "state": "coming-soon",
-      "picture": "Concept render of a community hall with high windows and a covered stoep along the front"
+      "picture": "Concept render of a community hall with a long veranda, high windows and people arriving",
+      "page": {
+        "short": true,
+        "title": "Community halls for 150 to 500 | Unicon Africa",
+        "meta": "Community halls for 150, 250 or 500 people, with kitchen, offices, toilets and a long veranda. Standard designs built with local materials.",
+        "h1": "Community halls",
+        "green": "Everyone under one roof.",
+        "lead": "A bright hall for 150, 250 or 500 people, with a kitchen, offices and a long veranda, ready for meetings, pension days, sport and weddings.",
+        "alt": "Concept render of a community hall with a long veranda, high windows and people arriving",
+        "aerial_alt": "Concept render of the community hall from the air, with its veranda, ramps and water tank",
+        "wa": "Hi Unicon, I would like to know more about community halls.",
+        "subject": "Community halls enquiry (UA-PD-08)",
+        "who": "Municipalities, traditional councils, churches, community trusts and companies with social investment budgets.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "People",
+            "150",
+            "250",
+            "500"
+          ],
+          [
+            "Hall",
+            "10 x 15 m",
+            "12,6 x 20 m",
+            "18 x 28 m"
+          ],
+          [
+            "Stage",
+            "none",
+            "6,6 x 3,0 m",
+            "11,7 x 3,6 m"
+          ],
+          [
+            "Toilets",
+            "7",
+            "10",
+            "16"
+          ],
+          [
+            "Floor area",
+            "250 m²",
+            "389 m²",
+            "698 m²"
+          ],
+          [
+            "Veranda",
+            "45 m²",
+            "60 m²",
+            "84 m²"
+          ]
+        ],
+        "included": [
+          "Open hall with no columns",
+          "Kitchen with a serving hatch",
+          "Offices and chair store",
+          "Foyer and separate toilets",
+          "Stage from the medium size",
+          "Covered veranda along the hall"
+        ],
+        "materials": [
+          "Local brick walls, plastered and painted, in South Africa",
+          "Local concrete block walls in the other countries",
+          "Steel roof sheeting on steel frames",
+          "Rainwater tanks"
+        ],
+        "buyer": [
+          "A cleared site with a road to it",
+          "Water and power brought to the boundary",
+          "Chairs, tables and sound equipment"
+        ],
+        "noun": "community hall",
+        "plan": "Medium hall for 250 people",
+        "plan_w": 1600,
+        "plan_h": 862,
+        "noun_a": "a community hall"
+      }
     },
     {
       "slug": "community-housing",
@@ -141,7 +758,74 @@
       "name": "Community housing",
       "covers": "Houses with two or three bedrooms",
       "state": "coming-soon",
-      "picture": "Concept render of a community house with a green steel roof and a covered stoep along the front"
+      "picture": "Concept render of a small family house with a green roof, a front stoep and pots at the door",
+      "page": {
+        "short": true,
+        "title": "Community housing, 2 or 3 bedrooms | Unicon Africa",
+        "meta": "Family houses of 42,6, 58,8 or 80,1 m² with two or three bedrooms and a front stoep, designed to grow. Built with local materials across southern Africa.",
+        "h1": "Community housing",
+        "green": "A home that can grow.",
+        "lead": "A family house with two or three bedrooms and a front stoep, designed so that the small house can grow into the bigger one later.",
+        "alt": "Concept render of a small family house with a green roof, a front stoep and pots at the door",
+        "aerial_alt": "Concept render of a group of family houses from the air, with a raised water tank at the end of the road",
+        "wa": "Hi Unicon, I would like to know more about community housing.",
+        "subject": "Community housing enquiry (UA-PD-09)",
+        "who": "Housing departments, NGOs, mines, farms and developers building homes for families.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Bedrooms",
+            "2",
+            "3",
+            "3"
+          ],
+          [
+            "Bathrooms",
+            "1",
+            "1",
+            "2"
+          ],
+          [
+            "Floor area",
+            "42,6 m²",
+            "58,8 m²",
+            "80,1 m²"
+          ],
+          [
+            "Stoep",
+            "9,1 m²",
+            "12,6 m²",
+            "17,2 m²"
+          ]
+        ],
+        "included": [
+          "Living and dining room with kitchen",
+          "Two or three bedrooms",
+          "Bathroom, and an en suite in the large house",
+          "Front stoep, shaded by the main roof",
+          "Ramp to a level front door",
+          "Rain tank"
+        ],
+        "materials": [
+          "Local brick walls, plastered and painted, in South Africa",
+          "Local concrete block walls in the other countries",
+          "Steel roof sheeting on pine or local timber trusses"
+        ],
+        "buyer": [
+          "Serviced stands with a road",
+          "Water and power brought to the boundary",
+          "Stoves, furniture and gardens"
+        ],
+        "noun": "house",
+        "plan": "Medium house, 58,8 m² with three bedrooms",
+        "plan_w": 1600,
+        "plan_h": 1508,
+        "noun_a": "a house"
+      }
     },
     {
       "slug": "staff-housing",
@@ -149,14 +833,14 @@
       "name": "Staff housing",
       "covers": "Staff and worker housing",
       "state": "coming-soon",
-      "picture": "Concept render of a row of staff houses with green steel roofs and a shaded verandah",
+      "picture": "Concept render of staff housing with a shaded verandah, brick screens and brightly painted doors",
       "page": {
         "title": "Staff housing for rural sites | Unicon Africa",
         "meta": "Staff housing for schools, clinics, farms and lodges across Africa. Two-bedroom houses and single quarters in projects of 4, 8 or 12 units. Opening 2027.",
         "h1": "Staff housing",
         "green": "A home close to work.",
         "lead": "Family houses and single quarters for the teachers, nurses, managers and workers who keep a rural site running. One project of 4, 8 or 12 units, designed, built and handed over by one team.",
-        "alt": "Concept render of a staff housing project: two single-storey blocks with green steel roofs and shaded verandahs",
+        "alt": "Concept render of staff housing with a shaded verandah, brick screens and brightly painted doors",
         "wa": "Hi Unicon, I would like to know more about staff housing.",
         "subject": "Staff housing enquiry (UA-PD-10)",
         "facts": [
@@ -390,7 +1074,87 @@
       "name": "Sport facilities",
       "covers": "Fields, courts and change rooms",
       "state": "coming-soon",
-      "picture": "Concept render of a sports facility: a running track in front of a change room building and full stands"
+      "picture": "Concept render of players on a grass field with the change rooms and a full stand behind them",
+      "page": {
+        "short": true,
+        "title": "Sport facilities in three sizes | Unicon Africa",
+        "meta": "A village court and field, a community ground or a district complex with a 400 m track. Standard designs with courts, fields, change rooms and seats.",
+        "h1": "Sport facilities",
+        "green": "Somewhere to play.",
+        "lead": "A village court and field, a community ground with seats for 250, or a district complex with a 400 m track and seats for 500.",
+        "alt": "Concept render of players on a grass field with the change rooms and a full stand behind them",
+        "aerial_alt": "Concept render of the sports ground from the air: a grass field, blue courts, seats and parking",
+        "wa": "Hi Unicon, I would like to know more about sport facilities.",
+        "subject": "Sport facilities enquiry (UA-PD-11)",
+        "who": "Municipalities, schools, sport federations, mines and companies with social investment budgets.",
+        "cols": [
+          "Village court and field",
+          "Community ground",
+          "District complex"
+        ],
+        "rows": [
+          [
+            "Combination courts",
+            "1",
+            "2",
+            "4"
+          ],
+          [
+            "Main field",
+            "junior field",
+            "football and rugby",
+            "football, inside the track"
+          ],
+          [
+            "Running track",
+            "none",
+            "none",
+            "400 m, 8 lanes"
+          ],
+          [
+            "Team change rooms",
+            "none",
+            "2",
+            "4"
+          ],
+          [
+            "Seats",
+            "none",
+            "250",
+            "500"
+          ],
+          [
+            "Site",
+            "112 x 96 m",
+            "156 x 150 m",
+            "271 x 199 m"
+          ]
+        ],
+        "included": [
+          "Fenced courts for netball and basketball",
+          "Grass field with goals",
+          "Public and accessible toilets",
+          "Change rooms from the medium size",
+          "Terrace seats from the medium size",
+          "Water tanks and a gate house"
+        ],
+        "materials": [
+          "Local brick walls, plastered and painted, in South Africa",
+          "Local concrete block walls in the other countries",
+          "Steel roof sheeting on pine or local timber trusses",
+          "Gravel running track, no imported surface"
+        ],
+        "buyer": [
+          "A level site with a road to it",
+          "Water and power brought to the boundary",
+          "Balls, nets and sport equipment"
+        ],
+        "noun": "sports ground",
+        "plan": "Medium: community ground with two fields and two courts",
+        "plan_w": 1600,
+        "plan_h": 1580,
+        "noun_a": "a sports ground"
+      }
     },
     {
       "slug": "markets",
@@ -398,7 +1162,87 @@
       "name": "Markets",
       "covers": "Covered pitches and lock-up stalls",
       "state": "coming-soon",
-      "picture": "Concept render of a covered market: open stalls under steel roofs on both sides of a paved walkway"
+      "picture": "Concept render of the market gate with traders under a shaded roof behind it",
+      "page": {
+        "short": true,
+        "title": "Markets for 32 to 134 traders | Unicon Africa",
+        "meta": "Market yards for 32, 74 or 134 traders, with shaded pitches, lock-up stalls, water and toilets. Standard designs built with local materials.",
+        "h1": "Markets",
+        "green": "A fair place to trade.",
+        "lead": "A market yard with shaded pitches, stalls that lock at night, clean water and toilets, for 32, 74 or 134 traders.",
+        "alt": "Concept render of the market gate with traders under a shaded roof behind it",
+        "aerial_alt": "Concept render of the market from the air: shaded sheds and lock-up stalls inside a fence, with pick-ups outside",
+        "wa": "Hi Unicon, I would like to know more about markets.",
+        "subject": "Markets enquiry (UA-PD-12)",
+        "who": "Municipalities, district councils, trader associations and development agencies.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Traders",
+            "32",
+            "74",
+            "134"
+          ],
+          [
+            "Lock-up stalls",
+            "12",
+            "24",
+            "40"
+          ],
+          [
+            "Shaded pitches",
+            "20",
+            "40",
+            "80"
+          ],
+          [
+            "Pitches for fish and meat",
+            "none",
+            "10",
+            "14"
+          ],
+          [
+            "Buildings",
+            "454 m²",
+            "1 026 m²",
+            "1 778 m²"
+          ],
+          [
+            "Yard",
+            "52 x 32 m",
+            "52 x 59 m",
+            "78 x 68 m"
+          ]
+        ],
+        "included": [
+          "Open sheds with built trading tables",
+          "Lock-up stalls with shutters",
+          "Wet hall for fish and meat from the medium size",
+          "Toilets and wash basins",
+          "Water taps and rainwater tanks",
+          "Paved main aisle, fence and gates"
+        ],
+        "materials": [
+          "Local brick walls, plastered and painted, in South Africa",
+          "Local concrete block walls in the other countries",
+          "Steel roof sheeting on a light steel frame",
+          "Rainwater tanks of 15 000 to 55 000 litres in all"
+        ],
+        "buyer": [
+          "A cleared site with a road to it",
+          "Water and power brought to the boundary",
+          "Scales, fridges and stall fittings"
+        ],
+        "noun": "market",
+        "plan": "Medium market for 74 traders",
+        "plan_w": 1600,
+        "plan_h": 1580,
+        "noun_a": "a market"
+      }
     },
     {
       "slug": "retail-centres",
@@ -406,7 +1250,87 @@
       "name": "Retail centres",
       "covers": "Open-air centres with a supermarket and shops",
       "state": "coming-soon",
-      "picture": "Concept render of a retail centre: a covered walkway along the shopfronts, with shade trees beside the parking"
+      "picture": "Concept render of shoppers on the covered walkway of a retail centre with a patterned wall",
+      "page": {
+        "short": true,
+        "title": "Retail centres for rural towns | Unicon Africa",
+        "meta": "Open-air centres of 1 440, 2 880 or 6 030 m² with a supermarket, shops, covered walkway and tree-lined parking. Standard designs, local materials.",
+        "h1": "Retail centres",
+        "green": "Shops closer to home.",
+        "lead": "An open-air centre with a supermarket, a row of shops, a covered walkway, taxi stops and trader stalls, set around a tree-lined parking court.",
+        "alt": "Concept render of shoppers on the covered walkway of a retail centre with a patterned wall",
+        "aerial_alt": "Concept render of the retail centre from the air: shops on two sides of a tree-lined parking court",
+        "wa": "Hi Unicon, I would like to know more about retail centres.",
+        "subject": "Retail centres enquiry (UA-PD-13)",
+        "who": "Property developers, retail groups, municipalities and land trusts in growing rural towns.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Lettable area",
+            "1 440 m²",
+            "2 880 m²",
+            "6 030 m²"
+          ],
+          [
+            "Supermarket",
+            "720 m²",
+            "1 260 m²",
+            "1 980 m²"
+          ],
+          [
+            "Shops",
+            "7",
+            "14",
+            "29"
+          ],
+          [
+            "Covered walkway",
+            "243 m²",
+            "504 m²",
+            "1 081 m²"
+          ],
+          [
+            "Parking bays, South Africa",
+            "50",
+            "162",
+            "344"
+          ],
+          [
+            "Parking bays, other countries",
+            "30",
+            "54",
+            "120"
+          ]
+        ],
+        "included": [
+          "Supermarket shell with its own service yard",
+          "Shops that can be joined or divided",
+          "Covered walkway along every shop front",
+          "Taxi stops and stalls for street traders",
+          "Toilets for shoppers and staff",
+          "Shade trees between the parking bays"
+        ],
+        "materials": [
+          "Local brick walls, plastered and painted, in South Africa",
+          "Local concrete block walls in the other countries",
+          "Steel roof sheeting on a light steel frame",
+          "Block paving"
+        ],
+        "buyer": [
+          "A site on a main road",
+          "Water and power brought to the boundary",
+          "Tenants and their shop fitting"
+        ],
+        "noun": "retail centre",
+        "plan": "Medium centre: supermarket, 14 shops and a tree-lined parking court",
+        "plan_w": 1600,
+        "plan_h": 1580,
+        "noun_a": "a retail centre"
+      }
     },
     {
       "slug": "fuel-stations",
@@ -414,7 +1338,87 @@
       "name": "Fuel stations",
       "covers": "Forecourts, canopies, convenience stores",
       "state": "coming-soon",
-      "picture": "Concept render of a fuel station: a level canopy over the pumps, a shop behind it and a price sign at the road"
+      "picture": "Concept render of a fuel station with a lit white canopy, a red shop sign and a pick-up at the pump",
+      "page": {
+        "short": true,
+        "title": "Fuel stations in three sizes | Unicon Africa",
+        "meta": "Fuel stations with 2, 4 or 6 dispensers, a level canopy and a glass-fronted shop, takeaway or restaurant. Standard designs for villages, towns and highways.",
+        "h1": "Fuel stations",
+        "green": "Fuel, food and light.",
+        "lead": "A forecourt under a level canopy with a bright glass-fronted shop, sized for a village, a town or a highway with trucks.",
+        "alt": "Concept render of a fuel station with a lit white canopy, a red shop sign and a pick-up at the pump",
+        "aerial_alt": "Concept render of the fuel station from the air: canopy, shop and paved forecourt beside the road",
+        "wa": "Hi Unicon, I would like to know more about fuel stations.",
+        "subject": "Fuel stations enquiry (UA-PD-14)",
+        "who": "Fuel retailers, oil companies, cooperatives, farms and landowners on busy roads.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Dispensers",
+            "2",
+            "4",
+            "6"
+          ],
+          [
+            "Filling places",
+            "4 cars",
+            "8 cars",
+            "8 cars and trucks"
+          ],
+          [
+            "Shop building",
+            "110 m²",
+            "230 m²",
+            "368 m²"
+          ],
+          [
+            "Food",
+            "none",
+            "takeaway",
+            "restaurant"
+          ],
+          [
+            "Parking bays",
+            "6",
+            "9",
+            "14"
+          ],
+          [
+            "Site",
+            "50 x 42 m",
+            "60 x 52 m",
+            "90 x 54 m"
+          ]
+        ],
+        "included": [
+          "Level canopy with lights",
+          "Glass-fronted shop",
+          "Underground tanks and fuel lines",
+          "Clean public toilets",
+          "Turning space for the tanker",
+          "Shade trees between the parking bays"
+        ],
+        "materials": [
+          "Local brick walls, plastered and painted, in South Africa",
+          "Local concrete block walls in the other countries",
+          "Steel canopy that can be made in a local workshop",
+          "Concrete forecourt"
+        ],
+        "buyer": [
+          "A site on a busy road",
+          "Water and power brought to the boundary",
+          "Fuel brand, shop fitting and refrigeration"
+        ],
+        "noun": "fuel station",
+        "plan": "Medium station: four dispensers and a shop with takeaway",
+        "plan_w": 1600,
+        "plan_h": 1304,
+        "noun_a": "a fuel station"
+      }
     },
     {
       "slug": "hospitality",
@@ -422,7 +1426,87 @@
       "name": "Hospitality",
       "covers": "Lodges with dining, and conference in the large size",
       "state": "coming-soon",
-      "picture": "Concept render of a lodge with a stone chimney, a raised lounge roof and a timber pole porch"
+      "picture": "Concept render of a lodge with a stone chimney, a high lounge roof and a timber porch",
+      "page": {
+        "short": true,
+        "title": "Rural lodges with 8 to 32 rooms | Unicon Africa",
+        "meta": "Lodges with 8, 16 or 32 twin rooms, gum pole verandahs, dining and, in the large size, a conference room. Standard designs built with local materials.",
+        "h1": "Hospitality",
+        "green": "A lodge with a long view.",
+        "lead": "A lodge of single-storey blocks with gum pole verandahs, a high lounge and dining room, and 8, 16 or 32 twin rooms.",
+        "alt": "Concept render of a lodge with a stone chimney, a high lounge roof and a timber porch",
+        "aerial_alt": "Concept render of the lodge from the air: rooms and main building set among trees",
+        "wa": "Hi Unicon, I would like to know more about hospitality.",
+        "subject": "Hospitality enquiry (UA-PD-15)",
+        "who": "Community trusts, parks, tourism operators, mines and training groups that need rooms far from town.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Guest rooms",
+            "8",
+            "16",
+            "32"
+          ],
+          [
+            "Guest beds",
+            "16",
+            "32",
+            "64"
+          ],
+          [
+            "Dining seats",
+            "20",
+            "62",
+            "62"
+          ],
+          [
+            "Conference seats",
+            "none",
+            "none",
+            "62"
+          ],
+          [
+            "Staff beds",
+            "4",
+            "8",
+            "16"
+          ],
+          [
+            "Floor area",
+            "562 m²",
+            "1 090 m²",
+            "1 857 m²"
+          ]
+        ],
+        "included": [
+          "Twin rooms with their own bathrooms",
+          "Lounge, bar and dining room with a terrace",
+          "Kitchen, cold room and laundry",
+          "Staff rooms",
+          "Craft shop for local makers",
+          "Conference room in the large size"
+        ],
+        "materials": [
+          "Local brick walls, plastered and painted, in South Africa",
+          "Local concrete block walls in the other countries",
+          "Gum pole verandahs and pergolas",
+          "Steel roof sheeting on pine or local timber trusses"
+        ],
+        "buyer": [
+          "A cleared site with a road to it",
+          "Water and power brought to the boundary",
+          "Beds, linen, furniture and kitchen equipment"
+        ],
+        "noun": "lodge",
+        "plan": "Medium lodge with 16 rooms",
+        "plan_w": 1600,
+        "plan_h": 1035,
+        "noun_a": "a lodge"
+      }
     },
     {
       "slug": "reservoirs",
@@ -690,7 +1774,7 @@
       "covers": "A permanent first room and bathroom that grows into a house",
       "state": "coming-soon",
       "icon": "community-housing",
-      "picture": "Concept render from above of a core house: a small block house with a dark steel roof, a covered stoep and a green water tank",
+      "picture": "Concept render of a small plastered house with blue posts, steps to the stoep and a green rain tank",
       "page": {
         "title": "Core houses for disaster relief | Unicon Africa",
         "meta": "A permanent room, kitchen and bathroom for families who have lost a home. Three sizes from 18 to 30 m², each growing into a 42,6 m² house on the same plot.",
@@ -698,7 +1782,7 @@
         "h1": "Core house",
         "green": "The first room of a family home.",
         "lead": "A permanent room, kitchen and bathroom for a family that has lost its home. It is built in block with a steel roof, and set out to grow into a 42,6 m² house on the same plot.",
-        "alt": "Concept render from above of the 24 m² core house: a plastered block house with a dark steel roof, a covered stoep and a green rainwater tank",
+        "alt": "Concept render of a small plastered house with blue posts, steps to the stoep and a green rain tank",
         "wa": "Hi Unicon, I would like to know more about the core house.",
         "subject": "Core house enquiry",
         "facts": [
@@ -833,7 +1917,8 @@
             "Concept render from above of the 18 m² core house",
             "Concept render from above of the 24 m² core house",
             "Concept render from above of the 30 m² core house"
-          ]
+          ],
+          "pics": []
         },
         "fits": {
           "h2": "Who it is for",
@@ -866,16 +1951,8 @@
         },
         "gallery": [
           [
-            "range",
-            "Concept render of the three core houses side by side"
-          ],
-          [
-            "extended",
-            "Concept render of the 24 m² core house extended to 42,6 m² with two bedrooms"
-          ],
-          [
-            "street",
-            "Concept render of core houses on their own plots along a gravel road"
+            "aerial",
+            "Concept render of the core house from the air, with its grey steel roof, stoep and rain tank"
           ]
         ],
         "countries": {
@@ -922,7 +1999,7 @@
       "covers": "Serviced sites for 50 to 1 000 families",
       "state": "coming-soon",
       "icon": "hardstands-and-yards",
-      "picture": "Concept render of a relief settlement ablution block: grey block walls, a sloping roof, a ramp and a green water tank",
+      "picture": "Concept render of a gravel lane in a relief settlement, with small houses on platforms on both sides. The houses are a separate solution",
       "page": {
         "noun": "relief settlement",
         "title": "Relief settlements for displaced families | Unicon Africa",
@@ -931,7 +2008,7 @@
         "h1": "Relief settlements",
         "green": "A place that works.",
         "lead": "A serviced site for families who have lost their homes: a raised platform for each family, roads a truck can use, toilets and washing nearby, water taps and light at night.",
-        "alt": "Concept render of the ablution block in a relief settlement: grey block walls, a sloping roof, a ramp and a green water tank",
+        "alt": "Concept render of a gravel lane in a relief settlement, with small houses on platforms on both sides. The houses are a separate solution",
         "wa": "Hi Unicon, I would like to know more about relief settlements.",
         "subject": "Relief settlement enquiry",
         "facts": [
@@ -1091,7 +2168,8 @@
             "Concept render from above of a settlement for 50 families",
             "Concept render from above of a settlement for 250 families",
             "Concept render from above of a settlement for 1 000 families"
-          ]
+          ],
+          "pics": []
         },
         "fits": {
           "h2": "Who it is for",
@@ -1110,7 +2188,12 @@
             ]
           ]
         },
-        "gallery": [],
+        "gallery": [
+          [
+            "aerial",
+            "Concept render of a relief settlement from the air: rows of plots with small houses around the toilet blocks. The houses are a separate solution"
+          ]
+        ],
         "faq": [
           [
             "Are houses included?",
@@ -1140,7 +2223,8 @@
         "countries": {
           "h2": "Planned for seven countries",
           "text": "The range covers Southern and East Africa. Each project is designed for its own soil, wind, flood level and local authority. The sample design is for inland wind, so a cyclone coast needs its own structural design."
-        }
+        },
+        "gallery_note": "Concept render. The core houses in the pictures are a separate solution"
       }
     },
     {
@@ -1150,7 +2234,7 @@
       "covers": "Community halls that shelter people after a storm or a flood",
       "state": "coming-soon",
       "icon": "community-halls",
-      "picture": "Concept render of a safe-haven hall: a long plastered hall with high windows, a verandah and ramps",
+      "picture": "Concept render of a safe-haven hall with a long veranda, ramps and orange brick piers",
       "page": {
         "noun": "safe-haven hall",
         "title": "Safe-haven halls | Unicon Africa",
@@ -1159,7 +2243,7 @@
         "h1": "Safe-haven halls",
         "green": "A hall every day. A shelter after the storm.",
         "lead": "A community hall that can also house people after a storm or a flood, with a raised floor, stored water, toilets and showers, a kitchen and a locked relief store.",
-        "alt": "Concept render of the medium safe-haven hall: a plastered hall with high windows, a verandah, steps and ramps",
+        "alt": "Concept render of a safe-haven hall with a long veranda, ramps and orange brick piers",
         "wa": "Hi Unicon, I would like to know more about safe-haven halls.",
         "subject": "Safe-haven hall enquiry",
         "facts": [
@@ -1303,7 +2387,8 @@
             "Concept render from above of the small hall",
             "Concept render from above of the medium hall",
             "Concept render from above of the large hall"
-          ]
+          ],
+          "pics": []
         },
         "fits": {
           "h2": "Who it is for",
@@ -1324,16 +2409,8 @@
         },
         "gallery": [
           [
-            "street",
-            "Concept render of the large safe-haven hall from the road"
-          ],
-          [
-            "cutaway",
-            "Concept render of the medium hall with the roof lifted off, showing the hall and the rooms at each end"
-          ],
-          [
-            "small",
-            "Concept render of the small safe-haven hall"
+            "aerial",
+            "Concept render of the safe-haven hall from the air, with solar panels, water tanks and ramps"
           ]
         ],
         "faq": [
@@ -1383,7 +2460,7 @@
       "covers": "Schools that shelter people after a storm or a flood",
       "state": "coming-soon",
       "icon": "schools",
-      "picture": "Concept render from above of a school of four classrooms with toilets, a kitchen block and teacher houses",
+      "picture": "Concept render of a raised classroom block with a ramp, a long veranda and pupils outside",
       "page": {
         "noun": "school",
         "title": "Resilient classroom blocks for schools | Unicon Africa",
@@ -1392,7 +2469,7 @@
         "h1": "Resilient classrooms",
         "green": "A school every day. A shelter after the storm.",
         "lead": "Two, four or eight classrooms with toilets, stored water and teacher houses, planned so that the school can also take in families after a storm or a flood.",
-        "alt": "Concept render from above of the medium school: a row of four classrooms, a toilet block, a kitchen block and a pair of teacher houses",
+        "alt": "Concept render of a raised classroom block with a ramp, a long veranda and pupils outside",
         "wa": "Hi Unicon, I would like to know more about resilient classrooms.",
         "subject": "Resilient classrooms enquiry",
         "facts": [
@@ -1542,7 +2619,8 @@
             "Concept render from above of the school with two classrooms",
             "Concept render from above of the school with four classrooms",
             "Concept render from above of the school with eight classrooms"
-          ]
+          ],
+          "pics": []
         },
         "fits": {
           "h2": "Who it is for",
@@ -1561,7 +2639,12 @@
             ]
           ]
         },
-        "gallery": [],
+        "gallery": [
+          [
+            "aerial",
+            "Concept render of the school from the air: classrooms, teacher houses and gardens inside a fence"
+          ]
+        ],
         "faq": [
           [
             "Can classrooms be added later?",
@@ -1605,7 +2688,7 @@
       "covers": "Health posts, clinics and a 12-bed ward",
       "state": "coming-soon",
       "icon": "clinics",
-      "picture": "Concept render from above of a rapid clinic: two long blocks around a courtyard, joined by a covered walkway",
+      "picture": "Concept render of the courtyard of a rapid clinic with shaded verandahs on both sides",
       "page": {
         "noun": "clinic",
         "title": "Rapid clinics for disaster recovery | Unicon Africa",
@@ -1614,7 +2697,7 @@
         "h1": "Rapid clinics",
         "green": "Care close to home again.",
         "lead": "A health post, a clinic or a clinic with a 12-bed ward, for a place that has lost its health facility or never had one. It has solar panels with a battery, and tanks planned to hold two days of water.",
-        "alt": "Concept render from above of the medium rapid clinic: two long blocks around a courtyard, joined by a covered walkway, with solar panels and a water tower",
+        "alt": "Concept render of the courtyard of a rapid clinic with shaded verandahs on both sides",
         "wa": "Hi Unicon, I would like to know more about rapid clinics.",
         "subject": "Rapid clinic enquiry",
         "facts": [
@@ -1759,7 +2842,8 @@
             "Concept render from above of the health post",
             "Concept render from above of the clinic",
             "Concept render from above of the clinic with its ward block"
-          ]
+          ],
+          "pics": []
         },
         "fits": {
           "h2": "Who it is for",
@@ -1778,7 +2862,12 @@
             ]
           ]
         },
-        "gallery": [],
+        "gallery": [
+          [
+            "aerial",
+            "Concept render of the rapid clinic from the air: two long blocks joined at one end, with solar panels"
+          ]
+        ],
         "faq": [
           [
             "Has the layout been approved by a health authority?",
@@ -1818,7 +2907,7 @@
       "covers": "Treatment units with 20, 50 or 100 beds",
       "state": "coming-soon",
       "icon": "hospitals",
-      "picture": "Concept render from above of a cholera treatment unit: rows of ward blocks inside a fence, joined by a covered walkway",
+      "picture": "Concept render of the lane between two ward blocks of a cholera treatment unit",
       "page": {
         "noun": "cholera treatment unit",
         "title": "Cholera treatment units, 20 to 100 beds | Unicon Africa",
@@ -1827,7 +2916,7 @@
         "h1": "Cholera treatment units",
         "green": "A building before the outbreak.",
         "lead": "In places where cholera returns, the treatment unit can be a building instead of a tent. Three sizes, with 20, 50 or 100 beds, inside one fenced site.",
-        "alt": "Concept render from above of the medium cholera treatment unit: ward and service blocks joined by a covered walkway inside a fence",
+        "alt": "Concept render of the lane between two ward blocks of a cholera treatment unit",
         "wa": "Hi Unicon, I would like to know more about cholera treatment units.",
         "subject": "Cholera treatment unit enquiry",
         "facts": [
@@ -1970,7 +3059,8 @@
             "Concept render from above of the unit with 20 beds",
             "Concept render from above of the unit with 50 beds",
             "Concept render from above of the unit with 100 beds"
-          ]
+          ],
+          "pics": []
         },
         "fits": {
           "h2": "Who it is for",
@@ -1989,7 +3079,12 @@
             ]
           ]
         },
-        "gallery": [],
+        "gallery": [
+          [
+            "aerial",
+            "Concept render of the cholera treatment unit from the air: ward blocks in rows inside a fence"
+          ]
+        ],
         "faq": [
           [
             "Has the layout been approved by a health authority?",
@@ -2025,7 +3120,7 @@
       "covers": "Solar boreholes, taps, laundry and raised toilets",
       "state": "coming-soon",
       "icon": "reticulation-and-standpipes",
-      "picture": "Concept render of a water point: a green tank on a tower, tap stands and laundry slabs joined by paths",
+      "picture": "Concept render of people at the taps and laundry slab of a water point, with a tank on a tower behind",
       "page": {
         "noun": "water and sanitation",
         "title": "Water and sanitation points | Unicon Africa",
@@ -2034,7 +3129,7 @@
         "h1": "Water and sanitation points",
         "green": "Water and toilets on one site.",
         "lead": "A borehole pumped by the sun, a raised tank, taps, a laundry slab and raised toilets for 250, 500 or 1 250 people.",
-        "alt": "Concept render of the medium water and sanitation point: a green tank on a tower with solar panels behind it, tap stands and laundry slabs",
+        "alt": "Concept render of people at the taps and laundry slab of a water point, with a tank on a tower behind",
         "wa": "Hi Unicon, I would like to know more about water and sanitation points.",
         "subject": "Water and sanitation point enquiry",
         "enquiry": "water",
@@ -2183,7 +3278,8 @@
             "Concept render from above of the point for 250 people",
             "Concept render from above of the point for 500 people",
             "Concept render from above of the point for 1 250 people"
-          ]
+          ],
+          "pics": []
         },
         "fits": {
           "h2": "Who it is for",
@@ -2204,12 +3300,8 @@
         },
         "gallery": [
           [
-            "point",
-            "Concept render of the tap stands and laundry slabs with the tank tower behind"
-          ],
-          [
-            "toilets",
-            "Concept render of the raised toilet block with its ramp, steps and rainwater tank"
+            "aerial",
+            "Concept render of the water and sanitation point from the air: taps, laundry and two raised toilet blocks"
           ]
         ],
         "faq": [
@@ -2251,7 +3343,7 @@
       "covers": "Relief stock and distribution points",
       "state": "coming-soon",
       "icon": "workshops-and-stores",
-      "picture": "Concept render of a relief store: a long plastered store with a covered area at one end where people collect supplies",
+      "picture": "Concept render of the covered issue area of a relief store with a ramp and people arriving",
       "page": {
         "noun": "relief store",
         "title": "Relief stores and distribution points | Unicon Africa",
@@ -2260,7 +3352,7 @@
         "h1": "Relief stores",
         "green": "Stock in place before it is needed.",
         "lead": "A store for food, blankets, tarpaulins and kits, close to the people who will need them. Trucks unload at one end and people collect under cover at the other.",
-        "alt": "Concept render of the medium relief store: a long plastered store with a covered issue area, queue rails and a ramp",
+        "alt": "Concept render of the covered issue area of a relief store with a ramp and people arriving",
         "wa": "Hi Unicon, I would like to know more about relief stores.",
         "subject": "Relief store enquiry",
         "facts": [
@@ -2399,7 +3491,8 @@
             "Concept render from above of the 240 m² store",
             "Concept render from above of the 480 m² store",
             "Concept render from above of the 960 m² store"
-          ]
+          ],
+          "pics": []
         },
         "fits": {
           "h2": "Who it is for",
@@ -2420,16 +3513,8 @@
         },
         "gallery": [
           [
-            "receiving",
-            "Concept render of the receiving end of the relief store, with its large roller shutter"
-          ],
-          [
-            "cutaway",
-            "Concept render of the medium store with the roof lifted off, showing the stacks and the rooms at the issue end"
-          ],
-          [
-            "large",
-            "Concept render of the large relief store"
+            "aerial",
+            "Concept render of the relief store from the air: a long store with a covered area at one end"
           ]
         ],
         "faq": [
@@ -2471,7 +3556,7 @@
       "covers": "Operations rooms, response vehicles and stores",
       "state": "coming-soon",
       "icon": "courts-and-offices",
-      "picture": "Concept render from above of a disaster management centre: an operations building and a vehicle building around a yard",
+      "picture": "Concept render of the vehicle bays of a disaster management centre with two vehicles and a team",
       "page": {
         "noun": "disaster management centre",
         "title": "Disaster management centres | Unicon Africa",
@@ -2480,7 +3565,7 @@
         "h1": "Disaster management centres",
         "green": "Watch, warn, respond.",
         "lead": "One fenced site from which a municipality, a district or a relief agency can watch, warn, coordinate and send out teams.",
-        "alt": "Concept render from above of the local disaster management centre: an operations building and a vehicle building around a yard, inside a fence",
+        "alt": "Concept render of the vehicle bays of a disaster management centre with two vehicles and a team",
         "wa": "Hi Unicon, I would like to know more about disaster management centres.",
         "subject": "Disaster management centre enquiry",
         "facts": [
@@ -2569,11 +3654,7 @@
             "Local",
             "District"
           ],
-          "pics": [
-            "size-small",
-            "size-medium",
-            "size-large"
-          ],
+          "pics": [],
           "rows": [
             [
               "Operations room seats",
@@ -2647,7 +3728,12 @@
             ]
           ]
         },
-        "gallery": [],
+        "gallery": [
+          [
+            "aerial",
+            "Concept render of the disaster management centre from the air: operations building, vehicle bays and yard"
+          ]
+        ],
         "faq": [
           [
             "Is the radio and computer equipment included?",
@@ -2691,7 +3777,7 @@
       "covers": "Family rooms, kitchens and responder base camps",
       "state": "coming-soon",
       "icon": "staff-housing",
-      "picture": "Concept render from above of a transit centre: rows of family rooms, wash blocks and a kitchen hall inside a fence",
+      "picture": "Concept render of a row of family rooms in a transit centre with painted walls and doors",
       "page": {
         "noun": "transit centre",
         "title": "Transit centres and base camps | Unicon Africa",
@@ -2700,7 +3786,7 @@
         "h1": "Transit centres",
         "green": "A place to arrive.",
         "lead": "Lockable family rooms, clean toilets and showers, a kitchen and mess hall, and a reception with a health room. Between emergencies it works as a base camp for response teams.",
-        "alt": "Concept render from above of the medium transit centre: rows of family rooms, wash blocks, kitchens and a reception block inside a fence",
+        "alt": "Concept render of a row of family rooms in a transit centre with painted walls and doors",
         "wa": "Hi Unicon, I would like to know more about transit centres.",
         "subject": "Transit centre enquiry",
         "facts": [
@@ -2848,7 +3934,8 @@
             "Concept render from above of the centre for 100 people",
             "Concept render from above of the centre for 250 people",
             "Concept render from above of the centre for 500 people"
-          ]
+          ],
+          "pics": []
         },
         "fits": {
           "h2": "Who it is for",
@@ -2867,7 +3954,12 @@
             ]
           ]
         },
-        "gallery": [],
+        "gallery": [
+          [
+            "aerial",
+            "Concept render of the transit centre from the air: rows of family rooms with roofs in different colours, and a bus at the gate"
+          ]
+        ],
         "faq": [
           [
             "How long do people stay?",
@@ -2911,7 +4003,7 @@
       "covers": "Drifts, culverts, bridge abutments and footbridges",
       "state": "coming-soon",
       "icon": "bridges",
-      "picture": "Concept render of a concrete slab culvert crossing with a pickup driving over it and people walking",
+      "picture": "Concept render of people crossing a three-span footbridge over a river",
       "page": {
         "noun": "river crossing",
         "title": "River crossings after a flood | Unicon Africa",
@@ -2920,7 +4012,7 @@
         "h1": "Crossing packages",
         "green": "Reopen the route.",
         "lead": "River crossings to use again after a flood. Three are for vehicles and three are for people on foot, each designed as a sample and measured, to be engineered for your river.",
-        "alt": "Concept render of the slab culvert crossing: a concrete deck on three openings with a pickup driving over it",
+        "alt": "Concept render of people crossing a three-span footbridge over a river",
         "wa": "Hi Unicon, I would like to know more about river crossings.",
         "subject": "River crossing enquiry",
         "enquiry": "civil",
@@ -3128,7 +4220,12 @@
             ]
           ]
         },
-        "gallery": [],
+        "gallery": [
+          [
+            "aerial",
+            "Concept render of the footbridge from the air, with people walking across"
+          ]
+        ],
         "faq": [
           [
             "Is it engineered?",
@@ -3168,7 +4265,7 @@
       "covers": "Starter homes and spaced layouts after a settlement fire",
       "state": "coming-soon",
       "icon": "community-housing",
-      "picture": "Concept render of a fire rebuild starter home: solid side walls that rise above a steel roof, a green door and a window",
+      "picture": "Concept render of a starter home with brightly coloured fire walls that rise above the roof",
       "page": {
         "noun": "fire rebuild",
         "title": "Fire rebuild kits for settlements | Unicon Africa",
@@ -3177,7 +4274,7 @@
         "h1": "Fire rebuild kits",
         "green": "Rebuild with space between.",
         "lead": "A block starter home and a settlement layout, planned together, for communities that rebuild after a fire in an informal settlement.",
-        "alt": "Concept render of the starter home: plastered block walls that rise above a steel roof at the sides, with a green door and a window in front",
+        "alt": "Concept render of a starter home with brightly coloured fire walls that rise above the roof",
         "wa": "Hi Unicon, I would like to know more about the fire rebuild kit.",
         "subject": "Fire rebuild kit enquiry",
         "facts": [
@@ -3266,11 +4363,7 @@
             "Block",
             "Neighbourhood"
           ],
-          "pics": [
-            "size-small",
-            "size-medium",
-            "size-large"
-          ],
+          "pics": [],
           "rows": [
             [
               "Homes",
@@ -3322,12 +4415,8 @@
         },
         "gallery": [
           [
-            "lane",
-            "Concept render along a lane in the block of 50 homes"
-          ],
-          [
-            "high",
-            "Concept render of the starter home from above, showing the side walls that rise above the roof"
+            "aerial",
+            "Concept render of a block of starter homes from the air, in rows with lanes between them"
           ]
         ],
         "faq": [
@@ -3389,7 +4478,7 @@
         "core-house",
         "hero-small",
         "Core houses",
-        "Concept render from above of a small block house with a dark steel roof and a green water tank"
+        "Concept render of a small plastered house with blue posts and a green rain tank"
       ],
       [
         "fuel-stations",

@@ -519,8 +519,9 @@ def product_body(doc: dict, p: dict) -> str:
 
     def size_cards(z: dict) -> str:
         pics = z.get("pics") or [f"size-{c.lower()}" for c in z["cols"]]
+        bare = z.get("pics") == []
         return "\n".join(f"""                <article class="flex flex-col border border-unicon-border bg-white">
-                    {picture(slug, pics[i], z['alts'][i], 960, 640, "h-auto w-full object-cover")}
+{"" if bare else "                    " + picture(slug, pics[i], z['alts'][i], 960, 640, "h-auto w-full object-cover")}
                     <div class="grow p-6 sm:p-7">
                         <h3 class="text-xl font-bold uppercase tracking-tight text-unicon-black">{e(c)}</h3>
                         <dl class="mt-4 divide-y divide-unicon-border">
@@ -556,7 +557,7 @@ def product_body(doc: dict, p: dict) -> str:
     gallery = f"""            <div class="mt-14 grid gap-6 md:grid-cols-{len(g['gallery'])}">
 {shots}
             </div>
-            <p class="{NOTE}">Concept renders</p>
+            <p class="{NOTE}">{e(g.get('gallery_note') or 'Concept renders')}</p>
 """ if g["gallery"] else ""
     soon = p["state"] == "coming-soon"
     nowrap = "" if g.get("brochure") else " sm:whitespace-nowrap"
@@ -653,6 +654,111 @@ def product_body(doc: dict, p: dict) -> str:
     </section>"""
 
 
+def short_body(doc: dict, p: dict) -> str:
+    """A solution's short page: picture, promise, sizes, aerial, one marked plan, enquiry."""
+    g, slug, launch = p["page"], p["slug"], doc["launch"]
+    fam = doc["fams"][p["family"]]
+    name = e(p["name"].lower() if p["name"] != "ECD centres" else p["name"])
+    mail = f"mailto:info@uniconsa.co.za?subject={quote(g['subject'])}"
+    ask = f"{BASE}/contact.html?about=solutions&amp;solution=" + quote(p["name"])
+    eyebrow = "font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-unicon-green"
+    head = "\n".join(f'                            <th scope="col" class="px-2 py-4 text-left align-bottom text-[10px] font-bold uppercase tracking-tight text-unicon-black sm:px-5 sm:text-base">{e(c)}</th>' for c in g["cols"])
+    rows = "\n".join(f"""                        <tr class="border-t border-unicon-border">
+                            <th scope="row" class="py-3.5 pl-4 pr-2 text-left text-xs font-light text-unicon-muted sm:pl-6 sm:text-sm">{e(r[0])}</th>
+""" + "\n".join(f'                            <td class="px-2 py-3.5 text-xs font-bold text-unicon-black sm:px-5 sm:text-base">{e(v)}</td>' for v in r[1:]) + """
+                        </tr>""" for r in g["rows"])
+
+    def items(xs: list) -> str:
+        return "\n".join(f"""                        <li class="flex gap-3 text-sm font-light leading-relaxed text-unicon-ink-soft"><i class="fa-solid fa-check mt-1 text-[11px] text-unicon-green" aria-hidden="true"></i><span>{e(x)}</span></li>""" for x in xs)
+
+    cols = "\n".join(f"""                <div>
+                    <h3 class="text-lg font-bold uppercase tracking-tight text-unicon-black">{h}</h3>
+                    <ul class="mt-5 space-y-3">
+{items(xs)}
+                    </ul>
+                </div>""" for h, xs in (("What is included", g["included"]), ("Local materials", g["materials"]), ("What you bring", g["buyer"])))
+
+    return f"""    <header class="border-b border-unicon-border bg-white">
+        <div class="{WRAP} grid items-center gap-10 py-12 md:py-16 lg:grid-cols-[5fr_7fr] lg:gap-14">
+            <div>
+                <p class="{eyebrow}"><a href="{BASE}/{HUB}" target="_top" class="hover:text-unicon-black">Rural Solutions</a> / <a href="{BASE}/{OUT}/{fam['slug']}.html" target="_top" class="hover:text-unicon-black">{e(fam['name'])}</a></p>
+                <h1 class="mt-5 text-4xl font-black uppercase leading-[0.95] tracking-tighter text-unicon-black sm:text-5xl xl:text-6xl">{e(g['h1'])}<br><span class="text-unicon-green">{e(g['green'])}</span></h1>
+                <p class="mt-7 max-w-xl text-lg font-light leading-relaxed text-unicon-ink-soft">{e(g['lead'])}</p>
+                <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+                    <a href="{ask}" target="_top" class="bg-unicon-green px-7 py-4 text-center text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-unicon-black">Enquire about {name}</a>
+                    <a href="{mail}" class="border border-unicon-black px-7 py-4 sm:whitespace-nowrap text-center text-xs font-bold uppercase tracking-widest text-unicon-black transition-colors hover:bg-unicon-black hover:text-white">Email us</a>
+                </div>
+            </div>
+            <figure>
+                {picture(slug, "hero", g['alt'], 1920, 1080, "h-auto w-full border border-unicon-border", "hero-small", "(min-width: 1024px) 58vw, 100vw", True)}
+                <figcaption class="{NOTE}">Concept render of a sample design</figcaption>
+            </figure>
+        </div>
+    </header>
+
+    <section class="border-b border-unicon-border bg-unicon-slate py-16 md:py-20" aria-labelledby="sizes-heading">
+        <div class="{WRAP}">
+            <div class="grid gap-6 lg:grid-cols-2 lg:gap-16">
+                <h2 id="sizes-heading" class="{H2}">Three sizes</h2>
+                <div>
+                    <p class="{eyebrow}">Who it is for</p>
+                    <p class="mt-3 text-base font-light leading-relaxed text-unicon-ink-soft">{e(g['who'])}</p>
+                </div>
+            </div>
+            <div class="mt-10 border border-unicon-border bg-white">
+                <table class="w-full table-fixed border-collapse">
+                    <caption class="sr-only">Key figures of the three sizes</caption>
+                    <thead>
+                        <tr>
+                            <td class="w-[31%]"></td>
+{head}
+                        </tr>
+                    </thead>
+                    <tbody>
+{rows}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-white py-16 md:py-20" aria-label="What is included">
+        <div class="{WRAP}">
+            <figure>
+                {picture(slug, "aerial", g['aerial_alt'], 1600, 900, "h-auto w-full border border-unicon-border", "aerial-small", "(min-width: 1440px) 1344px, 94vw")}
+                <figcaption class="{NOTE}">Concept render from the air</figcaption>
+            </figure>
+            <div class="mt-14 grid gap-10 md:grid-cols-3">
+{cols}
+            </div>
+        </div>
+    </section>
+
+    <section class="border-y border-unicon-border bg-unicon-slate py-16 md:py-20" aria-labelledby="plan-heading">
+        <div class="{WRAP} grid items-center gap-10 lg:grid-cols-[4fr_8fr] lg:gap-14">
+            <div>
+                <h2 id="plan-heading" class="{H2}">How it is laid out</h2>
+                <p class="mt-5 text-base font-light leading-relaxed text-unicon-ink-soft">{e(g['plan'])}.</p>
+                <p class="mt-4 text-sm font-light leading-relaxed text-unicon-muted">This is a sample drawing, not for construction. Every project still gets its own design for its ground, climate and local authority.</p>
+            </div>
+            <figure>
+                <img src="{IMAGES}/{slug}/{slug}-plan.webp" alt="Sample plan, not for construction. {e(g['plan'])}." width="{g['plan_w']}" height="{g['plan_h']}" class="mx-auto h-auto max-h-[44rem] w-auto max-w-full border border-unicon-border bg-white" loading="lazy" decoding="async">
+            </figure>
+        </div>
+    </section>
+
+    <section class="bg-unicon-green-tint py-16 md:py-20" aria-labelledby="ask-heading">
+        <div class="{WRAP}">
+            <h2 id="ask-heading" class="{H2}">Planning {e(g['noun_a'])}?</h2>
+            <p class="mt-4 max-w-3xl text-base font-light leading-relaxed text-unicon-ink-soft">The range opens in {launch} for South Africa, Lesotho, Namibia, Botswana, Zimbabwe, Zambia and Tanzania. Until then we take this work on as an ordinary contract: tell us where the site is and what you need.</p>
+            <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5">
+                <a href="{ask}" target="_top" class="bg-unicon-green px-7 py-4 text-center text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-unicon-black">Send an enquiry</a>
+                <a href="{BASE}/{OUT}/{fam['slug']}.html" target="_top" class="link-underline text-sm font-bold uppercase tracking-tight text-unicon-black hover:text-unicon-green">The {e(fam['name'].lower())} range</a>
+            </div>
+        </div>
+    </section>"""
+
+
 # -------------------------------------------------------------------- render
 def keep(old: str, start: str, end: str, empty: str) -> str:
     m = re.search(re.escape(start) + r".*?" + re.escape(end), old or "", flags=re.S)
@@ -706,7 +812,8 @@ def targets(doc: dict) -> list[tuple[str, dict, str]]:
         g = p.get("page")
         if not g:
             continue
-        need = [f"{p['slug']}-hero.webp", f"{p['slug']}-share.jpg"] + ([g["brochure"]] if g.get("brochure") else [])
+        need = [f"{p['slug']}-hero.webp", f"{p['slug']}-share.jpg"] + (
+            [f"{p['slug']}-aerial.webp", f"{p['slug']}-plan.webp"] if g.get("short") else []) + ([g["brochure"]] if g.get("brochure") else [])
         for n in need:
             if not os.path.exists(os.path.join(ROOT, IMAGES.lstrip("/"), p["slug"], n)):
                 raise SystemExit(f"products: {p['slug']} has a page but no {n} in {IMAGES}/{p['slug']}")
@@ -716,7 +823,7 @@ def targets(doc: dict) -> list[tuple[str, dict, str]]:
             "url": f"{BASE}/{OUT}/{p['slug']}.html",
             "ogimg": f"{BASE}{IMAGES}/{p['slug']}/{p['slug']}-share.jpg",
             "wa": g["wa"],
-        }, product_body(doc, p)))
+        }, (short_body if g.get("short") else product_body)(doc, p)))
 
     # Google truncates past these, and a page that overran them was how this
     # was found. Caught here rather than three tools later.
