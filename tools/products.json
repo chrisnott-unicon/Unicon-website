@@ -2674,7 +2674,7 @@
         "meta": "Steel footbridges with one 15 m, one 24 m or two 24 m spans, for people on foot, wheelchairs and bicycles. Built from one kit of parts.",
         "h1": "Pedestrian bridges",
         "green": "The short way to school.",
-        "lead": "A steel footbridge made from one kit of parts, small enough to carry in and bolt together, for people on foot, wheelchairs and bicycles.",
+        "lead": "A steel footbridge made from one kit of parts, bolted together on site, for people on foot, wheelchairs and bicycles.",
         "alt": "Concept render of a steel footbridge over a river with people on the banks",
         "aerial_alt": "Concept render of the footbridge from the air, with long ramps on both sides",
         "wa": "Hi Unicon, I would like to know more about pedestrian bridges.",
@@ -3422,7 +3422,7 @@
         "meta": "Poultry farms for 1 000, 5 000 or 20 000 broilers, or laying hens on the floor, in open-sided houses with stores and water. Standard designs.",
         "h1": "Poultry",
         "green": "Fresh air, dry litter.",
-        "lead": "Open-sided houses that let the breeze through, with feed store, water, compost and staff rooms, for 1 000, 5 000 or 20 000 broilers.",
+        "lead": "Open-sided houses that let the breeze through, with feed store, water, compost and a staff toilet, for 1 000, 5 000 or 20 000 broilers.",
         "alt": "Concept render of open-sided poultry houses with white end walls behind a fence",
         "aerial_alt": "Concept render of the poultry farm from the air: two long houses with stores and a water tank",
         "wa": "Hi Unicon, I would like to know more about poultry.",
@@ -3471,15 +3471,16 @@
           "Water tanks",
           "Compost bins",
           "Clean and dirty ways in for staff",
+          "Staff toilet and boot change",
           "Fence and gate"
         ],
         "materials": [
           "Local concrete block walls",
-          "Steel or timber frames from the region",
+          "Steel frames from the region",
           "Steel roof sheeting"
         ],
         "buyer": [
-          "A level site with a road to it",
+          "A gently sloping site with a road to it",
           "Water and power brought to the boundary",
           "Chicks, feed, feeders and drinkers"
         ],
