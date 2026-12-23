@@ -729,7 +729,7 @@
             "Toilets",
             "7",
             "10",
-            "16"
+            "15"
           ],
           [
             "Floor area",
@@ -753,8 +753,7 @@
           "Covered veranda along the hall"
         ],
         "materials": [
-          "Local brick walls, plastered and painted, in South Africa",
-          "Local concrete block walls in the other countries",
+          "Local concrete block walls in every country",
           "Steel roof sheeting on steel frames",
           "Rainwater tanks"
         ],
@@ -1252,7 +1251,8 @@
         "buyer": [
           "A cleared site with a road to it",
           "Water and power brought to the boundary",
-          "Scales, fridges and stall fittings"
+          "Scales, fridges and stall fittings",
+          "Cold room, hot water and insect mesh for fish and meat"
         ],
         "noun": "market",
         "plan": "Medium market for 74 traders",
@@ -1739,13 +1739,13 @@
           "Pipe in a bedded trench",
           "Air valves and scour valves",
           "Isolating valves in chambers",
-          "Anchor blocks at the bends",
+          "Thrust blocks at the bends, anchors at the streams",
           "Crossings under streams"
         ],
         "materials": [
           "Plastic pipe from regional factories",
           "Concrete chambers cast near the route",
-          "Sand bedding from local sources"
+          "Bedding sieved from the trench, bought in only where there is rock"
         ],
         "buyer": [
           "The land and the right to cross it",
@@ -2442,8 +2442,8 @@
         "title": "Lined ponds of 2 000 to 40 000 m³ | Unicon Africa",
         "meta": "Lined storage ponds of about 2 000, 10 000 or 40 000 m³ for farms and irrigation schemes, with banks built from the soil on site.",
         "h1": "Dams & liners",
-        "green": "Keep the wet season.",
-        "lead": "A lined pond that fills when water is plentiful and holds it for the dry months, in 2 000, 10 000 or 40 000 cubic metres.",
+        "green": "Water in hand.",
+        "lead": "A lined pond of 2 000, 10 000 or 40 000 cubic metres that evens out the supply from a river, borehole or furrow. It balances days, not seasons.",
         "alt": "Concept render of a lined pond with ladders out of the water and a gravel bank",
         "aerial_alt": "Concept render of the lined pond from the air inside its fence",
         "wa": "Hi Unicon, I would like to know more about dams & liners.",
@@ -2462,10 +2462,16 @@
             "39 949 m³"
           ],
           [
-            "Site",
+            "Site inside the fence",
             "77 x 50 m",
             "112,5 x 82 m",
             "170 x 121 m"
+          ],
+          [
+            "Land needed",
+            "94,4 x 54 m",
+            "129,9 x 90 m",
+            "187,4 x 127 m"
           ],
           [
             "Water depth",
@@ -2517,8 +2523,8 @@
         "h1": "Roads",
         "green": "The last kilometres.",
         "lead": "Access roads for the last kilometres: gravel to a clinic, a sealed village road, or block paving that local hands can lay for a market street.",
-        "alt": "Concept render of a surfaced village road with a stone-lined drain and a warning sign",
-        "aerial_alt": "Concept render of the road from the air, with stone-lined drains and a bus stop",
+        "alt": "Concept render of a surfaced village road with a one metre shoulder and a warning sign",
+        "aerial_alt": "Concept render of the road from the air, with its shoulders and a bus stop",
         "wa": "Hi Unicon, I would like to know more about roads.",
         "subject": "Roads enquiry (UA-PD-28)",
         "who": "Municipalities, roads agencies, mines, farms and developers.",
@@ -2581,7 +2587,7 @@
         "plan_h": 403,
         "noun_a": "an access road"
       },
-      "picture": "Concept render of a surfaced village road with a stone-lined drain and a warning sign"
+      "picture": "Concept render of a surfaced village road with a one metre shoulder and a warning sign"
     },
     {
       "slug": "bridges",
@@ -3305,7 +3311,7 @@
         "included": [
           "Milk reception and make room",
           "Brine and maturing rooms",
-          "Cold store and dispatch",
+          "Cold store, with a dispatch room from the medium size",
           "Change rooms for staff",
           "Shaded verandah",
           "Plant house"
@@ -3319,12 +3325,13 @@
           "A level site with a road to it",
           "Water and power brought to the boundary",
           "Vats, presses and cooling equipment",
-          "A cheese maker"
+          "A cheese maker",
+          "A daily taker for the whey, and land that may be watered with the wash water"
         ],
         "noun": "cheese plant",
         "plan": "Cheese plant with its maturing rooms",
         "plan_w": 1600,
-        "plan_h": 1094,
+        "plan_h": 1010,
         "noun_a": "a cheese plant"
       },
       "picture": "Concept render of a brick cheese plant with a shaded verandah and a pierced block screen"
@@ -3338,10 +3345,10 @@
       "page": {
         "short": true,
         "title": "Small abattoirs in three sizes | Unicon Africa",
-        "meta": "Red meat abattoirs for 2, 6 or 20 cattle a day, with holding pens, slaughter hall, chillers and waste water treatment. Standard designs.",
+        "meta": "Red meat abattoirs for 2 cattle every second day, or 6 or 20 a day, with pens, slaughter hall, chiller rooms and waste water treatment. Standard designs.",
         "h1": "Abattoirs",
         "green": "Clean from gate to chiller.",
-        "lead": "A red meat abattoir where animals, meat and waste each have their own way through, with chillers and simple waste water treatment.",
+        "lead": "A red meat abattoir where animals, meat and waste each have their own way through, with chiller rooms and simple waste water treatment.",
         "alt": "Concept render of an abattoir building with a high wall and doors along one side",
         "aerial_alt": "Concept render of the abattoir from the air: building, holding pens and a lined pond",
         "wa": "Hi Unicon, I would like to know more about abattoirs.",
@@ -3354,25 +3361,25 @@
         ],
         "rows": [
           [
-            "Cattle a day",
-            "2",
-            "6",
-            "20"
+            "Cattle",
+            "2 every second day",
+            "6 a day",
+            "20 a day"
           ],
           [
             "Or sheep and goats",
-            "12",
-            "36",
-            "120"
+            "12 every second day",
+            "36 a day",
+            "120 a day"
           ],
           [
-            "Carcass a day",
+            "Carcass on a killing day",
             "0,5 t",
             "1,5 t",
             "5 t"
           ],
           [
-            "Chillers",
+            "Chiller rooms",
             "1",
             "2",
             "2"
@@ -3393,26 +3400,27 @@
         "included": [
           "Holding pens and race",
           "Slaughter hall with overhead rail",
-          "Chillers and dispatch",
+          "Chiller rooms and dispatch",
           "Rooms for hides and offal",
           "Change rooms and office",
           "Waste water screen, fat trap and pond or tank"
         ],
         "materials": [
-          "Local brick walls in South Africa, concrete block elsewhere",
-          "Insulated panels in the chillers",
-          "Steel roof sheeting on pine or local timber trusses"
+          "Local concrete block walls in every country",
+          "Insulated panels in the chiller rooms",
+          "Steel roof sheeting on a steel frame"
         ],
         "buyer": [
           "A level site with a road to it",
           "Water and power brought to the boundary",
-          "Knives, hoists and loose equipment",
+          "All slaughter and cooling equipment",
+          "A field to irrigate, and ground for the condemned meat pit",
           "Trained staff and meat inspection"
         ],
         "noun": "abattoir",
         "plan": "Abattoir building and yards",
         "plan_w": 1600,
-        "plan_h": 1060,
+        "plan_h": 1048,
         "noun_a": "an abattoir"
       },
       "picture": "Concept render of an abattoir building with a high wall and doors along one side"
