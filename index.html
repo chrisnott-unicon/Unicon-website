@@ -898,10 +898,10 @@
                         </div>
                         <h3 class="text-2xl font-bold uppercase tracking-tight text-unicon-black mb-4">The Turnkey Integration</h3>
                         <p class="text-gray-600 font-light leading-relaxed mb-6">
-                            Recognising how much time a project loses between the designer and the contractor, we brought architectural and engineering design in-house. That is what lets us take on <strong>design and build (turnkey)</strong> work for commercial and agricultural clients.
+                            A project loses time between the designer and the contractor, so Unicon leads the design and carries it through to construction. Survey, 3D modelling, quantities and constructability reviews are done in-house. That is what lets us take on <strong>design and build (turnkey)</strong> work for commercial and agricultural clients.
                         </p>
                         <p class="text-gray-600 font-light leading-relaxed">
-                            Our structural engineers and site agents work on a job together from the start, so the drawings are checked for buildability before anything moves to site.
+                            The engineering is designed and signed off by the <a href="https://www.uniconsa.co.za/design.html#design-partners" target="_top" class="font-bold text-unicon-green hover:underline">registered professionals we work with</a>, and our site agents sit in from the drafting stage, so the drawings are checked for buildability before anything moves to site.
                         </p>
                     </div>
                 </div>
@@ -1042,7 +1042,8 @@
             </div>
             <div class="lg:col-span-8">
                 <form id="quick-enquiry-form" novalidate class="border border-unicon-border bg-white p-6 shadow-sm md:p-8">
-                    <input type="hidden" name="_subject" value="Website enquiry: home page quick form">
+                    <input type="hidden" name="_subject" id="hq-subject" value="[Enquiry] Home page quick form">
+                    <input type="hidden" name="form_type" value="enquiry">
                     <div class="hp-gate" aria-hidden="true"><label>Leave this field empty<input type="text" name="bot_trap" tabindex="-1" autocomplete="off"></label></div>
                     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                         <div>
@@ -1061,6 +1062,7 @@
                                 <option value="Building work">Building work</option>
                                 <option value="Agricultural or industrial">Agricultural or industrial</option>
                                 <option value="Mining infrastructure">Mining infrastructure</option>
+                                <option value="Rural Solutions">Rural Solutions</option>
                                 <option value="Cross-border, in SADC">Cross-border, in SADC</option>
                                 <option value="Something else">Something else</option>
                             </select>
@@ -1146,6 +1148,16 @@
                 return fail('That was very quick. Please take a moment and send again.');
             }
 
+            // The subject says what the enquiry is about, so the inbox can be
+            // filtered on it the same way the contact and careers forms are.
+            var chosen = (form.elements['type'] && form.elements['type'].value) || '';
+            var subject = document.getElementById('hq-subject');
+            if (subject) {
+                subject.value = chosen
+                    ? '[Enquiry] Home page: ' + chosen
+                    : '[Enquiry] Home page quick form';
+            }
+
             send.disabled = true;
             send.innerHTML = 'Sending... <i class="fa-solid fa-spinner fa-spin text-[10px]"></i>';
             fetch('https://formspree.io/f/xpqoanel', {
@@ -1156,6 +1168,10 @@
                 if (!res.ok) throw new Error('rejected');
                 if (typeof gtag === 'function') {
                     gtag('event', 'generate_lead', { method: 'home_quick_form' });
+                    gtag('event', 'enquiry_submit', { form_type: 'enquiry' });
+                    if (chosen === 'Rural Solutions') {
+                        gtag('event', 'solution_enquiry', { solution: 'Rural Solutions' });
+                    }
                 }
                 form.reset();
                 send.disabled = true;

@@ -325,7 +325,7 @@ def render_insights(d: dict) -> str:
 FORM_FIELDS = {
     "type": ("What is it", ["Bulk water or wastewater", "Civils or earthworks",
                             "Building work", "Agricultural or industrial", "Mining infrastructure",
-                            "Cross-border, in SADC", "Something else"]),
+                            "Rural Solutions", "Cross-border, in SADC", "Something else"]),
     "value": ("Rough value", ["Not sure yet", "Under R5M", "R5\u201320M",
                               "R20\u201350M", "R50M+"]),
     "timing": ("When", ["Not sure yet", "As soon as possible", "Within 3 months",
@@ -378,7 +378,8 @@ def render_form(d: dict) -> str:
             </div>
             <div class="lg:col-span-8">
                 <form id="quick-enquiry-form" novalidate class="border border-unicon-border bg-white p-6 shadow-sm md:p-8">
-                    <input type="hidden" name="_subject" value="Website enquiry: home page quick form">
+                    <input type="hidden" name="_subject" id="hq-subject" value="[Enquiry] Home page quick form">
+                    <input type="hidden" name="form_type" value="enquiry">
                     <div class="hp-gate" aria-hidden="true"><label>Leave this field empty<input type="text" name="bot_trap" tabindex="-1" autocomplete="off"></label></div>
                     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                         <div>
@@ -450,6 +451,16 @@ def render_form(d: dict) -> str:
                 return fail('That was very quick. Please take a moment and send again.');
             }}
 
+            // The subject says what the enquiry is about, so the inbox can be
+            // filtered on it the same way the contact and careers forms are.
+            var chosen = (form.elements['type'] && form.elements['type'].value) || '';
+            var subject = document.getElementById('hq-subject');
+            if (subject) {{
+                subject.value = chosen
+                    ? '[Enquiry] Home page: ' + chosen
+                    : '[Enquiry] Home page quick form';
+            }}
+
             send.disabled = true;
             send.innerHTML = 'Sending... <i class="fa-solid fa-spinner fa-spin text-[10px]"></i>';
             fetch('{FORMSPREE}', {{
@@ -460,6 +471,10 @@ def render_form(d: dict) -> str:
                 if (!res.ok) throw new Error('rejected');
                 if (typeof gtag === 'function') {{
                     gtag('event', 'generate_lead', {{ method: 'home_quick_form' }});
+                    gtag('event', 'enquiry_submit', {{ form_type: 'enquiry' }});
+                    if (chosen === 'Rural Solutions') {{
+                        gtag('event', 'solution_enquiry', {{ solution: 'Rural Solutions' }});
+                    }}
                 }}
                 form.reset();
                 send.disabled = true;
