@@ -75,7 +75,7 @@
       "slug": "clinics",
       "family": "community",
       "name": "Clinics",
-      "covers": "Clinics, maternity wards, medical suites",
+      "covers": "Clinics, with a maternity block in the large size",
       "state": "coming-soon",
       "picture": "Concept render of a clinic: long single-storey blocks with covered walkways either side of a court"
     },
@@ -83,7 +83,7 @@
       "slug": "hospitals",
       "family": "community",
       "name": "Hospitals",
-      "covers": "District hospitals, wards, theatres",
+      "covers": "Hospitals with 12, 24 or 48 beds",
       "state": "coming-soon",
       "picture": "Concept render of a hospital court: two ward blocks with covered verandahs facing each other across a lawn"
     },
@@ -91,7 +91,7 @@
       "slug": "schools",
       "family": "community",
       "name": "Schools",
-      "covers": "Classrooms, labs, media centres, halls",
+      "covers": "Classrooms, laboratory and media rooms, a hall",
       "state": "coming-soon",
       "picture": "Concept render of a school from above: classroom blocks around a courtyard with sports courts in front"
     },
@@ -99,7 +99,7 @@
       "slug": "colleges-and-universities",
       "family": "community",
       "name": "Colleges & universities",
-      "covers": "TVET colleges, student centres, auditoria",
+      "covers": "Skills centres, vocational colleges, campuses",
       "state": "coming-soon",
       "picture": "Concept render of a college courtyard: a shade tree, stone piers and covered walkways between teaching blocks"
     },
@@ -115,7 +115,7 @@
       "slug": "police-stations",
       "family": "community",
       "name": "Police stations",
-      "covers": "Stations, holding cells, quarters",
+      "covers": "Stations with holding cells",
       "state": "coming-soon",
       "picture": "Concept render of a face brick police station with a covered verandah along the front"
     },
@@ -139,7 +139,7 @@
       "slug": "community-housing",
       "family": "community",
       "name": "Community housing",
-      "covers": "Subsidy housing schemes and rectification",
+      "covers": "Houses with two or three bedrooms",
       "state": "coming-soon",
       "picture": "Concept render of a community house with a green steel roof and a covered stoep along the front"
     },
@@ -159,7 +159,6 @@
         "alt": "Concept render of a staff housing project: two single-storey blocks with green steel roofs and shaded verandahs",
         "wa": "Hi Unicon, I would like to know more about staff housing.",
         "subject": "Staff housing enquiry (UA-PD-10)",
-        "brochure": "unicon-africa-staff-housing-brochure.pdf",
         "facts": [
           [
             "4, 8 or 12",
@@ -182,7 +181,7 @@
           "h2": "Good people stay where they can live well",
           "text": [
             "A rural school or clinic can be fully equipped and still stand half staffed, because there is nowhere nearby for a teacher or a nurse to live. The same is true of a farm, a lodge or a remote plant.",
-            "This design puts a small, secure village next to the work: private front doors, shaded verandahs, proper kitchens and bathrooms, and its own rainwater storage."
+            "This design puts a small, fenced village next to the work: private front doors, shaded verandahs, proper kitchens and bathrooms, and rainwater tanks with an outside tap."
           ]
         },
         "blocks": {
@@ -215,7 +214,7 @@
             [
               "In every unit",
               [
-                "A private front door on a 1,5 m deep verandah",
+                "A private front door on a shared 1,5 m deep verandah",
                 "A kitchen with worktop, sink and space for a cooker",
                 "A shower, toilet and basin with solar-heated water",
                 "Built-in cupboards and tiled floors",
@@ -225,9 +224,9 @@
             [
               "On the site",
               [
-                "A 5 000 litre rainwater tank for every two units",
+                "A 5 000 litre rainwater tank with an outside tap for every two units",
                 "Wash troughs and washing lines",
-                "Ramps to every verandah, paths and paved parking",
+                "A ramp at each block, paths and paved parking",
                 "A 1,8 m mesh fence with vehicle and pedestrian gates",
                 "Septic tanks and soakaways where there is no sewer"
               ]
@@ -368,7 +367,7 @@
           ],
           [
             "What if the site has no sewer or a weak water supply?",
-            "The design allows for septic tanks and soakaways, and every two units share a 5 000 litre rainwater tank. A borehole, a pump or a connection to a main is added to suit the site."
+            "The sample design has septic tanks and soakaways, sized after a soil test on your site. The homes need piped water at the fence, from a main or a borehole. The rainwater tanks are a reserve only: each one takes water from part of the roof and feeds an outside tap."
           ],
           [
             "Can the project grow later?",
@@ -397,7 +396,7 @@
       "slug": "markets",
       "family": "community",
       "name": "Markets",
-      "covers": "Trading stalls and taxi ranks",
+      "covers": "Covered pitches and lock-up stalls",
       "state": "coming-soon",
       "picture": "Concept render of a covered market: open stalls under steel roofs on both sides of a paved walkway"
     },
@@ -405,7 +404,7 @@
       "slug": "retail-centres",
       "family": "community",
       "name": "Retail centres",
-      "covers": "Rural malls, shops, tenant fit-outs",
+      "covers": "Open-air centres with a supermarket and shops",
       "state": "coming-soon",
       "picture": "Concept render of a retail centre: a covered walkway along the shopfronts, with shade trees beside the parking"
     },
@@ -421,7 +420,7 @@
       "slug": "hospitality",
       "family": "community",
       "name": "Hospitality",
-      "covers": "Lodges, restaurants, conference, dining",
+      "covers": "Lodges with dining, and conference in the large size",
       "state": "coming-soon",
       "picture": "Concept render of a lodge with a stone chimney, a raised lounge roof and a timber pole porch"
     },
@@ -780,7 +779,7 @@
         },
         "sizes": {
           "h2": "Three sizes",
-          "intro": "All three share one cross-section, one roof truss and the same doors, so a site team learns the house once and repeats it.",
+          "intro": "All three share one cross-section, one roof truss and the same doors, so a site team learns the house once and repeats it. People are counted at 3,5 m² of living room each.",
           "cols": [
             "Small",
             "Medium",
@@ -931,7 +930,7 @@
         "status": "The relief settlement is part of the disaster relief range, which opens in 2027. The sample designs are drawn, and engineers still have to confirm them for each site.",
         "h1": "Relief settlements",
         "green": "A place that works.",
-        "lead": "A serviced site for families who have lost their homes: a dry platform for each family, roads a truck can use, toilets and washing nearby, water taps and light at night.",
+        "lead": "A serviced site for families who have lost their homes: a raised platform for each family, roads a truck can use, toilets and washing nearby, water taps and light at night.",
         "alt": "Concept render of the ablution block in a relief settlement: grey block walls, a sloping roof, a ramp and a green water tank",
         "wa": "Hi Unicon, I would like to know more about relief settlements.",
         "subject": "Relief settlement enquiry",
@@ -957,7 +956,7 @@
           "h2": "After shelter comes the site",
           "text": [
             "A family that has lost its home needs more than a roof. It needs dry ground, a toilet within reach, clean water, a road for the truck and light after dark.",
-            "The settlement is planned as one neighbourhood of 250 people that repeats. A project can start with one and grow in the same pattern, with the drains and the roads already lined up."
+            "The settlement is planned as one neighbourhood of 250 people that repeats. A project can start with one and grow in the same pattern, with the drains and the roads already lined up. The drains are sized for each site."
           ]
         },
         "blocks": {
@@ -1185,7 +1184,7 @@
           "h2": "One building that earns its keep",
           "text": [
             "After a flood or a storm, people shelter in whatever hall, school or church still stands. Few of those were built for it.",
-            "This hall is used all year for meetings, church, sport and exams. When a warning comes, the water, the wash rooms, the kitchen and the relief store are already there."
+            "This hall is used all year for meetings, church, sport and exams. When a warning comes, the wash rooms, the kitchen, the relief store and tanks of rainwater are already there."
           ]
         },
         "blocks": {
@@ -1215,7 +1214,7 @@
             [
               "For the emergency",
               [
-                "Rainwater tanks on plinths",
+                "Rainwater tanks with a stand pipe and a hand pump",
                 "Solar power with a battery for lights",
                 "A relief store with double doors",
                 "An office and first aid room with its own outside door"
@@ -1227,7 +1226,7 @@
                 "A hall for 150, 250 or 500 people",
                 "A kitchen and a chair store",
                 "A verandah along one side",
-                "Ramps and steps at the doors"
+                "Steps at the doors, and ramps to the entrance and the verandah"
               ]
             ],
             [
@@ -1244,7 +1243,7 @@
         },
         "sizes": {
           "h2": "Three sizes",
-          "intro": "Shelter numbers are planning figures: 1,5 m² of hall floor for each person for up to 72 hours, and 3,5 m² from the fourth day.",
+          "intro": "Shelter numbers are planning figures: 1,5 m² of hall floor for each person for up to 72 hours, and 3,5 m² from the fourth day. At 1,5 m² there is no room for set aisles.",
           "cols": [
             "Small",
             "Medium",
@@ -1344,11 +1343,15 @@
           ],
           [
             "Can it be built on a flood plain?",
-            "The floor is 600 mm above the ground in the sample design. Where the flood level is known, the floor is set above it, or a better site is chosen."
+            "The floor is 600 mm above the ground in the sample design. Where the flood level is known, the floor is set above it, or a better site is chosen. The septic tank and soakaway then need a raised, sealed design, which the sample does not have."
           ],
           [
             "Will it stand up to a cyclone?",
             "The sample design is for inland wind. A cyclone coast needs its own roof, fixings and tie-down, designed by an engineer."
+          ],
+          [
+            "What is not included?",
+            "Relief stock, furniture, bedding and kitchen equipment. The stored water is drawn at a stand pipe or by hand pump. It does not feed the showers and toilets."
           ],
           [
             "Is the design final?",
@@ -1566,7 +1569,7 @@
           ],
           [
             "What happens in a flood?",
-            "The floors are 600 mm above the ground, and the lower part of the walls is block, concrete, plaster and steel that can be washed out. Where the flood level is known, the floor is set above it."
+            "The floors are 600 mm above the ground, and the lower part of the walls is block, concrete, plaster and steel that can be washed out. Where the flood level is known, the floor is set above it. The toilets and showers drain to a septic tank and soakaway, which stop working in flooded ground. A site that floods needs a raised, sealed system, which the sample does not have."
           ],
           [
             "Is the design final?",
@@ -1602,7 +1605,7 @@
         "status": "The rapid clinic is part of the disaster relief range, which opens in 2027. The sample layouts are drawn, and clinicians, engineers and the health authority still have to review them for each site.",
         "h1": "Rapid clinics",
         "green": "Care close to home again.",
-        "lead": "A health post, a clinic or a clinic with a 12-bed ward, for a place that has lost its health facility or never had one. It runs on solar power and stored water.",
+        "lead": "A health post, a clinic or a clinic with a 12-bed ward, for a place that has lost its health facility or never had one. It has solar panels with a battery, and tanks planned to hold two days of water.",
         "alt": "Concept render from above of the medium rapid clinic: two long blocks around a courtyard, joined by a covered walkway, with solar panels and a water tower",
         "wa": "Hi Unicon, I would like to know more about rapid clinics.",
         "subject": "Rapid clinic enquiry",
@@ -1628,7 +1631,7 @@
           "h2": "Start from a layout, not a blank page",
           "text": [
             "When a flood or a storm takes a clinic away, someone has to decide what to build in its place. Here the layout, the building model and the quantities already exist, and the health authority has something to react to.",
-            "The ward is a block of its own on the same covered walkway. It can be built with the clinic, or added when the money is there."
+            "The ward is a block of its own on the same covered walkway. It can be built with the clinic or added later, if the water tower and drains are planned for it from the start."
           ]
         },
         "blocks": {
@@ -1648,7 +1651,7 @@
             {
               "name": "Ward block",
               "size": "Large size",
-              "text": "Two six-bed wards, an isolation room, a nurse station, a sluice and a linen store, with a verandah on both sides."
+              "text": "Two six-bed wards, a single room, a nurse station, a sluice and a linen store, with a verandah on both sides."
             }
           ]
         },
@@ -1680,7 +1683,7 @@
                 "Concrete block walls, plastered and painted",
                 "A reinforced concrete ring beam",
                 "Corrugated steel on timber trusses made on site",
-                "Steel windows with burglar bars and fly screens",
+                "Steel windows with burglar bars, and fly screens in the rooms for patients",
                 "A raised concrete floor"
               ]
             ]
@@ -1723,7 +1726,7 @@
               "Ward beds",
               "None",
               "None",
-              "12, plus 1 isolation"
+              "12, plus 1 single room"
             ],
             [
               "Enclosed area",
@@ -1759,7 +1762,7 @@
             ],
             [
               "Relief agencies and NGOs",
-              "A health post to start with, and a ward to add later."
+              "A health post or a clinic, with or without a ward."
             ],
             [
               "Donors and CSI programmes",
@@ -1778,8 +1781,12 @@
             "No. Beds, furniture and medical equipment are priced for each site, so that they match the services the clinic will offer."
           ],
           [
+            "How long does it take to build?",
+            "The sample estimate allows four months for the health post, five for the clinic and seven for the clinic with its ward. What is quick is the start, because the layout, the model and the quantities exist."
+          ],
+          [
             "What if there is no power or water?",
-            "The design has solar panels with a battery, a tank tower and rainwater tanks. A borehole, a tanker or a main fills the tower, and that is chosen for each site."
+            "The design has solar panels with a battery, a tank tower and rainwater tanks. A borehole or a main fills the tower. A tanker can fill it only with a pump, because the tank stands about 5 m up. The solar array is sized once your equipment list is known."
           ],
           [
             "How is a project priced?",
@@ -1986,7 +1993,7 @@
           ],
           [
             "What does the site need?",
-            "Enough water every day, ground above the flood line and a water table deep enough for the pits and soakaways. A survey confirms each of these first."
+            "Enough water every day, an electricity supply, ground above the flood line and a water table deep enough for the pits and soakaways. A survey confirms each of these first. A generator and solar power are not included."
           ],
           [
             "How is a project priced?",
@@ -2200,11 +2207,11 @@
         "faq": [
           [
             "Does it keep working in a flood?",
-            "It is planned so that the raised toilets can stay in use in shallow flooding, while the tap stands and paths wait for the water to drop. An engineer has to prove this for each site."
+            "The raised toilets are planned to stay in use for about ten days in water up to 900 mm deep, for people who can reach them. The paths, the foot of the ramp and the tap stands are then under water. An engineer has to prove this for each site."
           ],
           [
             "What if there is no groundwater?",
-            "Then the tank is filled from a main, a spring or a tanker. A hydrogeologist chooses the borehole position before drilling starts."
+            "Then the tank is filled from a main, a spring or a tanker, with a pump where the pressure is too low for a tank on a 3 m tower. A hydrogeologist chooses the borehole position before drilling starts."
           ],
           [
             "Who looks after it?",
@@ -2424,7 +2431,7 @@
           ],
           [
             "Can trucks turn on the site?",
-            "The sample layout has a gravel yard at the receiving end. The yard is sized for your largest truck when the site is known."
+            "The sample design allows for a gravel yard, but no site layout is drawn yet. The yard is set out for your largest truck when the site is known."
           ],
           [
             "Will it stand up to a cyclone?",
@@ -2521,7 +2528,7 @@
               "In the buildings",
               [
                 "An operations room and a separate radio room",
-                "Rooms for strategy meetings",
+                "A strategy meeting room in the two larger sizes",
                 "Vehicle bays, crew rooms and showers",
                 "A relief store with its own loading door"
               ]
@@ -2636,7 +2643,7 @@
         "faq": [
           [
             "Is the radio and computer equipment included?",
-            "No. Radios, computers, screens, furniture and vehicles come from the client or are added to the project on request."
+            "No. Radios, a radio mast, computers, screens, furniture and vehicles come from the client or are added to the project on request."
           ],
           [
             "Can a satellite centre grow?",
@@ -2721,7 +2728,7 @@
             {
               "name": "Ablution block",
               "size": "7 toilets and 5 showers",
-              "text": "Separate sides for women and men, a step-free toilet and shower, and wash troughs outside."
+              "text": "Separate sides for women and men, a larger toilet and shower reached by a ramp, and wash troughs outside."
             },
             {
               "name": "Kitchen and mess hall",
@@ -2844,7 +2851,7 @@
             ],
             [
               "Municipalities",
-              "Emergency housing that can take people the same day once it is built."
+              "Emergency housing that can take people the same day once it is built and furnished."
             ]
           ]
         },
@@ -2861,6 +2868,10 @@
           [
             "What if there is no sewer?",
             "The design has septic tanks and soakaways. A soil test shows whether the ground can take them."
+          ],
+          [
+            "What is not included?",
+            "Bunks, bedding, tables, benches, stoves, water heating and a generator. The rainwater tanks are storage only, so the site needs its own water supply. The floors are 170 mm above the ground, so the site has to be above the flood level."
           ],
           [
             "Is the design final?",
@@ -3179,7 +3190,7 @@
           "h2": "Space is part of the kit",
           "text": [
             "Fire moves through a settlement when homes touch. Rebuilding in the same place in the same way leaves the next fire the same path.",
-            "This kit plans the home and the layout together. Each household gets its own plot on a lane, with gaps that stay open and room at the back to add on later."
+            "This kit plans the home and the layout together. Each home has its own plot on a lane, with gaps that stay open and room at the back to add on later. A layout with gaps holds fewer homes than a crowded settlement, so not every household may fit back on the same ground."
           ]
         },
         "blocks": {
@@ -3314,7 +3325,7 @@
           ],
           [
             "Can the family extend the home?",
-            "Yes, by one bay at the back. The gaps at the sides and the lanes have to stay open."
+            "Yes, by one bay at the back. The back door and window move to the new back wall, so that the second way out stays. The gaps at the sides and the lanes have to stay open."
           ],
           [
             "Are toilets and water included?",
