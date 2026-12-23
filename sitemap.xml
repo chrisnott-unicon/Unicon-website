@@ -295,8 +295,33 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.uniconsa.co.za/solutions/abstraction-works.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.uniconsa.co.za/solutions/agri-engineering.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.uniconsa.co.za/solutions/boreholes.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.uniconsa.co.za/solutions/bridges.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.uniconsa.co.za/solutions/bulk-pipelines.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.uniconsa.co.za/solutions/canals-and-drainage.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
@@ -345,6 +370,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.uniconsa.co.za/solutions/dams-and-liners.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.uniconsa.co.za/solutions/disaster-management-centre.html</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.5</priority>
@@ -360,12 +390,22 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.uniconsa.co.za/solutions/fencing-and-security.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.uniconsa.co.za/solutions/fire-rebuild-kit.html</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.uniconsa.co.za/solutions/fuel-stations.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.uniconsa.co.za/solutions/hardstands-and-yards.html</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.5</priority>
   </url>
@@ -385,12 +425,27 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.uniconsa.co.za/solutions/irrigation.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.uniconsa.co.za/solutions/markets.html</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.uniconsa.co.za/solutions/pedestrian-bridges.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.uniconsa.co.za/solutions/police-stations.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.uniconsa.co.za/solutions/pump-stations.html</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.5</priority>
   </url>
@@ -410,6 +465,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.uniconsa.co.za/solutions/reservoirs.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.uniconsa.co.za/solutions/resilient-classroom-block.html</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.5</priority>
@@ -420,12 +480,32 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.uniconsa.co.za/solutions/reticulation-and-standpipes.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.uniconsa.co.za/solutions/roads.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.uniconsa.co.za/solutions/safe-haven-hall.html</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.uniconsa.co.za/solutions/sanitation.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.uniconsa.co.za/solutions/schools.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.uniconsa.co.za/solutions/solar-and-mini-grids.html</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.5</priority>
   </url>
@@ -440,12 +520,27 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.uniconsa.co.za/solutions/stormwater.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.uniconsa.co.za/solutions/transit-centre.html</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.uniconsa.co.za/solutions/wastewater-and-effluent.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.uniconsa.co.za/solutions/water-and-sanitation-point.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.uniconsa.co.za/solutions/water-treatment.html</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.5</priority>
   </url>

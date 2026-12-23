@@ -1513,133 +1513,1525 @@
       "family": "infrastructure",
       "name": "Reservoirs",
       "covers": "Concrete and post-tensioned reservoirs, tanks",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Village reservoirs of 50 to 250 kl | Unicon Africa",
+        "meta": "Roofed concrete reservoirs of 50, 100 or 250 kl that store up to two days of water for a village, with no pump or power. Standard designs, local concrete.",
+        "h1": "Reservoirs",
+        "green": "Two days in store.",
+        "lead": "A round, roofed concrete tank on high ground that stores up to two days of water for a village and feeds it without a pump or power.",
+        "alt": "Concept render of a round concrete reservoir behind a pale fence with a ladder and rail on its roof",
+        "aerial_alt": "Concept render of the reservoir from the air: a round roofed tank in a fenced yard with its valve chamber",
+        "wa": "Hi Unicon, I would like to know more about reservoirs.",
+        "subject": "Reservoirs enquiry (UA-PD-16)",
+        "who": "Municipalities, water boards, mines, farms and development agencies with a village below a hill.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Water stored",
+            "50 kl",
+            "100 kl",
+            "250 kl"
+          ],
+          [
+            "People, at two days",
+            "900",
+            "1 800",
+            "4 500"
+          ],
+          [
+            "Inside diameter",
+            "5,6 m",
+            "7,1 m",
+            "9,5 m"
+          ],
+          [
+            "Water depth",
+            "2,2 m",
+            "2,7 m",
+            "3,7 m"
+          ],
+          [
+            "Yard",
+            "20 x 20 m",
+            "20 x 20 m",
+            "24 x 24 m"
+          ]
+        ],
+        "included": [
+          "Roofed concrete tank",
+          "Valve chamber and wash-out",
+          "Level gauge on the outside of the tank",
+          "Fenced yard with a gate",
+          "Track up to the tank"
+        ],
+        "materials": [
+          "Concrete mixed on site with local sand and stone",
+          "Reinforcing steel from regional stockists",
+          "Stone from the site around the outfall"
+        ],
+        "buyer": [
+          "A site with a road to it",
+          "A water supply to the tank",
+          "Pipes down to the village"
+        ],
+        "noun": "reservoir",
+        "plan": "Medium reservoir in its fenced yard",
+        "plan_w": 1600,
+        "plan_h": 1237,
+        "noun_a": "a reservoir"
+      },
+      "picture": "Concept render of a round concrete reservoir behind a pale fence with a ladder and rail on its roof"
     },
     {
       "slug": "reticulation-and-standpipes",
       "family": "infrastructure",
       "name": "Reticulation & standpipes",
       "covers": "Village reticulation, standpipes, BPTs",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Village water pipes and standpipes | Unicon Africa",
+        "meta": "Village water networks for 500, 1 500 or 3 000 people, with 4, 10 or 20 standpipes. Standard designs that local teams can help to build.",
+        "h1": "Reticulation & standpipes",
+        "green": "A tap within reach.",
+        "lead": "Buried pipes from the village tank to standpipes among the homes, for 500, 1 500 or 3 000 people.",
+        "alt": "Concept render of people walking to a standpipe with a brick wall and a paved floor",
+        "aerial_alt": "Concept render of a standpipe from the air, with its paved floor, stone wall and paths",
+        "wa": "Hi Unicon, I would like to know more about reticulation & standpipes.",
+        "subject": "Reticulation & standpipes enquiry (UA-PD-17)",
+        "who": "Municipalities, water boards, mines, farms and development agencies bringing water to villages.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "People",
+            "500",
+            "1 500",
+            "3 000"
+          ],
+          [
+            "Standpipes",
+            "4",
+            "10",
+            "20"
+          ],
+          [
+            "Taps",
+            "8",
+            "20",
+            "40"
+          ],
+          [
+            "Main pipe",
+            "700 m",
+            "1 800 m",
+            "2 x 1 800 m"
+          ]
+        ],
+        "included": [
+          "Main and branch pipes",
+          "Standpipes with two taps each",
+          "Section valves and air valves in chambers",
+          "Stream and road crossings",
+          "Pressure-reducing tanks where the ground is steep"
+        ],
+        "materials": [
+          "Plastic pipe from regional factories",
+          "Concrete block and local stone at the standpipes",
+          "Trenches that village teams can dig by hand"
+        ],
+        "buyer": [
+          "The land and the right to cross it",
+          "A tank or reservoir that holds the water"
+        ],
+        "noun": "village water network",
+        "plan": "Large village network on its hill",
+        "plan_w": 1600,
+        "plan_h": 1138,
+        "noun_a": "a village water network"
+      },
+      "picture": "Concept render of people walking to a standpipe with a brick wall and a paved floor"
     },
     {
       "slug": "bulk-pipelines",
       "family": "infrastructure",
       "name": "Bulk pipelines",
       "covers": "Bulk gravity and rising mains, chambers",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Bulk water pipelines by the kilometre | Unicon Africa",
+        "meta": "Buried water mains of 110, 160 or 250 mm, planned as one standard kilometre with its valves and chambers. For water boards, mines and farms.",
+        "h1": "Bulk pipelines",
+        "green": "Water over distance.",
+        "lead": "One standard kilometre of buried water main, with its valves and chambers, repeated for as far as the water has to go.",
+        "alt": "Concept render of people walking past a chamber cover and a marker post on the line of a buried pipeline",
+        "aerial_alt": "Concept render of the line of a buried pipeline from the air, with a chamber cover and a marker",
+        "wa": "Hi Unicon, I would like to know more about bulk pipelines.",
+        "subject": "Bulk pipelines enquiry (UA-PD-18)",
+        "who": "Municipalities, water boards, mines, farms and development agencies that move water between a source and a town.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Pipe size",
+            "110 mm",
+            "160 mm",
+            "250 mm"
+          ],
+          [
+            "Flow",
+            "3,5 l/s",
+            "14 l/s",
+            "28 l/s"
+          ],
+          [
+            "Highest flow",
+            "7,4 l/s",
+            "15,6 l/s",
+            "38 l/s"
+          ],
+          [
+            "Isolating valves",
+            "100 mm",
+            "150 mm",
+            "250 mm"
+          ]
+        ],
+        "included": [
+          "Pipe in a bedded trench",
+          "Air valves and scour valves",
+          "Isolating valves in chambers",
+          "Anchor blocks at the bends",
+          "Crossings under streams"
+        ],
+        "materials": [
+          "Plastic pipe from regional factories",
+          "Concrete chambers cast near the route",
+          "Sand bedding from local sources"
+        ],
+        "buyer": [
+          "The land and the right to cross it",
+          "A pump station or reservoir at each end"
+        ],
+        "noun": "bulk pipeline",
+        "plan": "The standard kilometre in plan",
+        "plan_w": 1600,
+        "plan_h": 431,
+        "noun_a": "a bulk pipeline"
+      },
+      "picture": "Concept render of people walking past a chamber cover and a marker post on the line of a buried pipeline"
     },
     {
       "slug": "pump-stations",
       "family": "infrastructure",
       "name": "Pump stations",
       "covers": "Water and sewer pump stations",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Water pump stations in three sizes | Unicon Africa",
+        "meta": "Pump stations of 3,5, 14 or 28 litres a second, with a standby pump, a generator and a ventilated pump house. Standard designs with local walls.",
+        "h1": "Pump stations",
+        "green": "Lift you can count on.",
+        "lead": "A brick or block pump house with two pumps, so that one can be repaired while the other keeps the water moving.",
+        "alt": "Concept render of a brick pump house with green doors inside a fenced yard, with a generator under a roof beside it",
+        "aerial_alt": "Concept render of the pump station from the air: pump house, generator and tanks inside a fence",
+        "wa": "Hi Unicon, I would like to know more about pump stations.",
+        "subject": "Pump stations enquiry (UA-PD-19)",
+        "who": "Municipalities, water boards, mines, farms and development agencies that lift water to a town, a mine or a scheme.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Flow",
+            "3,5 l/s",
+            "14 l/s",
+            "28 l/s"
+          ],
+          [
+            "Lift",
+            "80 m",
+            "100 m",
+            "120 m"
+          ],
+          [
+            "Water in 20 hours",
+            "252 m³",
+            "1 008 m³",
+            "2 016 m³"
+          ],
+          [
+            "Pumps",
+            "2 x 7,5 kW",
+            "2 x 30 kW",
+            "2 x 55 kW"
+          ],
+          [
+            "Pump house",
+            "23 m²",
+            "46 m²",
+            "62,8 m²"
+          ],
+          [
+            "Yard",
+            "20 x 15 m",
+            "23 x 16 m",
+            "25 x 17 m"
+          ]
+        ],
+        "included": [
+          "Two pumps, one on standby",
+          "Suction tank in two cells",
+          "Lifting beam over the pumps",
+          "Standby generator",
+          "Ventilated pump house",
+          "Fenced yard"
+        ],
+        "materials": [
+          "Local brick or concrete block walls",
+          "Concrete floors and tanks cast on site",
+          "Pumps with regional service agents"
+        ],
+        "buyer": [
+          "A site with a road to it",
+          "A water source and a pipeline",
+          "Grid power where there is any"
+        ],
+        "noun": "pump station",
+        "plan": "Medium pump station in its yard",
+        "plan_w": 1600,
+        "plan_h": 1580,
+        "noun_a": "a pump station"
+      },
+      "picture": "Concept render of a brick pump house with green doors inside a fenced yard, with a generator under a roof beside it"
     },
     {
       "slug": "abstraction-works",
       "family": "infrastructure",
       "name": "Abstraction works",
       "covers": "River intakes, low-lift pump stations",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "River intakes in three sizes | Unicon Africa",
+        "meta": "River intakes for 3, 10 or 30 litres a second: a buried gallery, pumps on a float or a side intake. Standard designs for rural water schemes.",
+        "h1": "Abstraction works",
+        "green": "From the river, gently.",
+        "lead": "A river intake chosen for the river it stands on: a buried gallery in sand, pumps on a float, or a side intake on firm ground.",
+        "alt": "Concept render of the yard of a river intake with its tanks and pumps on open ground",
+        "aerial_alt": "Concept render of the river intake yard from the air, with grit tanks, pumps and a fence",
+        "wa": "Hi Unicon, I would like to know more about abstraction works.",
+        "subject": "Abstraction works enquiry (UA-PD-20)",
+        "who": "Municipalities, water boards, mines, farms and development agencies that draw from a river.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Flow",
+            "3 l/s",
+            "10 l/s",
+            "30 l/s"
+          ],
+          [
+            "Water in 20 hours",
+            "216 m³",
+            "720 m³",
+            "2 160 m³"
+          ],
+          [
+            "Pumps",
+            "2 x 1,5 kW",
+            "2 x 4 kW",
+            "2 x 11 kW"
+          ],
+          [
+            "Buried gallery",
+            "12 m",
+            "40 m",
+            "3 arms of 40 m"
+          ],
+          [
+            "Yard",
+            "14,2 x 16,5 m",
+            "15,3 x 17,5 m",
+            "19,4 x 22 m"
+          ]
+        ],
+        "included": [
+          "Intake: gallery, float or side intake",
+          "Two pumps, one on standby",
+          "Grit tank",
+          "Twin mains up the bank",
+          "Fenced yard above the river"
+        ],
+        "materials": [
+          "Local stone and sand",
+          "Concrete cast on site",
+          "Plastic pipe from regional factories"
+        ],
+        "buyer": [
+          "A site on the river",
+          "The right to take the water",
+          "Power to the yard"
+        ],
+        "noun": "river intake",
+        "plan": "Medium intake, cut from the river up to the yard",
+        "plan_w": 1600,
+        "plan_h": 527,
+        "noun_a": "a river intake"
+      },
+      "picture": "Concept render of the yard of a river intake with its tanks and pumps on open ground"
     },
     {
       "slug": "boreholes",
       "family": "infrastructure",
       "name": "Boreholes",
       "covers": "Boreholes, pump houses, rising mains",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Solar boreholes for villages | Unicon Africa",
+        "meta": "A borehole with a solar pump, raised tank and taps for 250, 500 or 1 000 people. Standard designs with no fuel to buy.",
+        "h1": "Boreholes",
+        "green": "Water from the sun.",
+        "lead": "A borehole with a solar pump, a raised tank and taps, for a village of 250, 500 or 1 000 people.",
+        "alt": "Concept render of people at the taps under two green tanks on a steel stand",
+        "aerial_alt": "Concept render of the borehole yard from the air: tanks on a stand, solar panels, taps and shade trees",
+        "wa": "Hi Unicon, I would like to know more about boreholes.",
+        "subject": "Boreholes enquiry (UA-PD-21)",
+        "who": "Municipalities, water boards, mines, farms and development agencies, schools and clinics far from a pipeline.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "People",
+            "250",
+            "500",
+            "1 000"
+          ],
+          [
+            "Water a day",
+            "6,9 m³",
+            "13,8 m³",
+            "27,5 m³"
+          ],
+          [
+            "Boreholes",
+            "1",
+            "1",
+            "2"
+          ],
+          [
+            "Storage",
+            "10 kl",
+            "20 kl",
+            "40 kl"
+          ],
+          [
+            "Taps",
+            "4",
+            "8",
+            "16"
+          ],
+          [
+            "On site",
+            "2 months",
+            "3 months",
+            "4 months"
+          ]
+        ],
+        "included": [
+          "Borehole with its pump",
+          "Solar panels, no fuel needed",
+          "Raised storage tank",
+          "Tap stand",
+          "Fence and gate"
+        ],
+        "materials": [
+          "Concrete block and local stone",
+          "Steel stand that a regional workshop can make",
+          "Panels and pumps that agents in the region can service"
+        ],
+        "buyer": [
+          "A site where water has been found",
+          "A site with a road to it"
+        ],
+        "noun": "borehole supply",
+        "plan": "Medium borehole yard with tank and taps",
+        "plan_w": 1600,
+        "plan_h": 1107,
+        "noun_a": "a borehole supply"
+      },
+      "picture": "Concept render of people at the taps under two green tanks on a steel stand"
     },
     {
       "slug": "water-treatment",
       "family": "infrastructure",
       "name": "Water treatment",
       "covers": "Clarifiers, filters, package plants",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Water treatment works in three sizes | Unicon Africa",
+        "meta": "Water treatment for 100, 500 or 2 000 m³ a day. Slow sand filters with no power for villages, rapid filters for towns. Standard designs.",
+        "h1": "Water treatment",
+        "green": "From river to tap.",
+        "lead": "A treatment works matched to the river it draws from: slow sand filters with no power for a village, or rapid filters for a town.",
+        "alt": "Concept render of the gate of a water treatment works with a long sloping roof behind it",
+        "aerial_alt": "Concept render of the water treatment works from the air: operator building and filters inside a fence",
+        "wa": "Hi Unicon, I would like to know more about water treatment.",
+        "subject": "Water treatment enquiry (UA-PD-22)",
+        "who": "Municipalities, water boards, mines, farms and development agencies that draw from a river or a dam.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Water a day",
+            "100 m³",
+            "500 m³",
+            "2 000 m³"
+          ],
+          [
+            "People, at 25 l a day",
+            "3 000",
+            "15 200",
+            "60 600"
+          ],
+          [
+            "Filters",
+            "slow sand",
+            "rapid sand",
+            "rapid sand"
+          ],
+          [
+            "Power",
+            "none",
+            "15 kVA",
+            "40 kVA"
+          ],
+          [
+            "Yard",
+            "36,6 x 25,2 m",
+            "51,9 x 26,8 m",
+            "74,8 x 32,8 m"
+          ],
+          [
+            "Built in",
+            "6 months",
+            "8 months",
+            "10 months"
+          ]
+        ],
+        "included": [
+          "Roughing or settling tanks",
+          "Sand filters",
+          "Chlorine dosing",
+          "Store and operator’s room",
+          "Paths and rails for the operator",
+          "Fenced yard"
+        ],
+        "materials": [
+          "Concrete cast on site",
+          "Filter sand and gravel from local sources",
+          "Local brick or block for the operator’s building"
+        ],
+        "buyer": [
+          "A site with a road to it",
+          "Raw water to the works",
+          "Trained operators",
+          "Water tests of the river"
+        ],
+        "noun": "water treatment works",
+        "plan": "Medium treatment works",
+        "plan_w": 1600,
+        "plan_h": 841,
+        "noun_a": "a water treatment works"
+      },
+      "picture": "Concept render of the gate of a water treatment works with a long sloping roof behind it"
     },
     {
       "slug": "sanitation",
       "family": "infrastructure",
       "name": "Sanitation",
       "covers": "Ablutions, VIPs, septic systems",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Toilet blocks for schools and clinics | Unicon Africa",
+        "meta": "Toilet blocks for schools, clinics and markets in three sizes, with septic tank and soakaway, and a dry version for sites with no water.",
+        "h1": "Sanitation",
+        "green": "Clean, close, private.",
+        "lead": "Bright, well-aired toilet blocks for schools, clinics, markets and public places, with a dry version where there is no water.",
+        "alt": "Concept render of a brick toilet block with an open wash area, a seat and green water tanks",
+        "aerial_alt": "Concept render of the toilet block from the air, with a long steel roof and two water tanks",
+        "wa": "Hi Unicon, I would like to know more about sanitation.",
+        "subject": "Sanitation enquiry (UA-PD-23)",
+        "who": "Schools, clinics, markets, municipalities and NGOs.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Learners served, South Africa",
+            "134",
+            "620",
+            "930"
+          ],
+          [
+            "Toilets",
+            "5",
+            "11",
+            "15"
+          ],
+          [
+            "Urinals",
+            "2",
+            "6",
+            "7"
+          ],
+          [
+            "Accessible toilets",
+            "1",
+            "1",
+            "2"
+          ],
+          [
+            "Dry version, seats",
+            "8",
+            "16",
+            "24"
+          ]
+        ],
+        "included": [
+          "Separate blocks of toilets with wash basins outside",
+          "Accessible toilet",
+          "Septic tank and soakaway trenches",
+          "High openings for light and air",
+          "Dry version with no water needed",
+          "A smooth wall left for a local artist"
+        ],
+        "materials": [
+          "Face brick in South Africa",
+          "Local concrete block in the other countries",
+          "Pierced block walls for light and air"
+        ],
+        "buyer": [
+          "A site with a road to it",
+          "Water, except for the dry version"
+        ],
+        "noun": "toilet block",
+        "plan": "Medium toilet block",
+        "plan_w": 1600,
+        "plan_h": 432,
+        "noun_a": "a toilet block"
+      },
+      "picture": "Concept render of a brick toilet block with an open wash area, a seat and green water tanks"
     },
     {
       "slug": "wastewater-and-effluent",
       "family": "infrastructure",
       "name": "Wastewater & effluent",
       "covers": "Treatment works, aeration, ponds",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Wastewater ponds for 500 to 5 000 | Unicon Africa",
+        "meta": "Pond systems that treat sewage for 500, 2 000 or 5 000 people with sunlight and time, and no machines. Standard designs for rural towns.",
+        "h1": "Wastewater & effluent",
+        "green": "Let the sun do it.",
+        "lead": "Sewage treated in a chain of lined ponds, by sunlight and time, with the water led to a field at the end.",
+        "alt": "Concept render of a long treatment pond with a gravel bank and ladders out of the water",
+        "aerial_alt": "Concept render of three treatment ponds from the air, beside the field that takes the water",
+        "wa": "Hi Unicon, I would like to know more about wastewater & effluent.",
+        "subject": "Wastewater & effluent enquiry (UA-PD-24)",
+        "who": "Municipalities, water boards, mines, farms and development agencies, schools and lodges with land to spare.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "People",
+            "500",
+            "2 000",
+            "5 000"
+          ],
+          [
+            "Sewage a day",
+            "50 m³",
+            "200 m³",
+            "500 m³"
+          ],
+          [
+            "Days in the ponds",
+            "65",
+            "44",
+            "44"
+          ],
+          [
+            "Site",
+            "1,16 ha",
+            "2,33 ha",
+            "4,30 ha"
+          ],
+          [
+            "Field",
+            "1,25 ha",
+            "5 ha",
+            "12,5 ha"
+          ],
+          [
+            "Built in",
+            "3 months",
+            "4 months",
+            "6 months"
+          ]
+        ],
+        "included": [
+          "Screen and inlet works",
+          "Lined ponds in series",
+          "Outlets and pipework",
+          "Way out of the water at every pond",
+          "Fence and gate"
+        ],
+        "materials": [
+          "Banks built from the soil on site",
+          "Local stone at the water line",
+          "Plastic liner"
+        ],
+        "buyer": [
+          "Level land away from homes",
+          "A sewer to the site",
+          "Someone to look after the banks"
+        ],
+        "noun": "pond system",
+        "plan": "Ponds and field inside the fence",
+        "plan_w": 1600,
+        "plan_h": 1000,
+        "noun_a": "a pond system"
+      },
+      "picture": "Concept render of a long treatment pond with a gravel bank and ladders out of the water"
     },
     {
       "slug": "canals-and-drainage",
       "family": "infrastructure",
       "name": "Canals & drainage",
       "covers": "Lined canals and farmland drainage",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Lined canals and farm drainage | Unicon Africa",
+        "meta": "Concrete-lined canals for 83, 109 or 251 litres a second that local teams can cast by hand. Standard designs for irrigation schemes.",
+        "h1": "Canals & drainage",
+        "green": "Less lost on the way.",
+        "lead": "A concrete-lined canal, cast by hand in short panels, that carries water to 27, 35 or 81 hectares and loses little of it on the way.",
+        "alt": "Concept render of a lined canal running past a crossing where people sit under a tree",
+        "aerial_alt": "Concept render of the lined canal from the air, with a crossing and a field of maize beside it",
+        "wa": "Hi Unicon, I would like to know more about canals & drainage.",
+        "subject": "Canals & drainage enquiry (UA-PD-25)",
+        "who": "Irrigation boards, farmer groups, agriculture departments and development agencies.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Flow",
+            "83 l/s",
+            "109 l/s",
+            "251 l/s"
+          ],
+          [
+            "Fields watered",
+            "27 ha",
+            "35 ha",
+            "81 ha"
+          ],
+          [
+            "Water depth",
+            "300 mm",
+            "300 mm",
+            "450 mm"
+          ],
+          [
+            "Lining",
+            "60 mm",
+            "60 mm",
+            "75 mm"
+          ],
+          [
+            "Built in",
+            "3 months",
+            "4 months",
+            "5 months"
+          ]
+        ],
+        "included": [
+          "Lined canal with shaped banks",
+          "Fixed weirs that hold the water level",
+          "Outlets to the fields",
+          "Crossings with a stone bench in the shade",
+          "Drains beside the fields"
+        ],
+        "materials": [
+          "Concrete mixed on site",
+          "Banks built from the soil on site",
+          "Stone from the fields"
+        ],
+        "buyer": [
+          "The land and the right to cross it",
+          "A river, dam or pump that gives the water"
+        ],
+        "noun": "lined canal",
+        "plan": "Medium canal, cut across",
+        "plan_w": 1600,
+        "plan_h": 305,
+        "noun_a": "a lined canal"
+      },
+      "picture": "Concept render of a lined canal running past a crossing where people sit under a tree"
     },
     {
       "slug": "irrigation",
       "family": "infrastructure",
       "name": "Irrigation",
       "covers": "Pivots, canals, pump stations",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Irrigation schemes of 2 to 30 ha | Unicon Africa",
+        "meta": "Irrigation for 2, 10 or 30 hectares: solar drip for household plots and farmer groups, or a centre pivot. Standard designs from pump to row.",
+        "h1": "Irrigation",
+        "green": "Two harvests, not one.",
+        "lead": "A complete scheme from the pump to the row: drip for household plots and farmer groups, or a centre pivot for a larger field.",
+        "alt": "Concept render of the pump house of an irrigation scheme with solar panels on its roof",
+        "aerial_alt": "Concept render of the irrigation scheme from the air: pump house, lined pond and fields",
+        "wa": "Hi Unicon, I would like to know more about irrigation.",
+        "subject": "Irrigation enquiry (UA-PD-26)",
+        "who": "Farmer groups, cooperatives, agriculture departments and commercial farms.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Field",
+            "2 ha",
+            "10 ha",
+            "30 ha"
+          ],
+          [
+            "Homes that share it",
+            "20",
+            "40",
+            "75"
+          ],
+          [
+            "Water given by",
+            "drip",
+            "drip",
+            "centre pivot"
+          ],
+          [
+            "Water a day, peak",
+            "133 m³",
+            "667 m³",
+            "2 118 m³"
+          ],
+          [
+            "Power",
+            "solar",
+            "solar",
+            "grid"
+          ]
+        ],
+        "included": [
+          "Pump house and filters",
+          "Tank or lined pond",
+          "Buried mains and valves",
+          "Drip lines or a centre pivot",
+          "Solar panels in the small and medium sizes",
+          "Fence around the field"
+        ],
+        "materials": [
+          "Local block for the pump house",
+          "Banks built from the soil on site",
+          "Drip and pivot from regional suppliers"
+        ],
+        "buyer": [
+          "The land and the soil tests",
+          "A river, canal or borehole that gives the water",
+          "Seed, fertiliser and tools"
+        ],
+        "noun": "irrigation scheme",
+        "plan": "Large: 30 ha under one centre pivot",
+        "plan_w": 1600,
+        "plan_h": 1580,
+        "noun_a": "an irrigation scheme"
+      },
+      "picture": "Concept render of the pump house of an irrigation scheme with solar panels on its roof"
     },
     {
       "slug": "dams-and-liners",
       "family": "infrastructure",
       "name": "Dams & liners",
       "covers": "Earth dams, outlet towers, lined ponds",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Lined ponds of 2 000 to 40 000 m³ | Unicon Africa",
+        "meta": "Lined storage ponds of about 2 000, 10 000 or 40 000 m³ for farms and irrigation schemes, with banks built from the soil on site.",
+        "h1": "Dams & liners",
+        "green": "Keep the wet season.",
+        "lead": "A lined pond that fills when water is plentiful and holds it for the dry months, in 2 000, 10 000 or 40 000 cubic metres.",
+        "alt": "Concept render of a lined pond with ladders out of the water and a gravel bank",
+        "aerial_alt": "Concept render of the lined pond from the air inside its fence",
+        "wa": "Hi Unicon, I would like to know more about dams & liners.",
+        "subject": "Dams & liners enquiry (UA-PD-27)",
+        "who": "Farms, irrigation schemes, mines and livestock projects.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Water stored",
+            "1 985 m³",
+            "9 931 m³",
+            "39 949 m³"
+          ],
+          [
+            "Site",
+            "77 x 50 m",
+            "112,5 x 82 m",
+            "170 x 121 m"
+          ],
+          [
+            "Water depth",
+            "2,45 m",
+            "3,90 m",
+            "4,80 m"
+          ],
+          [
+            "Highest bank",
+            "1,02 m",
+            "2,88 m",
+            "3,07 m"
+          ]
+        ],
+        "included": [
+          "Banks built from the soil on site",
+          "Plastic liner",
+          "Inlet, outlet and overflow",
+          "Ladders out of the water",
+          "Fence and gate"
+        ],
+        "materials": [
+          "Soil from the site, cut and fill in balance",
+          "Grass from the area on the banks",
+          "Liner welded on site"
+        ],
+        "buyer": [
+          "Land with soil that can be compacted",
+          "A river, borehole or furrow to fill it"
+        ],
+        "noun": "lined pond",
+        "plan": "Lined pond inside its fence",
+        "plan_w": 1600,
+        "plan_h": 1078,
+        "noun_a": "a lined pond"
+      },
+      "picture": "Concept render of a lined pond with ladders out of the water and a gravel bank"
     },
     {
       "slug": "roads",
       "family": "infrastructure",
       "name": "Roads",
       "covers": "Gravel, concrete and surfaced access roads",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Rural access roads, three surfaces | Unicon Africa",
+        "meta": "Access roads in gravel, double seal or paving blocks for clinics, villages and market streets. Standard designs with drains and culverts.",
+        "h1": "Roads",
+        "green": "The last kilometres.",
+        "lead": "Access roads for the last kilometres: gravel to a clinic, a sealed village road, or block paving that local hands can lay for a market street.",
+        "alt": "Concept render of a surfaced village road with a stone-lined drain and a warning sign",
+        "aerial_alt": "Concept render of the road from the air, with stone-lined drains and a bus stop",
+        "wa": "Hi Unicon, I would like to know more about roads.",
+        "subject": "Roads enquiry (UA-PD-28)",
+        "who": "Municipalities, roads agencies, mines, farms and developers.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "For",
+            "clinic, school or farm",
+            "village",
+            "market or bus route"
+          ],
+          [
+            "Surface",
+            "gravel",
+            "double seal",
+            "paving blocks"
+          ],
+          [
+            "Road width",
+            "5,5 m",
+            "6 m",
+            "6 m"
+          ],
+          [
+            "Edges",
+            "0,5 m gravel",
+            "1 m gravel",
+            "1,5 m sidewalk"
+          ],
+          [
+            "Built in",
+            "2,5 months",
+            "3,5 months",
+            "5 months"
+          ]
+        ],
+        "included": [
+          "Road layers from gravel to surface",
+          "Side drains or a paved channel",
+          "Culverts where water crosses",
+          "Junctions, bus stops and crossings",
+          "A seat wall of local stone at the bus stop"
+        ],
+        "materials": [
+          "Gravel from local borrow pits",
+          "Paving blocks that can be made near the road",
+          "Concrete pipes from regional factories"
+        ],
+        "buyer": [
+          "The road reserve",
+          "Tests of the ground and the gravel"
+        ],
+        "noun": "access road",
+        "plan": "A sample stretch of road in plan",
+        "plan_w": 1600,
+        "plan_h": 403,
+        "noun_a": "an access road"
+      },
+      "picture": "Concept render of a surfaced village road with a stone-lined drain and a warning sign"
     },
     {
       "slug": "bridges",
       "family": "infrastructure",
       "name": "Bridges",
       "covers": "Low-level crossings and road bridges",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Rural road bridges in three sizes | Unicon Africa",
+        "meta": "A low-level crossing, a 15 m span or a two-lane bridge of three spans, each with a walkway. Standard designs for rural roads.",
+        "h1": "Bridges",
+        "green": "Across, all year.",
+        "lead": "A low-level crossing, a single 15 m span, or a two-lane bridge of three spans, each with a walkway beside the traffic.",
+        "alt": "Concept render of a concrete road bridge over a river with stone on both banks",
+        "aerial_alt": "Concept render of the road bridge from the air, with its ramps and the river below",
+        "wa": "Hi Unicon, I would like to know more about bridges.",
+        "subject": "Bridges enquiry (UA-PD-29)",
+        "who": "Roads agencies, municipalities, mines and farms.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Kind",
+            "low-level crossing",
+            "one 15 m span",
+            "three spans"
+          ],
+          [
+            "Lanes",
+            "1",
+            "1",
+            "2"
+          ],
+          [
+            "Road width",
+            "4,2 m",
+            "4,2 m",
+            "7,5 m"
+          ],
+          [
+            "Walkway",
+            "1,5 m",
+            "1,5 m",
+            "1,5 m"
+          ],
+          [
+            "Length with ramps",
+            "47 m",
+            "94 m",
+            "143 m"
+          ],
+          [
+            "Built in",
+            "4 months",
+            "7 months",
+            "12 months"
+          ]
+        ],
+        "included": [
+          "Deck, beams and supports",
+          "Walkway beside the traffic",
+          "Railings",
+          "Ramps and approach banks",
+          "Stone protection at the river"
+        ],
+        "materials": [
+          "Concrete, cast on site or beside it",
+          "Stone from the river area",
+          "Reinforcing steel from regional stockists"
+        ],
+        "buyer": [
+          "The river crossing and its road reserve",
+          "A flood study and trial holes"
+        ],
+        "noun": "road bridge",
+        "plan": "Bridge, ramps and walkway",
+        "plan_w": 1600,
+        "plan_h": 650,
+        "noun_a": "a road bridge"
+      },
+      "picture": "Concept render of a concrete road bridge over a river with stone on both banks"
     },
     {
       "slug": "pedestrian-bridges",
       "family": "infrastructure",
       "name": "Pedestrian bridges",
       "covers": "Footbridges over rivers and rail",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Footbridges of 15 to 48 m | Unicon Africa",
+        "meta": "Steel footbridges with one 15 m, one 24 m or two 24 m spans, for people on foot, wheelchairs and bicycles. Built from one kit of parts.",
+        "h1": "Pedestrian bridges",
+        "green": "The short way to school.",
+        "lead": "A steel footbridge made from one kit of parts, small enough to carry in and bolt together, for people on foot, wheelchairs and bicycles.",
+        "alt": "Concept render of a steel footbridge over a river with people on the banks",
+        "aerial_alt": "Concept render of the footbridge from the air, with long ramps on both sides",
+        "wa": "Hi Unicon, I would like to know more about pedestrian bridges.",
+        "subject": "Pedestrian bridges enquiry (UA-PD-30)",
+        "who": "Municipalities, roads agencies, schools and NGOs.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Spans",
+            "one of 15 m",
+            "one of 24 m",
+            "two of 24 m"
+          ],
+          [
+            "Clear width",
+            "2 m",
+            "2 m",
+            "2 m"
+          ],
+          [
+            "Length with ramps",
+            "52 m",
+            "61 m",
+            "86 m"
+          ],
+          [
+            "Steel",
+            "3,3 t",
+            "6,1 t",
+            "12,2 t"
+          ],
+          [
+            "Deck planks",
+            "44",
+            "68",
+            "136"
+          ]
+        ],
+        "included": [
+          "Steel trusses, bolted on site",
+          "Precast deck planks",
+          "Railings on both sides",
+          "Gentle ramps with landings",
+          "Supports and stone protection"
+        ],
+        "materials": [
+          "Steel that a regional workshop can make",
+          "Deck planks cast near the site",
+          "Local stone at the river"
+        ],
+        "buyer": [
+          "The crossing point and paths to it",
+          "A flood study and trial holes"
+        ],
+        "noun": "footbridge",
+        "plan": "Footbridge and its ramps",
+        "plan_w": 1600,
+        "plan_h": 575,
+        "noun_a": "a footbridge"
+      },
+      "picture": "Concept render of a steel footbridge over a river with people on the banks"
     },
     {
       "slug": "stormwater",
       "family": "infrastructure",
       "name": "Stormwater",
       "covers": "Culverts, drains, erosion protection",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Culverts for rural roads | Unicon Africa",
+        "meta": "Culverts for rural roads: one pipe, one box or two boxes, with stone protection. Standard designs for flows of 1,1 to 22,7 m³ a second.",
+        "h1": "Stormwater",
+        "green": "Water under, road over.",
+        "lead": "Culverts that carry a stream under a road: one pipe, one box or two boxes, with stone where the water runs in and out.",
+        "alt": "Concept render of a concrete culvert under a road with stone-lined banks and railings",
+        "aerial_alt": "Concept render of the culvert from the air: a stream passing under a road",
+        "wa": "Hi Unicon, I would like to know more about stormwater.",
+        "subject": "Stormwater enquiry (UA-PD-31)",
+        "who": "Roads agencies, municipalities, mines and farms.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Opening",
+            "900 mm pipe",
+            "1,5 x 1,5 m box",
+            "two boxes, 2,4 x 1,8 m"
+          ],
+          [
+            "Flow",
+            "1,1 m³/s",
+            "5,4 m³/s",
+            "22,7 m³/s"
+          ],
+          [
+            "Steep wet land served",
+            "10 ha",
+            "49 ha",
+            "205 ha"
+          ],
+          [
+            "Length",
+            "9,9 m",
+            "9,6 m",
+            "9,6 m"
+          ],
+          [
+            "Stone mats",
+            "24 m²",
+            "60 m²",
+            "120 m²"
+          ]
+        ],
+        "included": [
+          "Pipe or concrete boxes",
+          "Walls at both ends",
+          "Stone mats against washing away",
+          "Safe grids where people walk",
+          "Road rebuilt over the top"
+        ],
+        "materials": [
+          "Precast units in South Africa",
+          "Concrete cast on site in the other countries",
+          "Stone from the area"
+        ],
+        "buyer": [
+          "The road reserve",
+          "A flood study of the stream"
+        ],
+        "noun": "culvert",
+        "plan": "Medium culvert, cut along the water",
+        "plan_w": 1600,
+        "plan_h": 441,
+        "noun_a": "a culvert"
+      },
+      "picture": "Concept render of a concrete culvert under a road with stone-lined banks and railings"
     },
     {
       "slug": "hardstands-and-yards",
       "family": "infrastructure",
       "name": "Hardstands & yards",
       "covers": "Concrete slabs, yards and laydown areas",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Paved yards for trucks and buses | Unicon Africa",
+        "meta": "Paved yards for collection and markets, buses and trucks, or a depot with containers. Standard designs with drains, shade and toilets.",
+        "h1": "Hardstands & yards",
+        "green": "Off the mud.",
+        "lead": "Paved yards for the places where goods and people change vehicles: a collection yard, a bus yard or a depot with container stacks.",
+        "alt": "Concept render of a long shade roof over a seat and a patterned wall, with a pick-up in the yard",
+        "aerial_alt": "Concept render of the paved yard from the air, with its shade roof, parked vehicles and fence",
+        "wa": "Hi Unicon, I would like to know more about hardstands & yards.",
+        "subject": "Hardstands & yards enquiry (UA-PD-32)",
+        "who": "Municipalities, cooperatives, transport operators, mines and contractors.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "For",
+            "collection and market",
+            "buses and trucks",
+            "depot and containers"
+          ],
+          [
+            "Paving",
+            "789 m² blocks",
+            "1 823 m² blocks",
+            "4 237 m² concrete"
+          ],
+          [
+            "Room for",
+            "1 truck, 2 pick-ups",
+            "2 bus stands, 4 waiting bays",
+            "4 long trucks, 24 containers"
+          ],
+          [
+            "Site",
+            "52 x 28,6 m",
+            "61,6 x 51 m",
+            "74 x 74,3 m"
+          ]
+        ],
+        "included": [
+          "Paving on built-up layers",
+          "Drains and a stormwater pond",
+          "Shade roof and seats, or a gate office",
+          "Toilets and hand-wash",
+          "Kerbs, lights and signs"
+        ],
+        "materials": [
+          "Paving blocks that can be made near the site",
+          "Patterned block walls for shade and air",
+          "Gravel from local pits"
+        ],
+        "buyer": [
+          "A level site on a road",
+          "Water and power brought to the boundary"
+        ],
+        "noun": "paved yard",
+        "plan": "Yard with its bays and drains",
+        "plan_w": 1600,
+        "plan_h": 1535,
+        "noun_a": "a paved yard"
+      },
+      "picture": "Concept render of a long shade roof over a seat and a patterned wall, with a pick-up in the yard"
     },
     {
       "slug": "solar-and-mini-grids",
       "family": "infrastructure",
       "name": "Solar & mini-grids",
       "covers": "PV, battery storage, mini-grids",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Solar plants and village mini-grids | Unicon Africa",
+        "meta": "Solar plants of 9,9, 49,5 or 198 kWp with batteries for a clinic, a village of 200 homes or a growth centre of 500. Standard designs.",
+        "h1": "Solar & mini-grids",
+        "green": "Power where the grid ends.",
+        "lead": "Solar panels, batteries and a small plant room that power one clinic, a village of 200 homes or a growth centre of 500.",
+        "alt": "Concept render of rows of solar panels and a brick plant building behind a fence",
+        "aerial_alt": "Concept render of the solar plant from the air: panels, plant building and fence",
+        "wa": "Hi Unicon, I would like to know more about solar & mini-grids.",
+        "subject": "Solar & mini-grids enquiry (UA-PD-33)",
+        "who": "Energy departments, NGOs, mines, lodges and rural developers.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "For",
+            "one clinic or school",
+            "about 200 homes",
+            "about 500 homes"
+          ],
+          [
+            "Solar panels",
+            "9,9 kWp",
+            "49,5 kWp",
+            "198 kWp"
+          ],
+          [
+            "Battery",
+            "32 kWh",
+            "145 kWh",
+            "614 kWh"
+          ],
+          [
+            "Energy a day, worst month",
+            "31 kWh",
+            "156 kWh",
+            "624 kWh"
+          ],
+          [
+            "Connections",
+            "one site",
+            "204",
+            "520"
+          ],
+          [
+            "Yard",
+            "20 x 20 m",
+            "50 x 40 m",
+            "100 x 60 m"
+          ]
+        ],
+        "included": [
+          "Solar panels on steel frames",
+          "Battery and control rooms",
+          "Shaded, aired plant building",
+          "Poles and wires to the homes",
+          "Fence and gate"
+        ],
+        "materials": [
+          "Local brick or block plant building",
+          "Frames that a regional workshop can make",
+          "Panels and batteries from regional agents"
+        ],
+        "buyer": [
+          "A site with a road to it",
+          "The right to run poles to the homes",
+          "An operator for the plant"
+        ],
+        "noun": "solar plant",
+        "plan": "Solar yard and plant building",
+        "plan_w": 1600,
+        "plan_h": 1580,
+        "noun_a": "a solar plant"
+      },
+      "picture": "Concept render of rows of solar panels and a brick plant building behind a fence"
     },
     {
       "slug": "fencing-and-security",
       "family": "infrastructure",
       "name": "Fencing & security",
       "covers": "Perimeter fences, gates, guardhouses",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Fences, gates and guard houses | Unicon Africa",
+        "meta": "Fences, gates and guard houses for yards of 20 x 20 m, 100 x 50 m or 200 x 100 m. Standard designs in concrete palisade, mesh or steel.",
+        "h1": "Fencing & security",
+        "green": "Know where it ends.",
+        "lead": "Fences, gates and a guard house for a pump yard, a school or a depot, with the fence chosen for the site and the country.",
+        "alt": "Concept render of people at the open gate of a fenced yard under a light mast",
+        "aerial_alt": "Concept render of a fenced yard from the air, with its gate and entrance",
+        "wa": "Hi Unicon, I would like to know more about fencing & security.",
+        "subject": "Fencing & security enquiry (UA-PD-34)",
+        "who": "Municipalities, schools, clinics, mines, utilities and farms.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Yard",
+            "20 x 20 m",
+            "100 x 50 m",
+            "200 x 100 m"
+          ],
+          [
+            "Fence, South Africa",
+            "concrete palisade",
+            "close steel mesh",
+            "steel palisade"
+          ],
+          [
+            "Fence, other countries",
+            "diamond mesh",
+            "close steel mesh",
+            "diamond mesh"
+          ],
+          [
+            "Fence height",
+            "1,8 m",
+            "2,4 m",
+            "2,4 m"
+          ],
+          [
+            "Guard house",
+            "none",
+            "at the gate",
+            "at the gate"
+          ]
+        ],
+        "included": [
+          "Fence on concrete footings",
+          "Vehicle gate and foot gate",
+          "Guard house from the medium size",
+          "Seat and shade tree at the entrance",
+          "Lights at the gate"
+        ],
+        "materials": [
+          "Concrete posts that can be cast near the site",
+          "Local block guard house",
+          "Steel gates from regional workshops"
+        ],
+        "buyer": [
+          "A surveyed boundary",
+          "Power to the gate"
+        ],
+        "noun": "fenced yard",
+        "plan": "Medium yard, 100 x 50 m, with its entrance",
+        "plan_w": 1600,
+        "plan_h": 1181,
+        "noun_a": "a fenced yard"
+      },
+      "picture": "Concept render of people at the open gate of a fenced yard under a light mast"
     },
     {
       "slug": "dairy",
