@@ -1384,7 +1384,7 @@
             "Filling places",
             "4 cars",
             "8 cars",
-            "8 cars and trucks"
+            "8 cars and 1 long or 2 rigid trucks"
           ],
           [
             "Shop building",
@@ -1435,8 +1435,8 @@
           "A site on a busy road",
           "Water and power brought to the boundary",
           "Fuel brand, shop fitting and refrigeration",
-          "Stormwater drain at the boundary, 1,3 to 1,5 m deep",
-          "Staff room, staff toilet, forecourt control system and glass shutters"
+          "Stormwater drain at the boundary, 0,5 m deep",
+          "Staff room and forecourt control system"
         ],
         "noun": "fuel station",
         "plan": "Medium station: four dispensers and a shop with takeaway",
@@ -2114,7 +2114,7 @@
       "page": {
         "short": true,
         "title": "Toilet blocks for schools and clinics | Unicon Africa",
-        "meta": "Toilet blocks for schools, clinics and markets in three sizes, with septic tank and soakaway, and a dry version for sites with no water.",
+        "meta": "Toilet blocks for schools, clinics and markets in three sizes, on a septic tank or a sewer, and a dry version for sites with no water.",
         "h1": "Sanitation",
         "green": "Clean, close, private.",
         "lead": "Bright, well-aired toilet blocks for schools, clinics, markets and public places, with a dry version where there is no water.",
@@ -2136,13 +2136,13 @@
             "930"
           ],
           [
-            "Toilets",
+            "Toilets, South Africa",
             "5",
             "11",
             "15"
           ],
           [
-            "Urinals",
+            "Urinals, South Africa",
             "2",
             "6",
             "7"
@@ -2161,21 +2161,23 @@
           ]
         ],
         "included": [
-          "Separate blocks of toilets with wash basins outside",
+          "One building with separate entrances",
+          "Hand-wash troughs outside the toilets",
           "Accessible toilet",
-          "Septic tank and soakaway trenches",
-          "High openings for light and air",
+          "Septic tank and soakaway, small and medium",
+          "Meshed vents for light and air",
           "Dry version with no water needed",
           "A smooth wall left for a local artist"
         ],
         "materials": [
-          "Face brick in South Africa",
-          "Local concrete block in the other countries",
-          "Pierced block walls for light and air"
+          "Face brick piers and screens in South Africa",
+          "Plaster and paint on the other brick walls",
+          "Local concrete block in the other countries"
         ],
         "buyer": [
           "A site with a road to it",
-          "Water, except for the dry version"
+          "Water, except for the dry version",
+          "A sewer or treatment works for the large size"
         ],
         "noun": "toilet block",
         "plan": "Medium toilet block",
@@ -2812,12 +2814,12 @@
           "Pipe or concrete boxes",
           "Walls at both ends",
           "Stone mats against washing away",
-          "Safe grids where people walk",
+          "Railings for people, guard rail for vehicles",
           "Road rebuilt over the top"
         ],
         "materials": [
           "Precast units in South Africa",
-          "Concrete cast on site in the other countries",
+          "Boxes cast on site in the other countries",
           "Stone from the area"
         ],
         "buyer": [
