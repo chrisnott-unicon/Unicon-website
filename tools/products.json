@@ -178,11 +178,11 @@
       "picture": "Concept render of the hospital entrance with a pierced block screen, a water tank and visitors on the path",
       "page": {
         "short": true,
-        "title": "District hospitals in three sizes | Unicon Africa",
-        "meta": "District hospitals with 12, 24 or 48 ward beds, in pavilions along one covered street. Standard designs built with local materials across southern Africa.",
+        "title": "Small hospitals in three sizes | Unicon Africa",
+        "meta": "Small hospitals with 12, 24 or 48 ward beds, in pavilions along one covered street. Standard designs built with local materials across southern Africa.",
         "h1": "Hospitals",
         "green": "Ward by ward.",
-        "lead": "A district hospital in pavilions along one covered street, with 12, 24 or 48 ward beds and garden courts between the wards.",
+        "lead": "A small hospital in pavilions along one covered street, with 12, 24 or 48 ward beds and garden courts between the wards.",
         "alt": "Concept render of the hospital entrance with a pierced block screen, a water tank and visitors on the path",
         "aerial_alt": "Concept render of the hospital from the air: seven roofed blocks joined by a covered street",
         "wa": "Hi Unicon, I would like to know more about hospitals.",
@@ -234,9 +234,9 @@
         "included": [
           "Outpatient, emergency and treatment rooms",
           "Ward pavilions with a nurse station in each",
-          "Delivery rooms and a mother and child clinic",
-          "Laboratory, dispensary and sterile store",
-          "Kitchen, laundry and service yard",
+          "Delivery rooms, and a mother and child clinic from the medium size",
+          "Laboratory and dispensary, and a sterile store in the large size",
+          "Kitchen and laundry, and a service yard from the medium size",
           "Isolation rooms with their own toilet and shower"
         ],
         "materials": [
@@ -248,7 +248,8 @@
         "buyer": [
           "A cleared site with a road to it",
           "Water and power brought to the boundary",
-          "Fence and gates",
+          "Site fence and site gates",
+          "Standby power, fire water with hose reels, and mortuary refrigeration",
           "Medical equipment, beds and loose furniture",
           "Specialist fit-out of an operating theatre"
         ],
@@ -689,11 +690,11 @@
       "picture": "Concept render of a community hall with a long veranda, high windows and people arriving",
       "page": {
         "short": true,
-        "title": "Community halls for 150 to 500 | Unicon Africa",
-        "meta": "Community halls for 150, 250 or 500 people, with kitchen, offices, toilets and a long veranda. Standard designs built with local materials.",
+        "title": "Community halls for 150 to 440 | Unicon Africa",
+        "meta": "Community halls for 150, 220 or 440 people, with kitchen, offices, toilets and a long veranda. Standard designs built with local materials.",
         "h1": "Community halls",
         "green": "Everyone under one roof.",
-        "lead": "A bright hall for 150, 250 or 500 people, with a kitchen, offices and a long veranda, ready for meetings, pension days, sport and weddings.",
+        "lead": "A bright hall for 150, 220 or 440 people, with a kitchen, offices and a long veranda, ready for meetings, pension days, sport and weddings.",
         "alt": "Concept render of a community hall with a long veranda, high windows and people arriving",
         "aerial_alt": "Concept render of the community hall from the air, with its veranda, ramps and water tank",
         "wa": "Hi Unicon, I would like to know more about community halls.",
@@ -708,8 +709,8 @@
           [
             "People",
             "150",
-            "250",
-            "500"
+            "220",
+            "440"
           ],
           [
             "Hall",
@@ -762,7 +763,7 @@
           "Chairs, tables and sound equipment"
         ],
         "noun": "community hall",
-        "plan": "Medium hall for 250 people",
+        "plan": "Medium hall for 220 people",
         "plan_w": 1600,
         "plan_h": 862,
         "noun_a": "a community hall"
@@ -1090,7 +1091,7 @@
       "name": "Sport facilities",
       "covers": "Fields, courts and change rooms",
       "state": "coming-soon",
-      "picture": "Concept render of players on a grass field with the change rooms and a full stand behind them",
+      "picture": "Concept render of players on a grass field with the change rooms and people in the stand behind them",
       "page": {
         "short": true,
         "title": "Sport facilities in three sizes | Unicon Africa",
@@ -1098,7 +1099,7 @@
         "h1": "Sport facilities",
         "green": "Somewhere to play.",
         "lead": "A village court and field, a community ground with seats for 250, or a district complex with a 400 m track and seats for 500.",
-        "alt": "Concept render of players on a grass field with the change rooms and a full stand behind them",
+        "alt": "Concept render of players on a grass field with the change rooms and people in the stand behind them",
         "aerial_alt": "Concept render of the sports ground from the air: a grass field, blue courts, seats and parking",
         "wa": "Hi Unicon, I would like to know more about sport facilities.",
         "subject": "Sport facilities enquiry (UA-PD-11)",
@@ -1119,7 +1120,7 @@
             "Main field",
             "junior field",
             "football and rugby",
-            "football, inside the track"
+            "football inside the track, second field for football and rugby"
           ],
           [
             "Running track",
@@ -1147,12 +1148,12 @@
           ]
         ],
         "included": [
-          "Fenced courts for netball and basketball",
+          "Fenced basketball courts, with netball from the medium size",
           "Grass field with goals",
           "Public and accessible toilets",
           "Change rooms from the medium size",
           "Terrace seats from the medium size",
-          "Water tanks and a gate house"
+          "Borehole and water tank, and a gate house from the medium size"
         ],
         "materials": [
           "Local brick walls, plastered and painted, in South Africa",
@@ -1162,7 +1163,7 @@
         ],
         "buyer": [
           "A level site with a road to it",
-          "Water and power brought to the boundary",
+          "Power brought to the boundary",
           "Balls, nets and sport equipment"
         ],
         "noun": "sports ground",
@@ -1448,7 +1449,7 @@
         "title": "Rural lodges with 8 to 32 rooms | Unicon Africa",
         "meta": "Lodges with 8, 16 or 32 twin rooms, gum pole verandahs, dining and, in the large size, a conference room. Standard designs built with local materials.",
         "h1": "Hospitality",
-        "green": "A lodge with a long view.",
+        "green": "A place to stay, far from town.",
         "lead": "A lodge of single-storey blocks with gum pole verandahs, a high lounge and dining room, and 8, 16 or 32 twin rooms.",
         "alt": "Concept render of a lodge with a stone chimney, a high lounge roof and a timber porch",
         "aerial_alt": "Concept render of the lodge from the air: rooms and main building set among trees",
@@ -1500,10 +1501,10 @@
         ],
         "included": [
           "Twin rooms with their own bathrooms",
-          "Lounge, bar and dining room with a terrace",
+          "Lounge and dining room with a terrace, and a bar from the medium size",
           "Kitchen, cold room and laundry",
           "Staff rooms",
-          "Craft shop for local makers",
+          "Craft shop for local makers from the medium size",
           "Conference room in the large size"
         ],
         "materials": [
@@ -5097,7 +5098,7 @@
             [
               "For every day",
               [
-                "A hall for 150, 250 or 500 people",
+                "A hall for 150, 220 or 440 people",
                 "A kitchen and a chair store",
                 "A verandah along one side",
                 "Steps at the doors, and ramps to the entrance and the verandah"
@@ -5139,8 +5140,8 @@
             [
               "Everyday use",
               "150 people",
-              "250 people",
-              "500 people"
+              "220 people",
+              "440 people"
             ],
             [
               "Hall",
@@ -5697,7 +5698,7 @@
       "covers": "Treatment units with 20, 50 or 100 beds",
       "state": "coming-soon",
       "icon": "hospitals",
-      "picture": "Concept render of the lane between two ward blocks of a cholera treatment unit",
+      "picture": "Concept render of the lane between the admission block and a ward block of a cholera treatment unit",
       "page": {
         "noun": "cholera treatment unit",
         "title": "Cholera treatment units, 20 to 100 beds | Unicon Africa",
@@ -5706,7 +5707,7 @@
         "h1": "Cholera treatment units",
         "green": "A building before the outbreak.",
         "lead": "In places where cholera returns, the treatment unit can be a building instead of a tent. Three sizes, with 20, 50 or 100 beds, inside one fenced site.",
-        "alt": "Concept render of the lane between two ward blocks of a cholera treatment unit",
+        "alt": "Concept render of the lane between the admission block and a ward block of a cholera treatment unit",
         "wa": "Hi Unicon, I would like to know more about cholera treatment units.",
         "subject": "Cholera treatment unit enquiry",
         "facts": [
@@ -5789,7 +5790,7 @@
         },
         "sizes": {
           "h2": "Three sizes",
-          "intro": "In the medium and large units patients move one way: in through admission, to a ward, to recovery and out.",
+          "intro": "In the medium and large units patients move one way: in through admission, to a ward, to recovery and out. The bed numbers hold with 600 mm between beds.",
           "cols": [
             "Small",
             "Medium",
@@ -5804,12 +5805,12 @@
             ],
             [
               "Observation places",
-              "6",
-              "15",
-              "30"
+              "4 beds and 2 seats",
+              "7 beds and 8 seats",
+              "14 beds and 16 seats"
             ],
             [
-              "Recovery places",
+              "Recovery seats",
               "6",
               "15",
               "30"
@@ -6181,7 +6182,7 @@
             },
             {
               "name": "The store",
-              "size": "12 or 16 m clear width",
+              "size": "About 11,5 or 15,4 m clear",
               "text": "A hall with no columns inside, high vents with bird and insect mesh, and a floor for stacks 2,5 m high."
             },
             {
@@ -6241,10 +6242,10 @@
               "960 m²"
             ],
             [
-              "Clear width",
-              "12 m",
-              "16 m",
-              "16 m"
+              "Clear width between columns",
+              "11,46 m",
+              "15,35 m",
+              "15,35 m"
             ],
             [
               "Eaves height",
@@ -6346,7 +6347,7 @@
       "covers": "Operations rooms, response vehicles and stores",
       "state": "coming-soon",
       "icon": "courts-and-offices",
-      "picture": "Concept render of the vehicle bays of a disaster management centre with two vehicles and a team",
+      "picture": "Concept render of the vehicle bays of a disaster management centre with three vehicles and a team",
       "page": {
         "noun": "disaster management centre",
         "title": "Disaster management centres | Unicon Africa",
@@ -6355,7 +6356,7 @@
         "h1": "Disaster management centres",
         "green": "Watch, warn, respond.",
         "lead": "One fenced site from which a municipality, a district or a relief agency can watch, warn, coordinate and send out teams.",
-        "alt": "Concept render of the vehicle bays of a disaster management centre with two vehicles and a team",
+        "alt": "Concept render of the vehicle bays of a disaster management centre with three vehicles and a team",
         "wa": "Hi Unicon, I would like to know more about disaster management centres.",
         "subject": "Disaster management centre enquiry",
         "facts": [
