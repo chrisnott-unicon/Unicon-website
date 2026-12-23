@@ -59,7 +59,15 @@
       "lead": "Buildings and plant for farming and food: dairy and livestock, processing and cold chain, storage, sheds and workshops.",
       "photo": "centre-pivot-irrigation",
       "photo_alt": "A centre pivot irrigating a field",
-      "meta": "The Rural Solutions agri-engineering range: 18 solutions covering dairy, livestock, processing, cold chain, storage and sheds. Opening 2027."
+      "meta": "The Rural Solutions agri-engineering range: 18 solutions covering dairy, livestock, processing, cold chain, storage and sheds. Opening 2027.",
+      "render": {
+        "slug": "packhouses-and-cold-rooms",
+        "name": "hero",
+        "alt": "Concept render of a packhouse with a deep porch where growers deliver",
+        "w": 1920,
+        "h": 1080
+      },
+      "share": "packhouses-and-cold-rooms/packhouses-and-cold-rooms-share.jpg"
     },
     {
       "slug": "disaster-relief",
@@ -3046,126 +3054,1508 @@
       "family": "agri-engineering",
       "name": "Dairy",
       "covers": "Milking parlours, yards, calf housing",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Dairies for 20, 60 or 200 cows | Unicon Africa",
+        "meta": "Dairies for 20, 60 or 200 cows in milk, with parlour, milk room, feed troughs and calf pens. Standard designs built with local materials.",
+        "h1": "Dairy",
+        "green": "Twice a day, every day.",
+        "lead": "A working dairy, from four milking stands for a village herd to a parlour that milks 200 cows in two hours.",
+        "alt": "Concept render of a brick milking building with a deep porch, green doors and water tanks",
+        "aerial_alt": "Concept render of the dairy from the air: milking building, yards, covered feed trough and pond",
+        "wa": "Hi Unicon, I would like to know more about dairy.",
+        "subject": "Dairy enquiry (UA-PD-35)",
+        "who": "Farmers, cooperatives, agriculture departments and development agencies.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Cows in milk",
+            "20",
+            "60",
+            "200"
+          ],
+          [
+            "Milk a day",
+            "200 l",
+            "900 l",
+            "4 000 l"
+          ],
+          [
+            "Milking places",
+            "4",
+            "12",
+            "20"
+          ],
+          [
+            "One milking",
+            "40 min",
+            "1 h 12 min",
+            "2 h"
+          ],
+          [
+            "Milking building",
+            "98 m²",
+            "201 m²",
+            "325 m²"
+          ],
+          [
+            "Calf pens",
+            "5",
+            "10",
+            "30"
+          ]
+        ],
+        "included": [
+          "Milking parlour and milk room",
+          "Collecting yard with crush and foot bath",
+          "Cattle loading ramp from the medium size",
+          "Feed troughs under a roof",
+          "Calf pens and calving pens",
+          "Store, office and wash room",
+          "Drains and a place for the manure"
+        ],
+        "materials": [
+          "Local brick walls in South Africa, concrete block elsewhere",
+          "Steel roof sheeting on pine or local timber trusses",
+          "Rails and gates from a regional workshop"
+        ],
+        "buyer": [
+          "A level site with a road to it",
+          "Water and power brought to the boundary",
+          "Cows, feed and milking machines",
+          "Milk tank from the milk buyer or supplier"
+        ],
+        "noun": "dairy",
+        "plan": "Medium dairy: milking building, feed strip and ponds",
+        "plan_w": 1600,
+        "plan_h": 856,
+        "noun_a": "a dairy"
+      },
+      "picture": "Concept render of a brick milking building with a deep porch, green doors and water tanks"
     },
     {
       "slug": "milk-depots",
       "family": "agri-engineering",
       "name": "Milk depots",
       "covers": "Milk collection and cooling depots",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Milk collection depots in three sizes | Unicon Africa",
+        "meta": "Milk depots for 1 000, 3 000 or 10 000 litres a day, with a roofed platform, testing bench and cooling room. Standard designs, local materials.",
+        "h1": "Milk depots",
+        "green": "Cooled within the hour.",
+        "lead": "A collection point where farmers bring their milk by foot, bicycle or pick-up, have it tested, and see it cooled the same morning.",
+        "alt": "Concept render of a brick milk depot with a long roofed platform where farmers deliver",
+        "aerial_alt": "Concept render of the milk depot from the air, with its platform, tanks and paved yard",
+        "wa": "Hi Unicon, I would like to know more about milk depots.",
+        "subject": "Milk depots enquiry (UA-PD-36)",
+        "who": "Dairy cooperatives, milk buyers, agriculture departments and development agencies.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Milk a day",
+            "1 000 l",
+            "3 000 l",
+            "10 000 l"
+          ],
+          [
+            "Farmers a day",
+            "60",
+            "170",
+            "500"
+          ],
+          [
+            "Building",
+            "154 m²",
+            "269 m²",
+            "462 m²"
+          ],
+          [
+            "Roofed platform",
+            "53 m²",
+            "104 m²",
+            "158 m²"
+          ],
+          [
+            "Site",
+            "40 x 45 m",
+            "50 x 55 m",
+            "67 x 70 m"
+          ],
+          [
+            "Built in",
+            "5 months",
+            "7 months",
+            "9 months"
+          ]
+        ],
+        "included": [
+          "Roofed platform to queue and weigh",
+          "Testing bench",
+          "Cooling room for the milk tanks",
+          "Can wash",
+          "Office and toilets",
+          "Drive-through for the tanker"
+        ],
+        "materials": [
+          "Local brick walls in South Africa, concrete block elsewhere",
+          "Steel roof sheeting on pine or local timber trusses",
+          "Paving blocks that can be made near the site"
+        ],
+        "buyer": [
+          "A level site with a road to it",
+          "Water and power brought to the boundary",
+          "Milk tanks and testing equipment"
+        ],
+        "noun": "milk depot",
+        "plan": "Depot with its platform and cooling room",
+        "plan_w": 1600,
+        "plan_h": 918,
+        "noun_a": "a milk depot"
+      },
+      "picture": "Concept render of a brick milk depot with a long roofed platform where farmers deliver"
     },
     {
       "slug": "cheese",
       "family": "agri-engineering",
       "name": "Cheese",
       "covers": "Cheese plants and maturing rooms",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Small cheese plants in three sizes | Unicon Africa",
+        "meta": "Cheese plants for 300, 1 000 or 3 000 litres of milk a day, with make room, brine room and maturing rooms. Standard designs built with local materials.",
+        "h1": "Cheese",
+        "green": "Milk that keeps.",
+        "lead": "A small cheese plant with make room, brine room and cool maturing rooms, planned so that milk goes one way and cheese comes out the other.",
+        "alt": "Concept render of a brick cheese plant with a shaded verandah and a pierced block screen",
+        "aerial_alt": "Concept render of the cheese plant from the air inside its fence, with tanks and plant house",
+        "wa": "Hi Unicon, I would like to know more about cheese.",
+        "subject": "Cheese enquiry (UA-PD-37)",
+        "who": "Dairy farmers, cooperatives, lodges and food businesses.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Milk a day",
+            "300 l",
+            "1 000 l",
+            "3 000 l"
+          ],
+          [
+            "Cheese a day, about",
+            "30 kg",
+            "100 kg",
+            "300 kg"
+          ],
+          [
+            "Maturing rooms",
+            "1",
+            "2",
+            "3"
+          ],
+          [
+            "Staff on a shift",
+            "3",
+            "6",
+            "12"
+          ],
+          [
+            "Building",
+            "163 m²",
+            "304 m²",
+            "597 m²"
+          ],
+          [
+            "Site",
+            "35 x 42 m",
+            "45 x 55 m",
+            "60 x 70 m"
+          ]
+        ],
+        "included": [
+          "Milk reception and make room",
+          "Brine and maturing rooms",
+          "Cold store and dispatch",
+          "Change rooms for staff",
+          "Shaded verandah",
+          "Plant house"
+        ],
+        "materials": [
+          "Local brick walls in South Africa, concrete block elsewhere",
+          "Thick walls and insulation that keep the maturing rooms cool",
+          "Steel roof sheeting on pine or local timber trusses"
+        ],
+        "buyer": [
+          "A level site with a road to it",
+          "Water and power brought to the boundary",
+          "Vats, presses and cooling equipment",
+          "A cheese maker"
+        ],
+        "noun": "cheese plant",
+        "plan": "Cheese plant with its maturing rooms",
+        "plan_w": 1600,
+        "plan_h": 1094,
+        "noun_a": "a cheese plant"
+      },
+      "picture": "Concept render of a brick cheese plant with a shaded verandah and a pierced block screen"
     },
     {
       "slug": "abattoirs",
       "family": "agri-engineering",
       "name": "Abattoirs",
       "covers": "Red-meat abattoirs, lairage, chillers",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Small abattoirs in three sizes | Unicon Africa",
+        "meta": "Red meat abattoirs for 2, 6 or 20 cattle a day, with holding pens, slaughter hall, chillers and waste water treatment. Standard designs.",
+        "h1": "Abattoirs",
+        "green": "Clean from gate to chiller.",
+        "lead": "A red meat abattoir where animals, meat and waste each have their own way through, with chillers and simple waste water treatment.",
+        "alt": "Concept render of an abattoir building with a high wall and doors along one side",
+        "aerial_alt": "Concept render of the abattoir from the air: building, holding pens and a lined pond",
+        "wa": "Hi Unicon, I would like to know more about abattoirs.",
+        "subject": "Abattoirs enquiry (UA-PD-38)",
+        "who": "Cooperatives, butchers, municipalities, feedlots and development agencies.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Cattle a day",
+            "2",
+            "6",
+            "20"
+          ],
+          [
+            "Or sheep and goats",
+            "12",
+            "36",
+            "120"
+          ],
+          [
+            "Carcass a day",
+            "0,5 t",
+            "1,5 t",
+            "5 t"
+          ],
+          [
+            "Chillers",
+            "1",
+            "2",
+            "2"
+          ],
+          [
+            "Staff",
+            "4",
+            "9",
+            "22"
+          ],
+          [
+            "Building",
+            "129 m²",
+            "446 m²",
+            "797 m²"
+          ]
+        ],
+        "included": [
+          "Holding pens and race",
+          "Slaughter hall with overhead rail",
+          "Chillers and dispatch",
+          "Rooms for hides and offal",
+          "Change rooms and office",
+          "Waste water screen, fat trap and pond or tank"
+        ],
+        "materials": [
+          "Local brick walls in South Africa, concrete block elsewhere",
+          "Insulated panels in the chillers",
+          "Steel roof sheeting on pine or local timber trusses"
+        ],
+        "buyer": [
+          "A level site with a road to it",
+          "Water and power brought to the boundary",
+          "Knives, hoists and loose equipment",
+          "Trained staff and meat inspection"
+        ],
+        "noun": "abattoir",
+        "plan": "Abattoir building and yards",
+        "plan_w": 1600,
+        "plan_h": 1060,
+        "noun_a": "an abattoir"
+      },
+      "picture": "Concept render of an abattoir building with a high wall and doors along one side"
     },
     {
       "slug": "poultry",
       "family": "agri-engineering",
       "name": "Poultry",
       "covers": "Broiler and layer houses, hatcheries",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Poultry farms, 1 000 to 20 000 birds | Unicon Africa",
+        "meta": "Poultry farms for 1 000, 5 000 or 20 000 broilers, or laying hens on the floor, in open-sided houses with stores and water. Standard designs.",
+        "h1": "Poultry",
+        "green": "Fresh air, dry litter.",
+        "lead": "Open-sided houses that let the breeze through, with feed store, water, compost and staff rooms, for 1 000, 5 000 or 20 000 broilers.",
+        "alt": "Concept render of open-sided poultry houses with white end walls behind a fence",
+        "aerial_alt": "Concept render of the poultry farm from the air: two long houses with stores and a water tank",
+        "wa": "Hi Unicon, I would like to know more about poultry.",
+        "subject": "Poultry enquiry (UA-PD-39)",
+        "who": "Farmers, cooperatives, agriculture departments and development agencies.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Broilers at one time",
+            "1 000",
+            "5 000",
+            "20 000"
+          ],
+          [
+            "Or laying hens",
+            "648",
+            "3 240",
+            "12 960"
+          ],
+          [
+            "Houses",
+            "1 of 12 m",
+            "2 of 30 m",
+            "4 of 60 m"
+          ],
+          [
+            "Broilers sold a year, about",
+            "6 200",
+            "31 000",
+            "124 000"
+          ],
+          [
+            "Feed a day, at the peak",
+            "180 kg",
+            "900 kg",
+            "3 600 kg"
+          ]
+        ],
+        "included": [
+          "Open-sided poultry houses with curtains",
+          "Feed and litter stores",
+          "Water tanks",
+          "Compost bins",
+          "Clean and dirty ways in for staff",
+          "Fence and gate"
+        ],
+        "materials": [
+          "Local concrete block walls",
+          "Steel or timber frames from the region",
+          "Steel roof sheeting"
+        ],
+        "buyer": [
+          "A level site with a road to it",
+          "Water and power brought to the boundary",
+          "Chicks, feed, feeders and drinkers"
+        ],
+        "noun": "poultry farm",
+        "plan": "Poultry houses and stores",
+        "plan_w": 1600,
+        "plan_h": 1580,
+        "noun_a": "a poultry farm"
+      },
+      "picture": "Concept render of open-sided poultry houses with white end walls behind a fence"
     },
     {
       "slug": "piggery",
       "family": "agri-engineering",
       "name": "Piggery",
       "covers": "Farrowing, weaner and grower houses",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Piggeries for 7 to 84 sows | Unicon Africa",
+        "meta": "Piggeries for 7, 21 or 84 sows with their pigs to sale, with farrowing, weaner and grower pens and slurry storage. Standard designs.",
+        "h1": "Piggery",
+        "green": "Room, shade and dry beds.",
+        "lead": "A piggery from sow to sale, with farrowing, weaner and grower pens under one airy roof and the slurry kept for the fields.",
+        "alt": "Concept render of a piggery with an open-sided house, a fence and a service yard",
+        "aerial_alt": "Concept render of the piggery from the air: houses, loading ramp and lined slurry pond",
+        "wa": "Hi Unicon, I would like to know more about piggery.",
+        "subject": "Piggery enquiry (UA-PD-40)",
+        "who": "Farmers, cooperatives, agriculture departments and development agencies.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Sows",
+            "7",
+            "21",
+            "84"
+          ],
+          [
+            "Pigs on site, average",
+            "58",
+            "173",
+            "692"
+          ],
+          [
+            "Pigs sold a year",
+            "140",
+            "419",
+            "1 676"
+          ],
+          [
+            "Pens",
+            "14",
+            "34",
+            "124"
+          ],
+          [
+            "Water a day",
+            "840 l",
+            "2 530 l",
+            "10 100 l"
+          ],
+          [
+            "Slurry store",
+            "covered pit",
+            "lined pond",
+            "two lined ponds"
+          ]
+        ],
+        "included": [
+          "Farrowing, weaner and grower pens",
+          "Feed store",
+          "Water tanks for three days or more",
+          "Loading ramp",
+          "Covered pit or lined ponds for slurry",
+          "Fence and staff entrance"
+        ],
+        "materials": [
+          "Local concrete block walls",
+          "Steel or timber frames from the region",
+          "Steel roof sheeting"
+        ],
+        "buyer": [
+          "A level site with a road to it",
+          "Water and power brought to the boundary",
+          "Pigs, feed and pen equipment",
+          "Land that can use the slurry"
+        ],
+        "noun": "piggery",
+        "plan": "Piggery with its pens",
+        "plan_w": 1600,
+        "plan_h": 1568,
+        "noun_a": "a piggery"
+      },
+      "picture": "Concept render of a piggery with an open-sided house, a fence and a service yard"
     },
     {
       "slug": "feedlots",
       "family": "agri-engineering",
       "name": "Feedlots",
       "covers": "Pens, feed troughs, water points",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Feedlots for 100 to 1 000 cattle | Unicon Africa",
+        "meta": "Feedlots for 100, 500 or 1 000 cattle with sloped pens, feed bunks, water and a runoff pond. Standard designs; 2 000 head to order.",
+        "h1": "Feedlots",
+        "green": "Weight on, dust down.",
+        "lead": "A feedlot for 100, 500 or 1 000 cattle, with sloped pens, feed bunks along the road and a pond that catches the runoff.",
+        "alt": "Concept render of cattle in a feedlot pen beside a concrete feed bunk",
+        "aerial_alt": "Concept render of the feedlot from the air: cattle in pens with shade roofs and a feed road",
+        "wa": "Hi Unicon, I would like to know more about feedlots.",
+        "subject": "Feedlots enquiry (UA-PD-41)",
+        "who": "Cattle farmers, cooperatives, communal herds, abattoirs and development agencies.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Cattle at one time",
+            "100",
+            "500",
+            "1 000"
+          ],
+          [
+            "Pens",
+            "2 of 50",
+            "5 of 100",
+            "10 of 100"
+          ],
+          [
+            "Space for each animal",
+            "20 m²",
+            "20 m²",
+            "20 m²"
+          ],
+          [
+            "Site",
+            "1,36 ha",
+            "4,47 ha",
+            "7,62 ha"
+          ],
+          [
+            "Built in",
+            "5 months",
+            "8 months",
+            "10 months"
+          ]
+        ],
+        "included": [
+          "Sloped earth pens with rails",
+          "Concrete feed bunks and aprons",
+          "Water troughs and tanks",
+          "Feed road with truck turning",
+          "Basin and pond for the runoff",
+          "Gate wall, seat and shade trees"
+        ],
+        "materials": [
+          "Earth from the site for the mounds",
+          "Concrete cast on site",
+          "Steel pipe or gum pole rails"
+        ],
+        "buyer": [
+          "Land away from rivers, boreholes and neighbours",
+          "Water and power brought to the boundary",
+          "Cattle, feed and a feed wagon"
+        ],
+        "noun": "feedlot",
+        "plan": "Feedlot with its pens and feed road",
+        "plan_w": 1600,
+        "plan_h": 974,
+        "noun_a": "a feedlot"
+      },
+      "picture": "Concept render of cattle in a feedlot pen beside a concrete feed bunk"
     },
     {
       "slug": "livestock-handling",
       "family": "agri-engineering",
       "name": "Livestock handling",
       "covers": "Crushes, dip tanks, loading ramps",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Cattle crushes, dips and sale yards | Unicon Africa",
+        "meta": "A village crush for 200 cattle a day, a dip station for 1 000 or a sale yard for 500. Standard designs that keep cattle calm and people safe.",
+        "h1": "Livestock handling",
+        "green": "Calm cattle, safe hands.",
+        "lead": "A village crush, a dip station or a full sale yard, with ways through that keep cattle moving and people out of harm’s way.",
+        "alt": "Concept render of cattle in a handling yard with a race and a loading ramp",
+        "aerial_alt": "Concept render of the cattle yard from the air: pens, race and crush with shade trees",
+        "wa": "Hi Unicon, I would like to know more about livestock handling.",
+        "subject": "Livestock handling enquiry (UA-PD-42)",
+        "who": "Communal herds, farmers, veterinary services, auctioneers and agriculture departments.",
+        "cols": [
+          "Village crush",
+          "Dip station",
+          "Sale yard"
+        ],
+        "rows": [
+          [
+            "Work in a day",
+            "200 cattle",
+            "1 000 cattle dipped",
+            "500 cattle, 300 sold"
+          ],
+          [
+            "Land",
+            "2 993 m²",
+            "6 637 m²",
+            "9 495 m²"
+          ],
+          [
+            "Built in",
+            "3 months",
+            "5 months",
+            "8 months"
+          ]
+        ],
+        "included": [
+          "Holding pens and forcing pen",
+          "Race and crush",
+          "Loading ramp",
+          "Dip bath in the dip station",
+          "Sale ring and sale pens in the sale yard",
+          "Stone seat under shade trees for the owners"
+        ],
+        "materials": [
+          "Steel or gum pole rails",
+          "Concrete and stone from the area",
+          "Shade trees from the area"
+        ],
+        "buyer": [
+          "A level site with a road to it",
+          "Water to the site",
+          "Scale, neck clamp and dip"
+        ],
+        "noun": "cattle yard",
+        "plan": "Sale yard with pens, race and ring",
+        "plan_w": 1600,
+        "plan_h": 1353,
+        "noun_a": "a cattle yard"
+      },
+      "picture": "Concept render of cattle in a handling yard with a race and a loading ramp"
     },
     {
       "slug": "veterinary-clinics",
       "family": "agri-engineering",
       "name": "Veterinary clinics",
       "covers": "Vet clinics, theatres, imaging rooms",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Veterinary clinics in three sizes | Unicon Africa",
+        "meta": "A village vet point, a clinic with a theatre or an animal hospital, for herds and pets. Standard designs built with local materials.",
+        "h1": "Veterinary clinics",
+        "green": "For herds and house pets.",
+        "lead": "A village vet point, a clinic with a theatre, or an animal hospital, with separate ways in for small animals and for cattle.",
+        "alt": "Concept render of a brick veterinary clinic with a cattle ramp and handling pens beside it",
+        "aerial_alt": "Concept render of the veterinary clinic from the air: two blocks, covered pens and yard",
+        "wa": "Hi Unicon, I would like to know more about veterinary clinics.",
+        "subject": "Veterinary clinics enquiry (UA-PD-43)",
+        "who": "Veterinary services, private vets, animal welfare groups and farmer cooperatives.",
+        "cols": [
+          "Village vet point",
+          "Clinic with theatre",
+          "Animal hospital"
+        ],
+        "rows": [
+          [
+            "Animals seen a day",
+            "15",
+            "30",
+            "44"
+          ],
+          [
+            "Consulting rooms",
+            "1",
+            "2",
+            "3"
+          ],
+          [
+            "Operations a day",
+            "minor only",
+            "4",
+            "9"
+          ],
+          [
+            "Dog kennels",
+            "cages only",
+            "5",
+            "12"
+          ],
+          [
+            "Building",
+            "134 m²",
+            "416 m²",
+            "555 m²"
+          ],
+          [
+            "Site",
+            "44 x 42 m",
+            "60 x 60 m",
+            "80 x 70 m"
+          ]
+        ],
+        "included": [
+          "Consulting rooms and dispensary",
+          "Theatre and preparation from the medium size",
+          "Kennels and cages",
+          "Crush for cattle and horses",
+          "Reception on a shaded verandah",
+          "Yard for trailers"
+        ],
+        "materials": [
+          "Local brick walls in South Africa, concrete block elsewhere",
+          "Steel roof sheeting on pine or local timber trusses",
+          "Rails and gates from a regional workshop"
+        ],
+        "buyer": [
+          "A level site with a road to it",
+          "Water and power brought to the boundary",
+          "Veterinary equipment, cages and furniture"
+        ],
+        "noun": "veterinary clinic",
+        "plan": "Clinic with its yard and kennels",
+        "plan_w": 1600,
+        "plan_h": 1527,
+        "noun_a": "a veterinary clinic"
+      },
+      "picture": "Concept render of a brick veterinary clinic with a cattle ramp and handling pens beside it"
     },
     {
       "slug": "aquaculture",
       "family": "agri-engineering",
       "name": "Aquaculture",
       "covers": "Fish ponds, tanks, hatcheries",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Fish farms of 2,5 to 40 t a year | Unicon Africa",
+        "meta": "Fish farms with 4, 8 or 16 earth ponds and about 2,5, 12 or 40 tonnes of fish a year. Standard designs for farms beside water.",
+        "h1": "Aquaculture",
+        "green": "Fish every month.",
+        "lead": "A fish farm of earth ponds that are stocked and drained in turn, so that there is a harvest every two months, every month or twice a month.",
+        "alt": "Concept render of fish ponds with nets over the water and farm buildings behind",
+        "aerial_alt": "Concept render of the fish farm from the air: rows of ponds with nursery ponds beside them",
+        "wa": "Hi Unicon, I would like to know more about aquaculture.",
+        "subject": "Aquaculture enquiry (UA-PD-44)",
+        "who": "Farmers, cooperatives, agriculture departments and development agencies with land beside water.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Growing ponds",
+            "4 of 20 x 35 m",
+            "8 of 30 x 55 m",
+            "16 of 40 x 70 m"
+          ],
+          [
+            "Fish a year, about",
+            "2,5 t",
+            "11,9 t",
+            "40 t"
+          ],
+          [
+            "Harvests a year",
+            "6",
+            "12",
+            "24"
+          ],
+          [
+            "Site",
+            "1,26 ha",
+            "4,24 ha",
+            "10,97 ha"
+          ],
+          [
+            "Buildings",
+            "69 m²",
+            "109 m²",
+            "351 m²"
+          ],
+          [
+            "Water, all day",
+            "1,1 l/s",
+            "3,7 l/s",
+            "9,3 l/s"
+          ]
+        ],
+        "included": [
+          "Earth ponds with inlets and drains",
+          "Nursery ponds from the medium size",
+          "Hatchery in the large size",
+          "Feed store and fish handling room",
+          "Settling pond for the drain water",
+          "Fence and gate"
+        ],
+        "materials": [
+          "Banks built from the soil on site",
+          "Local block for the buildings",
+          "Plastic pipe from regional factories"
+        ],
+        "buyer": [
+          "Level land with clay soil and water",
+          "Power to the site",
+          "Fingerlings, feed and nets"
+        ],
+        "noun": "fish farm",
+        "plan": "Ponds, drains and buildings",
+        "plan_w": 1600,
+        "plan_h": 1580,
+        "noun_a": "a fish farm"
+      },
+      "picture": "Concept render of fish ponds with nets over the water and farm buildings behind"
     },
     {
       "slug": "grain-storage",
       "family": "agri-engineering",
       "name": "Grain storage",
       "covers": "Silos, bunkers and dryers",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Grain stores for 100 to 3 000 t | Unicon Africa",
+        "meta": "Grain stores for 100, 500 or 3 000 tonnes of maize, with drying floor, weighing, bagging and loading. Standard designs with local block walls.",
+        "h1": "Grain storage",
+        "green": "Dry, weighed, ready to sell.",
+        "lead": "A place to dry, weigh, bag and store maize for 100, 500 or 3 000 tonnes, so that farmers can sell when the price is good.",
+        "alt": "Concept render of a long grain store with small high windows and a loading platform",
+        "aerial_alt": "Concept render of the grain store from the air, with its drying floor and staff building",
+        "wa": "Hi Unicon, I would like to know more about grain storage.",
+        "subject": "Grain storage enquiry (UA-PD-45)",
+        "who": "Cooperatives, millers, traders, food reserve agencies and farms.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Maize stored",
+            "100 t",
+            "500 t",
+            "3 000 t"
+          ],
+          [
+            "Kept in",
+            "bags",
+            "bags",
+            "bags and 4 silos"
+          ],
+          [
+            "Store",
+            "12 x 15 m",
+            "16 x 40 m",
+            "16 x 40 m and silos"
+          ],
+          [
+            "Drying",
+            "floor and cribs",
+            "floor, stand for a dryer",
+            "5 t an hour dryer"
+          ],
+          [
+            "Site",
+            "43,6 x 55,8 m",
+            "94 x 66,8 m",
+            "138 x 90,7 m"
+          ]
+        ],
+        "included": [
+          "Aired store",
+          "Drying floor",
+          "Weighing and bagging area",
+          "Loading platform",
+          "Office and toilets",
+          "Silos in the large size"
+        ],
+        "materials": [
+          "Local concrete block walls",
+          "Steel frames and sheeting from regional workshops",
+          "Concrete floors cast on site"
+        ],
+        "buyer": [
+          "A level site with a road to it",
+          "Water and power brought to the boundary",
+          "Scales, dryer, pallets and bags"
+        ],
+        "noun": "grain store",
+        "plan": "Grain store with its drying floor",
+        "plan_w": 1600,
+        "plan_h": 1451,
+        "noun_a": "a grain store"
+      },
+      "picture": "Concept render of a long grain store with small high windows and a loading platform"
     },
     {
       "slug": "packhouses-and-cold-rooms",
       "family": "agri-engineering",
       "name": "Packhouses & cold rooms",
       "covers": "Packhouses, cold rooms, cold chain",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Packhouses and cold rooms | Unicon Africa",
+        "meta": "Packhouses for 2, 10 or 24 tonnes of fresh produce a day, with shaded delivery porch, packing hall, precooler and cold stores. Standard designs.",
+        "h1": "Packhouses & cold rooms",
+        "green": "Cold by lunchtime.",
+        "lead": "A packhouse where growers deliver on a deep shaded porch, produce is sorted and packed inside, and cooled within hours of picking.",
+        "alt": "Concept render of a packhouse with a deep porch where growers deliver",
+        "aerial_alt": "Concept render of the packhouse from the air, with cold rooms, tanks and truck yard",
+        "wa": "Hi Unicon, I would like to know more about packhouses & cold rooms.",
+        "subject": "Packhouses & cold rooms enquiry (UA-PD-46)",
+        "who": "Growers’ groups, cooperatives, exporters and fresh produce markets.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Produce a day",
+            "2 t",
+            "10 t",
+            "24 t"
+          ],
+          [
+            "Hall",
+            "20 x 12 m",
+            "30 x 16 m",
+            "50 x 20 m"
+          ],
+          [
+            "Cold store",
+            "8 pallets",
+            "32 pallets",
+            "84 pallets"
+          ],
+          [
+            "Staff on a shift",
+            "6",
+            "20",
+            "34"
+          ],
+          [
+            "Building",
+            "324 m²",
+            "569 m²",
+            "1 114 m²"
+          ]
+        ],
+        "included": [
+          "Shaded porch where growers deliver",
+          "Sorting and packing hall",
+          "Precooler and cold stores",
+          "Dispatch doors for trucks",
+          "Staff rooms and office",
+          "Water storage"
+        ],
+        "materials": [
+          "Local concrete block walls",
+          "Steel frames and sheeting from regional workshops",
+          "Insulated panels in the cold rooms",
+          "Patterned block screens for shade and air"
+        ],
+        "buyer": [
+          "A level site with a road to it",
+          "Water and power brought to the boundary",
+          "Sorting tables, crates and pallets"
+        ],
+        "noun": "packhouse",
+        "plan": "Packhouse with its cold stores",
+        "plan_w": 1600,
+        "plan_h": 1351,
+        "noun_a": "a packhouse"
+      },
+      "picture": "Concept render of a packhouse with a deep porch where growers deliver"
     },
     {
       "slug": "greenhouses-and-tunnels",
       "family": "agri-engineering",
       "name": "Greenhouses & tunnels",
       "covers": "Greenhouses and shade tunnels",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Tunnel farms in three sizes | Unicon Africa",
+        "meta": "Farms with 2, 6 or 16 tunnels of 10 x 30 m, with drip irrigation, water storage and solar power. Standard designs for growers and schools.",
+        "h1": "Greenhouses & tunnels",
+        "green": "Out of season, on purpose.",
+        "lead": "Two, six or sixteen steel tunnels with drip irrigation, water storage and a small service building, ready for tomatoes, peppers or seedlings.",
+        "alt": "Concept render of the open end of a steel growing tunnel with more tunnels behind",
+        "aerial_alt": "Concept render of the tunnel farm from the air: six white tunnels inside a fence",
+        "wa": "Hi Unicon, I would like to know more about greenhouses & tunnels.",
+        "subject": "Greenhouses & tunnels enquiry (UA-PD-47)",
+        "who": "Growers, schools, cooperatives, lodges and development agencies.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Tunnels of 10 x 30 m",
+            "2",
+            "6",
+            "16"
+          ],
+          [
+            "Under cover",
+            "600 m²",
+            "1 800 m²",
+            "4 800 m²"
+          ],
+          [
+            "Water a day, at the peak",
+            "5,3 m³",
+            "15,8 m³",
+            "42 m³"
+          ],
+          [
+            "Water stored",
+            "10 m³",
+            "30 m³",
+            "90 m³"
+          ],
+          [
+            "Site",
+            "40 x 60 m",
+            "96 x 72,5 m",
+            "128 x 113,5 m"
+          ]
+        ],
+        "included": [
+          "Steel tunnels with film and netting",
+          "Drip irrigation",
+          "Water tanks and pump",
+          "Store for tools and chemicals",
+          "Solar power for the pump",
+          "Fence and gate"
+        ],
+        "materials": [
+          "Steel hoops that a regional workshop can bend",
+          "Local block for the service building",
+          "Film, net and drip from regional suppliers"
+        ],
+        "buyer": [
+          "A level site with a road to it",
+          "Water to the site",
+          "Seedlings, fertiliser and trellis"
+        ],
+        "noun": "tunnel farm",
+        "plan": "Tunnels and service building",
+        "plan_w": 1600,
+        "plan_h": 1460,
+        "noun_a": "a tunnel farm"
+      },
+      "picture": "Concept render of the open end of a steel growing tunnel with more tunnels behind"
     },
     {
       "slug": "feed-mills",
       "family": "agri-engineering",
       "name": "Feed mills",
       "covers": "Feed mills and mixing plants",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Feed mills, 1 to 6 tonnes an hour | Unicon Africa",
+        "meta": "Feed mills for 1, 3 or 6 tonnes an hour, with mill room, stores, bagging and loading. Standard designs with steel frames and local block walls.",
+        "h1": "Feed mills",
+        "green": "Feed made at home.",
+        "lead": "A mill that turns local maize and oilcake into animal feed, at one, three or six tonnes an hour.",
+        "alt": "Concept render of a feed mill with a high steel-clad hall and a staff building",
+        "aerial_alt": "Concept render of the feed mill from the air: hall, staff building and truck road",
+        "wa": "Hi Unicon, I would like to know more about feed mills.",
+        "subject": "Feed mills enquiry (UA-PD-48)",
+        "who": "Cooperatives, feedlots, poultry and pig farmers and grain traders.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Feed an hour",
+            "1 t",
+            "3 t",
+            "6 t"
+          ],
+          [
+            "Feed a year",
+            "1 200 t",
+            "3 900 t",
+            "16 800 t"
+          ],
+          [
+            "Kind of feed",
+            "mash",
+            "mash",
+            "mash and pellets"
+          ],
+          [
+            "Hall",
+            "12 x 30 m",
+            "16 x 40 m",
+            "20 x 60 m"
+          ],
+          [
+            "Staff on a shift",
+            "5",
+            "14",
+            "27"
+          ],
+          [
+            "Building",
+            "447 m²",
+            "746 m²",
+            "1 523 m²"
+          ]
+        ],
+        "included": [
+          "Mill room apart from the store",
+          "Raw material and bagged feed stores",
+          "Bagging area and loading platform",
+          "Weighing point",
+          "Staff rooms and office",
+          "Mill tower and silo base in the large size"
+        ],
+        "materials": [
+          "Local concrete block walls",
+          "Steel frames and sheeting from regional workshops",
+          "Concrete floors cast on site"
+        ],
+        "buyer": [
+          "A level site with a road to it",
+          "Water and power brought to the boundary",
+          "Mill, mixer and bagging machines"
+        ],
+        "noun": "feed mill",
+        "plan": "Feed mill with its stores",
+        "plan_w": 1600,
+        "plan_h": 1167,
+        "noun_a": "a feed mill"
+      },
+      "picture": "Concept render of a feed mill with a high steel-clad hall and a staff building"
     },
     {
       "slug": "agro-industrial-plants",
       "family": "agri-engineering",
       "name": "Agro-industrial plants",
       "covers": "Food and beverage factory upgrades",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Food processing plants, three sizes | Unicon Africa",
+        "meta": "Processing plants for 1, 3 or 10 tonnes of fruit a day, or for maize meal, with stores, staff rooms and water treatment. Standard designs.",
+        "h1": "Agro-industrial plants",
+        "green": "Fruit in, value out.",
+        "lead": "A clean, washable processing hall for fruit pulp or maize meal, with stores, staff rooms and waste water treatment around it.",
+        "alt": "Concept render of a food processing plant with a deep porch and high windows",
+        "aerial_alt": "Concept render of the processing plant from the air, with stores, tanks and truck yard",
+        "wa": "Hi Unicon, I would like to know more about agro-industrial plants.",
+        "subject": "Agro-industrial plants enquiry (UA-PD-49)",
+        "who": "Food businesses, cooperatives, investors and development agencies.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Fruit in a day",
+            "1 t",
+            "3 t",
+            "10 t"
+          ],
+          [
+            "Or maize in a day",
+            "2,4 t",
+            "8 t",
+            "25 t"
+          ],
+          [
+            "Hall",
+            "20 x 12 m",
+            "30 x 16 m",
+            "50 x 20 m"
+          ],
+          [
+            "Staff on a shift",
+            "8",
+            "20",
+            "45"
+          ],
+          [
+            "Building",
+            "324 m²",
+            "569 m²",
+            "1 114 m²"
+          ]
+        ],
+        "included": [
+          "Processing hall with washable walls",
+          "Raw material and finished goods stores",
+          "Staff change rooms and office",
+          "Water storage",
+          "Balancing tank and lined pond for process water",
+          "Truck yard"
+        ],
+        "materials": [
+          "Local concrete block walls",
+          "Steel frames and sheeting from regional workshops",
+          "Concrete floors with drains, cast on site"
+        ],
+        "buyer": [
+          "A level site with a road to it",
+          "Water and power brought to the boundary",
+          "Processing machines",
+          "Land that can use the pond water"
+        ],
+        "noun": "processing plant",
+        "plan": "Plant with its stores and staff rooms",
+        "plan_w": 1600,
+        "plan_h": 1345,
+        "noun_a": "a processing plant"
+      },
+      "picture": "Concept render of a food processing plant with a deep porch and high windows"
     },
     {
       "slug": "sawmills-and-timber",
       "family": "agri-engineering",
       "name": "Sawmills & timber",
       "covers": "Sawmill and board-line infrastructure",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Sawmills in three sizes | Unicon Africa",
+        "meta": "Sawmills for 8, 25 or 80 m³ of logs a day, with saw shed, drying yard, planing and staff rooms. Standard designs with steel frames.",
+        "h1": "Sawmills & timber",
+        "green": "From log to board.",
+        "lead": "A sawmill laid out so that logs come in at one end and dry, graded boards leave at the other, for 8, 25 or 80 cubic metres of logs a day.",
+        "alt": "Concept render of an open-sided saw shed with stacks of boards behind it",
+        "aerial_alt": "Concept render of the sawmill from the air: saw shed, drying yard with stacked boards and staff building",
+        "wa": "Hi Unicon, I would like to know more about sawmills & timber.",
+        "subject": "Sawmills & timber enquiry (UA-PD-50)",
+        "who": "Forestry companies, community plantations, timber growers and furniture makers.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Logs a day",
+            "8 m³",
+            "25 m³",
+            "80 m³"
+          ],
+          [
+            "Boards a day",
+            "4 m³",
+            "12,5 m³",
+            "40 m³"
+          ],
+          [
+            "Saw shed",
+            "12 x 20 m",
+            "16 x 40 m",
+            "20 x 60 m"
+          ],
+          [
+            "Drying",
+            "in the air",
+            "in the air",
+            "air and two kilns"
+          ],
+          [
+            "People",
+            "6",
+            "22",
+            "60"
+          ]
+        ],
+        "included": [
+          "Log yard and log deck",
+          "Open saw shed",
+          "Drying yard for the boards",
+          "Planing and grading shed from the medium size",
+          "Sawdust and offcut bays",
+          "Staff rooms and office"
+        ],
+        "materials": [
+          "Steel frames and sheeting from regional workshops",
+          "Local concrete block walls",
+          "Boards from the mill itself for cladding and benches"
+        ],
+        "buyer": [
+          "A level site with a road to it",
+          "Water and power brought to the boundary",
+          "Saws, kilns and loaders",
+          "A legal supply of logs"
+        ],
+        "noun": "sawmill",
+        "plan": "Saw shed, yards and staff rooms",
+        "plan_w": 1600,
+        "plan_h": 1245,
+        "noun_a": "a sawmill"
+      },
+      "picture": "Concept render of an open-sided saw shed with stacks of boards behind it"
     },
     {
       "slug": "processing-sheds",
       "family": "agri-engineering",
       "name": "Processing sheds",
       "covers": "Steel portal sheds and stores",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Processing sheds, 240 to 1 200 m² | Unicon Africa",
+        "meta": "Clear, well-aired steel-framed halls of 240, 480 or 1 200 m² with a staff building and truck yard. Standard designs with local block walls.",
+        "h1": "Processing sheds",
+        "green": "A roof over the work.",
+        "lead": "A clear, well-aired steel-framed hall with a staff building and a drive-through yard, for sorting, packing, making or storing.",
+        "alt": "Concept render of a steel-framed work hall with a staff building in front",
+        "aerial_alt": "Concept render of the work shed from the air: hall, covered link and staff building",
+        "wa": "Hi Unicon, I would like to know more about processing sheds.",
+        "subject": "Processing sheds enquiry (UA-PD-51)",
+        "who": "Farms, cooperatives, small manufacturers, municipalities and mines.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Hall",
+            "12 x 20 m",
+            "16 x 30 m",
+            "20 x 60 m"
+          ],
+          [
+            "Clear floor",
+            "240 m²",
+            "480 m²",
+            "1 200 m²"
+          ],
+          [
+            "Work places",
+            "16",
+            "32",
+            "80"
+          ],
+          [
+            "Goods doors",
+            "two, 3 x 3 m",
+            "two, 3,6 x 3,6 m",
+            "two, 4 x 4,5 m"
+          ],
+          [
+            "Staff building",
+            "60 m²",
+            "75 m²",
+            "165 m²"
+          ]
+        ],
+        "included": [
+          "Clear hall with a ridge vent",
+          "Two goods doors",
+          "Loading apron",
+          "Staff building with toilets and showers",
+          "Covered link to the hall",
+          "Yard that trucks can drive through"
+        ],
+        "materials": [
+          "Steel frames and sheeting from regional workshops",
+          "Local concrete block walls",
+          "Concrete floor cast on site"
+        ],
+        "buyer": [
+          "A level site with a road to it",
+          "Water and power brought to the boundary",
+          "Machines, tables and racking"
+        ],
+        "noun": "work shed",
+        "plan": "Small shed: hall, covered link and staff building",
+        "plan_w": 1600,
+        "plan_h": 1580,
+        "noun_a": "a work shed"
+      },
+      "picture": "Concept render of a steel-framed work hall with a staff building in front"
     },
     {
       "slug": "workshops-and-stores",
       "family": "agri-engineering",
       "name": "Workshops & stores",
       "covers": "Workshops, stores, fuel bays",
-      "state": "coming-soon"
+      "state": "coming-soon",
+      "page": {
+        "short": true,
+        "title": "Vehicle workshops and stores | Unicon Africa",
+        "meta": "Workshops with 2, 4 or 8 repair bays for fleets of 30, 60 or 120 vehicles, with parts store, wash bay and diesel. Standard designs.",
+        "h1": "Workshops & stores",
+        "green": "Back on the road today.",
+        "lead": "A workshop for 30, 60 or 120 vehicles, with repair bays, a parts store, a roofed wash bay and fuel on site.",
+        "alt": "Concept render of the open repair bays of a vehicle workshop with a pick-up in the yard",
+        "aerial_alt": "Concept render of the workshop from the air: repair hall, wash bay and paved yard",
+        "wa": "Hi Unicon, I would like to know more about workshops & stores.",
+        "subject": "Workshops & stores enquiry (UA-PD-52)",
+        "who": "Municipalities, farms, mines, contractors and transport operators.",
+        "cols": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "rows": [
+          [
+            "Vehicles looked after",
+            "30",
+            "60",
+            "120"
+          ],
+          [
+            "Repair bays",
+            "2",
+            "4",
+            "8"
+          ],
+          [
+            "Hall",
+            "12 x 20 m",
+            "16 x 30 m",
+            "20 x 60 m"
+          ],
+          [
+            "Parts and tool store",
+            "48 m²",
+            "65 m²",
+            "175 m²"
+          ],
+          [
+            "Wash bays",
+            "1",
+            "1",
+            "2"
+          ],
+          [
+            "Diesel stored",
+            "4 500 l",
+            "9 000 l",
+            "23 000 l"
+          ]
+        ],
+        "included": [
+          "Repair bays with their own doors",
+          "Parts and tool store",
+          "Roofed wash bay",
+          "Diesel tank inside a bund",
+          "Staff building and office",
+          "Oil separator and drains"
+        ],
+        "materials": [
+          "Steel frames and sheeting from regional workshops",
+          "Local concrete block walls",
+          "Concrete floor cast on site"
+        ],
+        "buyer": [
+          "A level site with a road to it",
+          "Water and power brought to the boundary",
+          "Lifts, tools and racking"
+        ],
+        "noun": "workshop",
+        "plan": "Workshop, store and wash bay",
+        "plan_w": 1600,
+        "plan_h": 875,
+        "noun_a": "a workshop"
+      },
+      "picture": "Concept render of the open repair bays of a vehicle workshop with a pick-up in the yard"
     },
     {
       "slug": "core-house",
