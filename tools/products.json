@@ -256,7 +256,7 @@
         "noun": "hospital",
         "plan": "Medium hospital: seven buildings on one covered street",
         "plan_w": 1600,
-        "plan_h": 1101,
+        "plan_h": 1098,
         "noun_a": "a hospital"
       }
     },
@@ -339,13 +339,13 @@
         "buyer": [
           "A cleared site with a road to it",
           "Water and power brought to the boundary",
-          "Laboratory benches, sinks and gas",
+          "Laboratory gas and apparatus",
           "Computers, computer tables, kitchen equipment and books"
         ],
         "noun": "school",
         "plan": "Medium school: teaching blocks, assembly area and sports field",
         "plan_w": 1600,
-        "plan_h": 1019,
+        "plan_h": 1023,
         "noun_a": "a school"
       }
     },
