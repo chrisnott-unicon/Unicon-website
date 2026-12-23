@@ -42,7 +42,15 @@
       "lead": "Water from the source to the standpipe, the works that treat what comes back, and the roads, bridges, drainage and power that reach a rural site.",
       "photo": "reservoir-dome-roof-formwork",
       "photo_alt": "Formwork set for the dome roof of a concrete reservoir",
-      "meta": "The Rural Solutions infrastructure range: 19 solutions covering water, sanitation, roads, bridges, drainage, solar and fencing. Opening 2027."
+      "meta": "The Rural Solutions infrastructure range: 19 solutions covering water, sanitation, roads, bridges, drainage, solar and fencing. Opening 2027.",
+      "render": {
+        "slug": "bridges",
+        "name": "hero",
+        "alt": "Concept render of a concrete bridge carrying a gravel road over a river, with stone protection on the banks",
+        "w": 1920,
+        "h": 1080
+      },
+      "share": "bridges/bridges-share.jpg"
     },
     {
       "slug": "agri-engineering",

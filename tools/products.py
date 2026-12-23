@@ -413,7 +413,7 @@ def family_body(doc: dict, f: dict) -> str:
         for o in doc["families"] if o["slug"] != f["slug"])
 
     each = f", {f['sizes']}" if f.get("sizes") else ""
-    img, caption = family_picture(f if f["slug"] == "disaster-relief" else {k: v for k, v in f.items() if k != "render"},
+    img, caption = family_picture(f if f["slug"] != "community" else {k: v for k, v in f.items() if k != "render"},
                                   HERO_IMG, "(min-width: 1024px) 50vw, 100vw", True)
 
     return f"""{hero('Rural Solutions', f['title'], f'{n} solutions.', f['lead'],
