@@ -204,9 +204,13 @@ def card_picture(p: dict) -> str:
                         <div class="bg-unicon-slate pt-[75%]"></div>
                         <p class="px-5 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-unicon-subtle">Concept render to follow</p>
                     </div>"""
+    img = f"""<img src="{IMAGES}/{p['slug']}/{p['slug']}-card.webp" alt="{e(p['picture'])}" width="800" height="600"
+                             class="aspect-[4/3] w-full object-cover" loading="lazy" decoding="async">"""
+    if p.get("page"):
+        img = (f'<a href="{BASE}/{OUT}/{p["slug"]}.html" target="_top" aria-label="{e(p["name"])}: {e(p["picture"])}" '
+               f'class="block focus:outline-none focus-visible:ring-2 focus-visible:ring-unicon-green">{img}</a>')
     return f"""                    <figure class="border-b border-unicon-border">
-                        <img src="{IMAGES}/{p['slug']}/{p['slug']}-card.webp" alt="{e(p['picture'])}" width="800" height="600"
-                             class="aspect-[4/3] w-full object-cover" loading="lazy" decoding="async">
+                        {img}
                         <figcaption class="px-5 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-unicon-subtle">Concept render</figcaption>
                     </figure>"""
 
