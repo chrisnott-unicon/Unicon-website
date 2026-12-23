@@ -25,7 +25,7 @@
       "lead": "The buildings a district is judged by: clinics and hospitals, schools and colleges, halls, housing, stations and the trading space around them.",
       "photo": "commercial-frame-steel-roof",
       "photo_alt": "A steel roof structure going up over a commercial frame on a Unicon site",
-      "meta": "The Rural Solutions community range: 15 solutions, each in three sizes, from clinics, schools and halls to housing and shops. Opening 2027.",
+      "meta": "The Rural Solutions community range: 15 solutions, each in three sizes, from clinics, schools and halls to housing and shops. Available from 2027.",
       "sizes": "each in three sizes",
       "render": {
         "slug": "retail-centres",
@@ -42,7 +42,7 @@
       "lead": "Water from the source to the standpipe, the works that treat what comes back, and the roads, bridges, drainage and power that reach a rural site.",
       "photo": "reservoir-dome-roof-formwork",
       "photo_alt": "Formwork set for the dome roof of a concrete reservoir",
-      "meta": "The Rural Solutions infrastructure range: 19 solutions covering water, sanitation, roads, bridges, drainage, solar and fencing. Opening 2027.",
+      "meta": "The Rural Solutions infrastructure range: 19 solutions covering water, sanitation, roads, bridges, drainage, solar and fencing. Available from 2027.",
       "render": {
         "slug": "bridges",
         "name": "hero",
@@ -59,7 +59,7 @@
       "lead": "Buildings and plant for farming and food: dairy and livestock, processing and cold chain, storage, sheds and workshops.",
       "photo": "centre-pivot-irrigation",
       "photo_alt": "A centre pivot irrigating a field",
-      "meta": "The Rural Solutions agri-engineering range: 18 solutions covering dairy, livestock, processing, cold chain, storage and sheds. Opening 2027.",
+      "meta": "The Rural Solutions agri-engineering range: 18 solutions covering dairy, livestock, processing, cold chain, storage and sheds. Available from 2027.",
       "render": {
         "slug": "packhouses-and-cold-rooms",
         "name": "hero",
@@ -83,7 +83,7 @@
       },
       "share": "crossing-package/crossing-package-share.jpg",
       "sizes": "each in three sizes",
-      "meta": "The disaster relief range: 12 solutions, each in three sizes, from homes and clinics to water points and river crossings. Opening 2027."
+      "meta": "The disaster relief range: 12 solutions, each in three sizes, from homes and clinics to water points and river crossings. Available from 2027."
     }
   ],
   "products": [
@@ -273,7 +273,7 @@
         "meta": "A complete school for 310, 620 or 930 learners, with Grade R, laboratory and media room. Standard designs built with local materials across southern Africa.",
         "h1": "Schools",
         "green": "Room to learn.",
-        "lead": "A complete school of one, two or three streams, with Grade R, a science laboratory and a media room, set around shaded courts and a sports field.",
+        "lead": "A complete school of one, two or three streams, with Grade R, a science laboratory and a media room, set around a paved assembly area, with a sports field.",
         "alt": "Concept render of learners in white shirts walking along the shaded veranda of a classroom block",
         "aerial_alt": "Concept render of the school from the air: green-roofed classroom blocks in rows, with a guard house at the gate",
         "wa": "Hi Unicon, I would like to know more about schools.",
@@ -324,11 +324,11 @@
         ],
         "included": [
           "Classrooms with covered verandas",
-          "Grade R rooms with their own toilets",
-          "Science laboratory, media and computer room",
+          "Grade R rooms",
+          "Rooms for a science laboratory, media and computers",
           "Staff and administration block",
           "Kitchen and tuck shop",
-          "Guard house, playground and sports field",
+          "Guard house, netball court and sports field",
           "Hall in the large size"
         ],
         "materials": [
@@ -339,10 +339,11 @@
         "buyer": [
           "A cleared site with a road to it",
           "Water and power brought to the boundary",
-          "Laboratory benches, computers and books"
+          "Laboratory benches, sinks and gas",
+          "Computers, computer tables, kitchen equipment and books"
         ],
         "noun": "school",
-        "plan": "Medium school: teaching blocks, assembly court and sports field",
+        "plan": "Medium school: teaching blocks, assembly area and sports field",
         "plan_w": 1600,
         "plan_h": 1019,
         "noun_a": "a school"
@@ -828,8 +829,7 @@
           "Rain tank"
         ],
         "materials": [
-          "Local brick walls, plastered and painted, in South Africa",
-          "Local concrete block walls in the other countries",
+          "Local concrete block walls in every country",
           "Steel roof sheeting on pine or local timber trusses"
         ],
         "buyer": [
@@ -853,7 +853,7 @@
       "picture": "Concept render of staff housing with a shaded verandah, brick screens and brightly painted doors",
       "page": {
         "title": "Staff housing for rural sites | Unicon Africa",
-        "meta": "Staff housing for schools, clinics, farms and lodges across Africa. Two-bedroom houses and single quarters in projects of 4, 8 or 12 units. Opening 2027.",
+        "meta": "Staff housing for schools, clinics, farms and lodges across Africa. Two-bedroom houses and single quarters in projects of 4, 8 or 12 units. Available from 2027.",
         "h1": "Staff housing",
         "green": "A home close to work.",
         "lead": "Family houses and single quarters for the teachers, nurses, managers and workers who keep a rural site running. One project of 4, 8 or 12 units, designed, built and handed over by one team.",
@@ -1399,10 +1399,16 @@
             "restaurant"
           ],
           [
-            "Parking bays",
+            "Parking bays in South Africa",
             "6",
             "9",
             "14"
+          ],
+          [
+            "Parking bays elsewhere",
+            "4",
+            "6",
+            "10"
           ],
           [
             "Site",
@@ -1428,7 +1434,9 @@
         "buyer": [
           "A site on a busy road",
           "Water and power brought to the boundary",
-          "Fuel brand, shop fitting and refrigeration"
+          "Fuel brand, shop fitting and refrigeration",
+          "Stormwater drain at the boundary, 1,3 to 1,5 m deep",
+          "Staff room, staff toilet, forecourt control system and glass shutters"
         ],
         "noun": "fuel station",
         "plan": "Medium station: four dispensers and a shop with takeaway",
@@ -4794,7 +4802,7 @@
       "page": {
         "noun": "relief settlement",
         "title": "Relief settlements for displaced families | Unicon Africa",
-        "meta": "A serviced site for families who have lost their homes: platforms, roads, toilets, washing, water points and lights for 50, 250 or 1 000 families.",
+        "meta": "A serviced site for families who have lost their homes: platforms, roads, toilets, washing, water taps and lights for 50, 250 or 1 000 families.",
         "status": "The relief settlement is part of the disaster relief range, which opens in 2027. The sample designs are drawn, and engineers still have to confirm them for each site.",
         "h1": "Relief settlements",
         "green": "A place that works.",
@@ -5029,7 +5037,7 @@
       "page": {
         "noun": "safe-haven hall",
         "title": "Safe-haven halls | Unicon Africa",
-        "meta": "A community hall all year and a shelter after a storm or a flood. Three sizes, with room for about 40, 75 or 150 people to sleep. Opening 2027.",
+        "meta": "A community hall all year and a shelter after a storm or a flood. Three sizes, with room for about 40, 75 or 150 people to sleep. Available from 2027.",
         "status": "The safe-haven hall is part of the disaster relief range, which opens in 2027. The sample designs are drawn, and engineers still have to confirm them for each site.",
         "h1": "Safe-haven halls",
         "green": "A hall every day. A shelter after the storm.",
@@ -5255,7 +5263,7 @@
       "page": {
         "noun": "school",
         "title": "Resilient classroom blocks for schools | Unicon Africa",
-        "meta": "A small school planned to shelter people after a storm or a flood. Two, four or eight classrooms with toilets, stored water and teacher houses. Opening 2027.",
+        "meta": "A small school planned to shelter people after a storm or a flood. Two, four or eight classrooms with toilets, water and teacher houses. Available from 2027.",
         "status": "The resilient classroom block is part of the disaster relief range, which opens in 2027. The sample designs are drawn, and engineers still have to confirm them for each site.",
         "h1": "Resilient classrooms",
         "green": "A school every day. A shelter after the storm.",
@@ -5483,8 +5491,8 @@
       "page": {
         "noun": "clinic",
         "title": "Rapid clinics for disaster recovery | Unicon Africa",
-        "meta": "A health post, a clinic or a clinic with a 12-bed ward for a place that has lost its health facility. Solar power, stored water, three sizes. Opening 2027.",
-        "status": "The rapid clinic is part of the disaster relief range, which opens in 2027. The sample layouts are drawn, and clinicians, engineers and the health authority still have to review them for each site.",
+        "meta": "A health post, a clinic or a clinic with a 12-bed ward for a place that has lost its health facility. Solar power, stored water. Available from 2027.",
+        "status": "The rapid clinic is part of the disaster relief range, which opens in 2027. The sample layouts are drawn, and clinicians, engineers and the health authority still have to review them for each site. It is for use after a storm or a flood, not as a shelter during one.",
         "h1": "Rapid clinics",
         "green": "Care close to home again.",
         "lead": "A health post, a clinic or a clinic with a 12-bed ward, for a place that has lost its health facility or never had one. It has solar panels with a battery, and tanks planned to hold two days of water.",
@@ -5702,7 +5710,7 @@
       "page": {
         "noun": "cholera treatment unit",
         "title": "Cholera treatment units, 20 to 100 beds | Unicon Africa",
-        "meta": "A permanent cholera treatment unit for places where the disease returns. Clean and contaminated zones, stored water and 20, 50 or 100 beds. Opening 2027.",
+        "meta": "A permanent cholera treatment unit for places where the disease returns. Clean and contaminated zones, stored water and 20, 50 or 100 beds. Available from 2027.",
         "status": "The cholera treatment unit is part of the disaster relief range, which opens in 2027. The sample layouts are drawn, and clinicians, engineers and the health authority still have to review them for each site.",
         "h1": "Cholera treatment units",
         "green": "A building before the outbreak.",
@@ -5915,7 +5923,7 @@
       "page": {
         "noun": "water and sanitation",
         "title": "Water and sanitation points | Unicon Africa",
-        "meta": "A solar borehole, a raised tank, taps, laundry places and raised toilets on one site for 250, 500 or 1 250 people. Three sizes. Opening 2027.",
+        "meta": "A solar borehole, a raised tank, taps, laundry places and raised toilets on one site for 250, 500 or 1 250 people. Three sizes. Available from 2027.",
         "status": "The water and sanitation point is part of the disaster relief range, which opens in 2027. The sample designs are drawn, and engineers still have to confirm them for each site.",
         "h1": "Water and sanitation points",
         "green": "Water and toilets on one site.",
@@ -6138,7 +6146,7 @@
       "page": {
         "noun": "relief store",
         "title": "Relief stores and distribution points | Unicon Africa",
-        "meta": "A store for food, blankets and kits close to the people who will need them, with a covered area to hand them out. 240, 480 or 960 m². Opening 2027.",
+        "meta": "A store for food, blankets and kits close to the people who will need them, with a covered area to hand them out. 240, 480 or 960 m². Available from 2027.",
         "status": "The relief store is part of the disaster relief range, which opens in 2027. The sample designs are drawn, and engineers still have to confirm them for each site.",
         "h1": "Relief stores",
         "green": "Stock in place before it is needed.",
@@ -6351,7 +6359,7 @@
       "page": {
         "noun": "disaster management centre",
         "title": "Disaster management centres | Unicon Africa",
-        "meta": "One fenced site to watch, warn, coordinate and send out teams. An operations room, vehicle bays and relief stores in three sizes. Opening 2027.",
+        "meta": "One fenced site to watch, warn, coordinate and send out teams. An operations room, vehicle bays and relief stores in three sizes. Available from 2027.",
         "status": "The disaster management centre is part of the disaster relief range, which opens in 2027. The sample designs are drawn, and engineers still have to confirm them for each site.",
         "h1": "Disaster management centres",
         "green": "Watch, warn, respond.",
@@ -6572,7 +6580,7 @@
       "page": {
         "noun": "transit centre",
         "title": "Transit centres and base camps | Unicon Africa",
-        "meta": "Lockable family rooms, toilets and showers, a kitchen hall and a reception for 100, 250 or 500 people. Also a base camp for responders. Opening 2027.",
+        "meta": "Lockable family rooms, toilets and showers, a kitchen hall and a reception for 100, 250 or 500 people. Also a base camp for responders. Available from 2027.",
         "status": "The transit centre is part of the disaster relief range, which opens in 2027. The sample designs are drawn, and engineers still have to confirm them for each site.",
         "h1": "Transit centres",
         "green": "A place to arrive.",
@@ -6798,11 +6806,11 @@
       "page": {
         "noun": "river crossing",
         "title": "River crossings after a flood | Unicon Africa",
-        "meta": "Six river crossings to reopen a route after a flood: three for vehicles and three for people on foot, from a low drift to a 30 m footbridge. Opening 2027.",
+        "meta": "Six permanent river crossings for places cut off by a flood: three for vehicles, three for people on foot, up to a 30 m footbridge. Available from 2027.",
         "status": "The crossing package is part of the disaster relief range, which opens in 2027. The sample designs are drawn, and engineers still have to confirm them for each site.",
         "h1": "Crossing packages",
-        "green": "Reopen the route.",
-        "lead": "River crossings to use again after a flood. Three are for vehicles and three are for people on foot, each designed as a sample and measured, to be engineered for your river.",
+        "green": "A permanent way across.",
+        "lead": "Permanent river crossings for places that a flood has cut off. Three are for vehicles and three are for people on foot, each designed as a sample and measured, to be engineered for your river.",
         "alt": "Concept render of people crossing a three-span footbridge over a river",
         "wa": "Hi Unicon, I would like to know more about river crossings.",
         "subject": "River crossing enquiry",
@@ -6846,7 +6854,7 @@
               "text": "Normal flow passes underneath. In a flood the river runs over the top and the crossing is closed until the water drops."
             },
             {
-              "name": "Banks of about 2 m",
+              "name": "Banks of about 2,3 m",
               "size": "Slab culvert or one-span footbridge",
               "text": "The deck stays level with the banks, with openings below that are sized by the flood study."
             },
@@ -6908,7 +6916,7 @@
               [
                 "Suits",
                 "Low banks, shallow flow",
-                "Banks of about 2 m",
+                "Banks of about 2,3 m",
                 "Banks of about 3,5 m"
               ],
               [
@@ -6927,7 +6935,7 @@
                 "Length",
                 "22 m",
                 "11,4 m",
-                "30 m bridge"
+                "30 m bridge, by others"
               ],
               [
                 "In a flood",
@@ -6944,7 +6952,7 @@
           },
           {
             "h2": "For people on foot",
-            "intro": "Ramps on all three are at 1 in 12, for wheelchairs, bicycles and barrows.",
+            "intro": "Ramps on all three are at 1 in 12, for wheelchairs, bicycles and barrows. These crossings are not for vehicles or animal-drawn carts.",
             "cols": [
               "Foot causeway",
               "One-span footbridge",
@@ -7060,7 +7068,7 @@
       "page": {
         "noun": "fire rebuild",
         "title": "Fire rebuild kits for settlements | Unicon Africa",
-        "meta": "A masonry starter home of 24 m² and a settlement layout with open gaps, planned together for rebuilding after a fire. 1, 50 or 250 homes. Opening 2027.",
+        "meta": "A masonry starter home of 24 m² and a settlement layout with open gaps, planned together for rebuilding after a fire. 1, 50 or 250 homes. Available from 2027.",
         "status": "The fire rebuild kit is part of the disaster relief range, which opens in 2027. The sample designs are drawn, and the walls and safety distances still have to be proved against the fire rules for each site.",
         "h1": "Fire rebuild kits",
         "green": "Rebuild with space between.",

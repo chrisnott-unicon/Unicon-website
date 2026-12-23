@@ -342,7 +342,7 @@ def hub_body(doc: dict) -> str:
                      f'{WORDS[fams]} families, each solution with a defined scope and specification, '
                      f'opening in {launch}.',
                      img, caption,
-                     f'Opening {launch} · {total} solutions · {fams} families')}
+                     f'Available from {launch} · {total} solutions · {fams} families')}
 
 {status_band(doc, f'The Rural Solutions range opens in {launch} and is in engineering now.')}
 
@@ -421,7 +421,7 @@ def family_body(doc: dict, f: dict) -> str:
                                   HERO_IMG, "(min-width: 1024px) 50vw, 100vw", True)
 
     return f"""{hero('Rural Solutions', f['title'], f'{n} solutions.', f['lead'],
-                     img, caption, f'Opening {launch} · {n} solutions{each}')}
+                     img, caption, f'Available from {launch} · {n} solutions{each}')}
 
 {status_band(doc, f'All {n} {f["name"].lower()} solutions open in {launch}.' + (
         ' Each one is planned in a small, a medium and a large size.' if f.get("sizes") and f["slug"] == "community" else ''
@@ -431,7 +431,7 @@ def family_body(doc: dict, f: dict) -> str:
         <div class="mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12">
             <div class="flex flex-wrap items-end justify-between gap-6">
                 <h2 id="range-heading" class="text-3xl font-extrabold uppercase tracking-tight text-unicon-black md:text-4xl">The {e(f['name'].lower())} range</h2>
-                <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-unicon-subtle">{n} solutions{each} · opening {launch}</p>
+                <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-unicon-subtle">{n} solutions{each} · available from {launch}</p>
             </div>
             <ul class="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
 {cards}
@@ -799,7 +799,7 @@ def targets(doc: dict) -> list[tuple[str, dict, str]]:
         "title": "Rural Solutions for districts and farms | Unicon Africa",
         "description": (f"Off-the-shelf building and civil solutions for Africa. "
                         f"{total} in {WORDS[len(doc['families'])].lower()} families: community, infrastructure, "
-                        f"agri-engineering, disaster relief. Opening {launch}."),
+                        f"agri-engineering, disaster relief. Available from {launch}."),
         "url": f"{BASE}/{HUB}",
         "ogimg": f"{BASE}{IMAGES}/crossing-package/crossing-package-share.jpg",
         "wa": "Hi Unicon, I would like to know more about Rural Solutions.",
