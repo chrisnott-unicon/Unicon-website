@@ -443,7 +443,7 @@
       "name": "ECD centres",
       "covers": "Early childhood centres and play areas",
       "state": "coming-soon",
-      "picture": "Concept render of children and carers in front of an ECD centre with a long verandah and green doors",
+      "picture": "Concept render of people in front of an ECD centre with a long verandah and green doors",
       "page": {
         "short": true,
         "title": "ECD centres for 30 to 120 children | Unicon Africa",
@@ -451,7 +451,7 @@
         "h1": "ECD centres",
         "green": "A safe place to start.",
         "lead": "Playrooms in pairs with small toilets between them, a verandah to play under when it rains, and fenced play courts beside the playrooms.",
-        "alt": "Concept render of children and carers in front of an ECD centre with a long verandah and green doors",
+        "alt": "Concept render of people in front of an ECD centre with a long verandah and green doors",
         "aerial_alt": "Concept render of the ECD centre from the air: three buildings with play courts between them inside a fence",
         "wa": "Hi Unicon, I would like to know more about ECD centres.",
         "subject": "ECD centres enquiry (UA-PD-05)",
@@ -775,7 +775,7 @@
       "name": "Community housing",
       "covers": "Houses with two or three bedrooms",
       "state": "coming-soon",
-      "picture": "Concept render of a small family house with a green roof, a front stoep and pots at the door",
+      "picture": "Concept render of a small family house with a green roof, a front stoep and a pierced block screen at its end",
       "page": {
         "short": true,
         "title": "Community housing, 2 or 3 bedrooms | Unicon Africa",
@@ -783,7 +783,7 @@
         "h1": "Community housing",
         "green": "A home that can grow.",
         "lead": "A family house with two or three bedrooms and a front stoep, designed so that the small house can grow into the bigger one later.",
-        "alt": "Concept render of a small family house with a green roof, a front stoep and pots at the door",
+        "alt": "Concept render of a small family house with a green roof, a front stoep and a pierced block screen at its end",
         "aerial_alt": "Concept render of a group of family houses from the air, with a raised water tank at the end of the road",
         "wa": "Hi Unicon, I would like to know more about community housing.",
         "subject": "Community housing enquiry (UA-PD-09)",
@@ -1859,7 +1859,7 @@
         "h1": "Abstraction works",
         "green": "From the river, gently.",
         "lead": "A river intake chosen for the river it stands on: a buried gallery in sand, pumps on a float, or a side intake on firm ground.",
-        "alt": "Concept render of the yard of a river intake with its tanks and pumps on open ground",
+        "alt": "Concept render of a river intake at the water's edge, with stairs down the bank and a fenced yard above",
         "aerial_alt": "Concept render of the river intake yard from the air, with grit tanks, pumps and a fence",
         "wa": "Hi Unicon, I would like to know more about abstraction works.",
         "subject": "Abstraction works enquiry (UA-PD-20)",
@@ -1924,7 +1924,7 @@
         "plan_h": 527,
         "noun_a": "a river intake"
       },
-      "picture": "Concept render of the yard of a river intake with its tanks and pumps on open ground"
+      "picture": "Concept render of a river intake at the water's edge, with stairs down the bank and a fenced yard above"
     },
     {
       "slug": "boreholes",
@@ -2118,7 +2118,7 @@
         "h1": "Sanitation",
         "green": "Clean, close, private.",
         "lead": "Bright, well-aired toilet blocks for schools, clinics, markets and public places, with a dry version where there is no water.",
-        "alt": "Concept render of a brick toilet block with an open wash area, a seat and green water tanks",
+        "alt": "Concept render of a toilet block with brick piers, an open wash area and green water tanks",
         "aerial_alt": "Concept render of the toilet block from the air, with a long steel roof and two water tanks",
         "wa": "Hi Unicon, I would like to know more about sanitation.",
         "subject": "Sanitation enquiry (UA-PD-23)",
@@ -2183,7 +2183,7 @@
         "plan_h": 432,
         "noun_a": "a toilet block"
       },
-      "picture": "Concept render of a brick toilet block with an open wash area, a seat and green water tanks"
+      "picture": "Concept render of a toilet block with brick piers, an open wash area and green water tanks"
     },
     {
       "slug": "wastewater-and-effluent",
@@ -2845,7 +2845,7 @@
         "h1": "Hardstands & yards",
         "green": "Off the mud.",
         "lead": "Paved yards for the places where goods and people change vehicles: a collection yard, a bus yard or a depot with container stacks.",
-        "alt": "Concept render of a long shade roof over a seat and a patterned wall, with a pick-up in the yard",
+        "alt": "Concept render of a paved yard with a toilet block, a long shade roof and a parked car",
         "aerial_alt": "Concept render of the paved yard from the air, with its shade roof, parked vehicles and fence",
         "wa": "Hi Unicon, I would like to know more about hardstands & yards.",
         "subject": "Hardstands & yards enquiry (UA-PD-32)",
@@ -2903,7 +2903,7 @@
         "plan_h": 1535,
         "noun_a": "a paved yard"
       },
-      "picture": "Concept render of a long shade roof over a seat and a patterned wall, with a pick-up in the yard"
+      "picture": "Concept render of a paved yard with a toilet block, a long shade roof and a parked car"
     },
     {
       "slug": "solar-and-mini-grids",
@@ -3172,7 +3172,7 @@
         "h1": "Milk depots",
         "green": "Cooled in three hours.",
         "lead": "A collection point where farmers bring their milk by foot, bicycle or pick-up, have it tested, and see it cooled the same morning.",
-        "alt": "Concept render of a brick milk depot with a long roofed platform where farmers deliver",
+        "alt": "Concept render of a brick milk depot with a long raised platform where farmers deliver",
         "aerial_alt": "Concept render of the milk depot from the air, with its platform, tanks and yard",
         "wa": "Hi Unicon, I would like to know more about milk depots.",
         "subject": "Milk depots enquiry (UA-PD-36)",
@@ -3245,7 +3245,7 @@
         "plan_h": 918,
         "noun_a": "a milk depot"
       },
-      "picture": "Concept render of a brick milk depot with a long roofed platform where farmers deliver"
+      "picture": "Concept render of a brick milk depot with a long raised platform where farmers deliver"
     },
     {
       "slug": "cheese",
@@ -3845,7 +3845,7 @@
         "h1": "Aquaculture",
         "green": "Fish every month.",
         "lead": "A fish farm of earth ponds that are stocked and drained in turn, so that there is a harvest every two months, every month or twice a month.",
-        "alt": "Concept render of fish ponds with nets over the water and farm buildings behind",
+        "alt": "Concept render of fish ponds with wires over the water and farm buildings behind",
         "aerial_alt": "Concept render of the fish farm from the air: rows of ponds with nursery ponds beside them",
         "wa": "Hi Unicon, I would like to know more about aquaculture.",
         "subject": "Aquaculture enquiry (UA-PD-44)",
@@ -3917,7 +3917,7 @@
         "plan_h": 1580,
         "noun_a": "a fish farm"
       },
-      "picture": "Concept render of fish ponds with nets over the water and farm buildings behind"
+      "picture": "Concept render of fish ponds with wires over the water and farm buildings behind"
     },
     {
       "slug": "grain-storage",
@@ -3932,7 +3932,7 @@
         "h1": "Grain storage",
         "green": "Dry, weighed, ready to sell.",
         "lead": "A place to dry, weigh, bag and store maize for 100, 500 or 3 000 tonnes, so that farmers can sell when the price is good.",
-        "alt": "Concept render of a long grain store with small high windows and a loading platform",
+        "alt": "Concept render of a long grain store with small high windows and a water tank beside it",
         "aerial_alt": "Concept render of the grain store from the air, with its drying floor and staff building",
         "wa": "Hi Unicon, I would like to know more about grain storage.",
         "subject": "Grain storage enquiry (UA-PD-45)",
@@ -3998,7 +3998,7 @@
         "plan_h": 1451,
         "noun_a": "a grain store"
       },
-      "picture": "Concept render of a long grain store with small high windows and a loading platform"
+      "picture": "Concept render of a long grain store with small high windows and a water tank beside it"
     },
     {
       "slug": "packhouses-and-cold-rooms",
@@ -4176,7 +4176,7 @@
         "h1": "Feed mills",
         "green": "Feed made at home.",
         "lead": "A mill that turns local maize and oilcake into animal feed, at one, three or six tonnes an hour.",
-        "alt": "Concept render of a feed mill with a high steel-clad hall and a staff building",
+        "alt": "Concept render of a feed mill with a high hall and a staff building in front",
         "aerial_alt": "Concept render of the feed mill from the air: hall, staff building and truck road",
         "wa": "Hi Unicon, I would like to know more about feed mills.",
         "subject": "Feed mills enquiry (UA-PD-48)",
@@ -4248,7 +4248,7 @@
         "plan_h": 1167,
         "noun_a": "a feed mill"
       },
-      "picture": "Concept render of a feed mill with a high steel-clad hall and a staff building"
+      "picture": "Concept render of a feed mill with a high hall and a staff building in front"
     },
     {
       "slug": "agro-industrial-plants",
@@ -4508,7 +4508,7 @@
         "h1": "Workshops & stores",
         "green": "Back on the road today.",
         "lead": "A workshop for 30, 60 or 120 vehicles, with repair bays, a parts store, a roofed wash bay and fuel on site.",
-        "alt": "Concept render of the open repair bays of a vehicle workshop with a pick-up in the yard",
+        "alt": "Concept render of the open repair bays of a vehicle workshop beside a wide yard",
         "aerial_alt": "Concept render of the workshop from the air: repair hall, wash bay and paved yard",
         "wa": "Hi Unicon, I would like to know more about workshops & stores.",
         "subject": "Workshops & stores enquiry (UA-PD-52)",
@@ -4580,7 +4580,7 @@
         "plan_h": 875,
         "noun_a": "a workshop"
       },
-      "picture": "Concept render of the open repair bays of a vehicle workshop with a pick-up in the yard"
+      "picture": "Concept render of the open repair bays of a vehicle workshop beside a wide yard"
     },
     {
       "slug": "core-house",
@@ -7316,9 +7316,9 @@
       ],
       [
         "hospitals",
-        "gallery-01",
+        "aerial",
         "Hospitals",
-        "Concept render from above of a hospital: ward blocks joined by covered walkways"
+        "Concept render of the hospital from the air: seven roofed blocks joined by a covered street"
       ]
     ]
   }
