@@ -118,17 +118,33 @@ def render_solutions(d: dict) -> str:
         pic, caption = products.family_picture(
             {**f, "render": {**f["render"], "name": f["render"]["name"]}} if f.get("render") else f,
             "aspect-[16/10] w-full object-cover", "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw")
+        # The family page is on the site before it is linked from here. A card
+        # that points at a page which has not shipped is a dead end on the one
+        # section the home page now leads with.
+        page = os.path.join(ROOT, "solutions", f["slug"] + ".html")
+        if not os.path.exists(page):
+            raise SystemExit(f"home page: no solutions/{f['slug']}.html to link the "
+                             f"{f['name']!r} card at")
+        # ?about= picks the enquiry type, &solution= names the family, so the
+        # contact form opens knowing both. tools/chrome.py ENQUIRY_KEYS and the
+        # contact page's own option carry the "solutions" key.
+        q = f"{BASE}/contact.html?about=solutions&solution={urllib.parse.quote(f['name'])}"
         tiles.append(f"""
-                <a href="{BASE}/solutions/{f['slug']}.html" target="_top" class="group flex flex-col border border-unicon-border bg-white shadow-sm transition-colors hover:border-unicon-green">
-                    <figure class="border-b border-unicon-border">
-                        {pic}
-                        <figcaption class="px-5 pt-3 font-mono text-[10px] uppercase tracking-widest text-unicon-subtle">{caption}</figcaption>
-                    </figure>
-                    <div class="flex grow flex-col p-5">
-                        <p class="font-mono text-[10px] uppercase tracking-widest text-unicon-green">{len(f['products'])} solutions</p>
-                        <h3 class="mt-2 text-lg font-bold uppercase tracking-tight text-unicon-black group-hover:text-unicon-green">{e(f['name'])}</h3>
-                    </div>
-                </a>""")
+                <div class="group flex flex-col border border-unicon-border bg-white shadow-sm transition-colors hover:border-unicon-green">
+                    <a href="{BASE}/solutions/{f['slug']}.html" target="_top" class="flex grow flex-col">
+                        <figure class="border-b border-unicon-border">
+                            {pic}
+                            <figcaption class="px-5 pt-3 font-mono text-[10px] uppercase tracking-widest text-unicon-subtle">{caption}</figcaption>
+                        </figure>
+                        <div class="flex grow flex-col p-5">
+                            <p class="font-mono text-[10px] uppercase tracking-widest text-unicon-green">{len(f['products'])} solutions</p>
+                            <h3 class="mt-2 text-lg font-bold uppercase tracking-tight text-unicon-black group-hover:text-unicon-green">{e(f['name'])}</h3>
+                        </div>
+                    </a>
+                    <a href="{q}" target="_top" class="border-t border-unicon-border px-5 py-3 text-[10px] font-bold uppercase tracking-widest text-unicon-green transition-colors hover:bg-unicon-green hover:text-white" data-solution="{e(f['name'])}">
+                        Enquire about this solution <span aria-hidden="true">&rarr;</span><span class="sr-only">: {e(f['name'])}</span>
+                    </a>
+                </div>""")
     return f"""
     <section class="border-b border-unicon-border bg-unicon-slate py-20 md:py-24" aria-labelledby="solutions-heading">
         <div class="mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12">
