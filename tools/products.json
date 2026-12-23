@@ -1147,7 +1147,7 @@
           ]
         ],
         "included": [
-          "Fenced basketball courts, with netball from the medium size",
+          "Fenced courts for basketball and netball",
           "Grass field with goals",
           "Public and accessible toilets",
           "Change rooms from the medium size",
@@ -1161,7 +1161,7 @@
           "Gravel running track, no imported surface"
         ],
         "buyer": [
-          "A level site with a road to it",
+          "A nearly level site with fall for rain water, and a road to it",
           "Power brought to the boundary",
           "Balls, nets and sport equipment"
         ],
@@ -4857,7 +4857,7 @@
           "items": [
             {
               "name": "Family platform",
-              "size": "8,0 x 7,0 m on a 9,25 x 13,0 m plot",
+              "size": "8,0 x 9,6 m on a 9,25 x 13,0 m plot",
               "text": "A raised gravel platform for a family's shelter, on a plot of its own."
             },
             {
@@ -4882,8 +4882,8 @@
             },
             {
               "name": "Roads, drains and lights",
-              "size": "5,0 m roads and 3,0 m lanes",
-              "text": "Gravel roads, open drains with pipe culverts at the crossings, and solar area lights."
+              "size": "5,0 m roads, 3,0 and 4,0 m lanes",
+              "text": "Gravel roads, open drains with slab culverts at the crossings, and solar area lights."
             }
           ]
         },
@@ -4974,7 +4974,7 @@
             ],
             [
               "Solar area lights",
-              "10",
+              "9",
               "42",
               "172"
             ]
