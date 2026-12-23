@@ -450,7 +450,7 @@
         "meta": "Early childhood centres for 30, 60 or 120 children, with playrooms, child toilets, a kitchen and a fenced garden. Built with local materials.",
         "h1": "ECD centres",
         "green": "A safe place to start.",
-        "lead": "Playrooms in pairs with small toilets between them, a verandah to play under when it rains, and a fenced garden every carer can see across.",
+        "lead": "Playrooms in pairs with small toilets between them, a verandah to play under when it rains, and fenced play courts beside the playrooms.",
         "alt": "Concept render of children and carers in front of an ECD centre with a long verandah and green doors",
         "aerial_alt": "Concept render of the ECD centre from the air: three buildings with play courts between them inside a fence",
         "wa": "Hi Unicon, I would like to know more about ECD centres.",
@@ -509,7 +509,7 @@
         ],
         "materials": [
           "Hollow concrete blocks that can be made near the site",
-          "Screens of open blocks for shade and air",
+          "Pierced block screens, solid where small children stand",
           "Steel roof sheeting on pine or local timber trusses",
           "Rainwater tanks at the blocks"
         ],
@@ -571,7 +571,7 @@
           [
             "Site",
             "46 x 56 m",
-            "49 x 73 m",
+            "53 x 73 m",
             "83 x 89 m"
           ]
         ],
@@ -6456,7 +6456,8 @@
                 "Concrete block walls, plastered and painted",
                 "Steel sheeting on welded steel trusses",
                 "Fibre-cement ceilings and tiled floors",
-                "Steel windows with burglar bars, made locally"
+                "Steel windows with burglar bars, made locally",
+                "Designed for inland wind; not a storm shelter"
               ]
             ]
           ]
