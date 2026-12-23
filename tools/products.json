@@ -633,7 +633,7 @@
           ],
           [
             "Courtrooms",
-            "hearing room",
+            "hearing room for civil, traditional and maintenance matters",
             "1",
             "2"
           ],
@@ -659,8 +659,8 @@
         "included": [
           "Offices with public counters and waiting",
           "Courtrooms of 128 m² from the medium size",
-          "Private suite for complainants",
-          "Separate ways in for judges, public and custody",
+          "Private suite for complainants from the medium size",
+          "Separate doors for judges, public and custody from the medium size",
           "Public, staff and accessible toilets",
           "Shade trees between the parking bays"
         ],
@@ -668,12 +668,12 @@
           "Local brick walls, plastered and painted, in South Africa",
           "Local concrete block walls in the other countries",
           "Steel roof sheeting on pine or local timber trusses",
-          "Rainwater tanks that feed the garden taps"
+          "Rainwater tanks with a tap"
         ],
         "buyer": [
           "A cleared site with a road to it",
           "Water and power brought to the boundary",
-          "Loose furniture, computers and recording equipment"
+          "Loose furniture, computers, camera link and recording equipment"
         ],
         "noun": "court or office",
         "plan": "Medium: office block and a one-courtroom court",
@@ -1626,8 +1626,8 @@
         "h1": "Reticulation & standpipes",
         "green": "A tap within reach.",
         "lead": "Buried pipes from the village tank to standpipes among the homes, for 500, 1 500 or 3 000 people.",
-        "alt": "Concept render of people walking to a standpipe with a brick wall and a paved floor",
-        "aerial_alt": "Concept render of a standpipe from the air, with its paved floor, stone wall and paths",
+        "alt": "Concept render of people walking to a standpipe with a painted block wall and a paved floor",
+        "aerial_alt": "Concept render of a standpipe from the air, with its paved floor, wall and paths",
         "wa": "Hi Unicon, I would like to know more about reticulation & standpipes.",
         "subject": "Reticulation & standpipes enquiry (UA-PD-17)",
         "who": "Municipalities, water boards, mines, farms and development agencies bringing water to villages.",
@@ -1684,7 +1684,7 @@
         "plan_h": 1138,
         "noun_a": "a village water network"
       },
-      "picture": "Concept render of people walking to a standpipe with a brick wall and a paved floor"
+      "picture": "Concept render of people walking to a standpipe with a painted block wall and a paved floor"
     },
     {
       "slug": "bulk-pipelines",
@@ -1938,7 +1938,7 @@
         "meta": "A borehole with a solar pump, raised tank and taps for 250, 500 or 1 000 people. Standard designs with no fuel to buy.",
         "h1": "Boreholes",
         "green": "Water from the sun.",
-        "lead": "A borehole with a solar pump, a raised tank and taps, for a village of 250, 500 or 1 000 people.",
+        "lead": "A borehole with a solar pump, a raised tank and taps, for a village of 250, 500 or 1 000 people at 25 litres a day each.",
         "alt": "Concept render of people at the taps under two green tanks on a steel stand",
         "aerial_alt": "Concept render of the borehole yard from the air: tanks on a stand, solar panels, taps and shade trees",
         "wa": "Hi Unicon, I would like to know more about boreholes.",
@@ -1985,6 +1985,12 @@
             "2 months",
             "3 months",
             "4 months"
+          ],
+          [
+            "People, Lesotho and Zambia",
+            "208",
+            "416",
+            "833"
           ]
         ],
         "included": [
@@ -1996,7 +2002,7 @@
         ],
         "materials": [
           "Concrete block and local stone",
-          "Steel stand that a regional workshop can make",
+          "Block tower for the small tank, steel stand from a regional workshop for the others",
           "Panels and pumps that agents in the region can service"
         ],
         "buyer": [
@@ -2988,11 +2994,11 @@
       "page": {
         "short": true,
         "title": "Fences, gates and guard houses | Unicon Africa",
-        "meta": "Fences, gates and guard houses for yards of 20 x 20 m, 100 x 50 m or 200 x 100 m. Standard designs in concrete palisade, mesh or steel.",
+        "meta": "Fences and gates for yards of 20 x 20 m, 100 x 50 m or 200 x 100 m, with a guard house in the large size. Standard designs in concrete palisade, mesh or steel.",
         "h1": "Fencing & security",
         "green": "Know where it ends.",
-        "lead": "Fences, gates and a guard house for a pump yard, a school or a depot, with the fence chosen for the site and the country.",
-        "alt": "Concept render of people at the open gate of a fenced yard under a light mast",
+        "lead": "Fences and gates for a pump yard, a school or a depot, chosen for the site and the country, with a guard house in the large size.",
+        "alt": "Concept render of people at the gate of a fenced yard under a light mast",
         "aerial_alt": "Concept render of a fenced yard from the air, with its gate and entrance",
         "wa": "Hi Unicon, I would like to know more about fencing & security.",
         "subject": "Fencing & security enquiry (UA-PD-34)",
@@ -3017,7 +3023,7 @@
           ],
           [
             "Fence, other countries",
-            "diamond mesh",
+            "diamond mesh, concrete palisade in Lesotho",
             "close steel mesh",
             "diamond mesh"
           ],
@@ -3030,14 +3036,14 @@
           [
             "Guard house",
             "none",
-            "at the gate",
+            "optional",
             "at the gate"
           ]
         ],
         "included": [
           "Fence on concrete footings",
           "Vehicle gate and foot gate",
-          "Guard house from the medium size",
+          "Guard house in the large size",
           "Seat and shade tree at the entrance",
           "Lights at the gate"
         ],
@@ -3048,7 +3054,7 @@
         ],
         "buyer": [
           "A surveyed boundary",
-          "Power to the gate"
+          "Power to the guard house in the large size"
         ],
         "noun": "fenced yard",
         "plan": "Medium yard, 100 x 50 m, with its entrance",
@@ -3056,7 +3062,7 @@
         "plan_h": 1181,
         "noun_a": "a fenced yard"
       },
-      "picture": "Concept render of people at the open gate of a fenced yard under a light mast"
+      "picture": "Concept render of people at the gate of a fenced yard under a light mast"
     },
     {
       "slug": "dairy",
@@ -3158,10 +3164,10 @@
         "title": "Milk collection depots in three sizes | Unicon Africa",
         "meta": "Milk depots for 1 000, 3 000 or 10 000 litres a day, with a roofed platform, testing bench and cooling room. Standard designs, local materials.",
         "h1": "Milk depots",
-        "green": "Cooled within the hour.",
+        "green": "Cooled in three hours.",
         "lead": "A collection point where farmers bring their milk by foot, bicycle or pick-up, have it tested, and see it cooled the same morning.",
         "alt": "Concept render of a brick milk depot with a long roofed platform where farmers deliver",
-        "aerial_alt": "Concept render of the milk depot from the air, with its platform, tanks and paved yard",
+        "aerial_alt": "Concept render of the milk depot from the air, with its platform, tanks and yard",
         "wa": "Hi Unicon, I would like to know more about milk depots.",
         "subject": "Milk depots enquiry (UA-PD-36)",
         "who": "Dairy cooperatives, milk buyers, agriculture departments and development agencies.",
@@ -3197,7 +3203,7 @@
           ],
           [
             "Site",
-            "40 x 45 m",
+            "40 x 46 m",
             "50 x 55 m",
             "67 x 70 m"
           ],
@@ -3219,10 +3225,11 @@
         "materials": [
           "Local brick walls in South Africa, concrete block elsewhere",
           "Steel roof sheeting on pine or local timber trusses",
-          "Paving blocks that can be made near the site"
+          "Gravel yard and concrete paths"
         ],
         "buyer": [
           "A level site with a road to it",
+          "A grassed strip outside the fence, of about 260, 530 or 1 360 m²",
           "Water and power brought to the boundary",
           "Milk tanks and testing equipment"
         ],
@@ -5042,7 +5049,7 @@
         "status": "The safe-haven hall is part of the disaster relief range, which opens in 2027. The sample designs are drawn, and engineers still have to confirm them for each site.",
         "h1": "Safe-haven halls",
         "green": "A hall every day. A shelter after the storm.",
-        "lead": "A community hall that can also house people after a storm or a flood, with a raised floor, stored water, toilets and showers, a kitchen and a locked relief store.",
+        "lead": "A community hall that can also house people after a storm or a flood, with a raised floor, stored water, toilets and showers, a serving kitchen and a locked relief store.",
         "alt": "Concept render of a safe-haven hall with a long veranda, ramps and orange brick piers",
         "wa": "Hi Unicon, I would like to know more about safe-haven halls.",
         "subject": "Safe-haven hall enquiry",
@@ -5068,7 +5075,7 @@
           "h2": "One building that earns its keep",
           "text": [
             "After a flood or a storm, people shelter in whatever hall, school or church still stands. Few of those were built for it.",
-            "This hall is used all year for meetings, church, sport and exams. When people lose their homes, the wash rooms, the kitchen, the relief store and tanks of rainwater are already there."
+            "This hall is used all year for meetings, church, sport and exams. When people lose their homes, the wash rooms, the serving kitchen, the relief store and tanks of rainwater are already there."
           ]
         },
         "blocks": {
@@ -5087,8 +5094,8 @@
             },
             {
               "name": "The rear wing",
-              "size": "Kitchen, stores and wash rooms",
-              "text": "A kitchen with a serving hatch, a locked relief store with its own loading platform, showers, and a room for registration and first aid."
+              "size": "Serving kitchen, stores and wash rooms",
+              "text": "A serving kitchen with a hatch, a locked relief store with its own loading platform, showers, and a room for registration and first aid."
             }
           ]
         },
@@ -5108,7 +5115,7 @@
               "For every day",
               [
                 "A hall for 150, 220 or 440 people",
-                "A kitchen and a chair store",
+                "A serving kitchen and a chair store",
                 "A verandah along one side",
                 "Steps at the doors, and ramps to the entrance and the verandah"
               ]
@@ -5379,7 +5386,7 @@
               "320"
             ],
             [
-              "People sleeping, about 17 to a classroom",
+              "People sleeping, about 17 to a classroom with the desks moved out",
               "34",
               "68",
               "136"
@@ -6115,7 +6122,7 @@
           ],
           [
             "Who looks after it?",
-            "A caretaker keeps the point clean and has the vaults emptied. The plan for that is agreed before the point is built."
+            "A caretaker keeps the point clean and has the vaults emptied. The plan for that is agreed before the point is built. Lights are not part of the standard point."
           ],
           [
             "Is the design final?",
@@ -7065,7 +7072,7 @@
       "covers": "Starter homes and spaced layouts after a settlement fire",
       "state": "coming-soon",
       "icon": "community-housing",
-      "picture": "Concept render of a starter home with brightly coloured fire walls that rise above the roof",
+      "picture": "Concept render of a starter home with brightly coloured side walls that rise above the roof",
       "page": {
         "noun": "fire rebuild",
         "title": "Fire rebuild kits for settlements | Unicon Africa",
@@ -7074,7 +7081,7 @@
         "h1": "Fire rebuild kits",
         "green": "Rebuild with space between.",
         "lead": "A block starter home and a settlement layout, planned together, for communities that rebuild after a fire in an informal settlement.",
-        "alt": "Concept render of a starter home with brightly coloured fire walls that rise above the roof",
+        "alt": "Concept render of a starter home with brightly coloured side walls that rise above the roof",
         "wa": "Hi Unicon, I would like to know more about the fire rebuild kit.",
         "subject": "Fire rebuild kit enquiry",
         "facts": [
@@ -7180,14 +7187,14 @@
             [
               "Ground",
               "6,3 x 13,5 m",
-              "63 x 97,5 m",
-              "221 x 219 m"
+              "81,0 x 105,5 m",
+              "227 x 235 m"
             ],
             [
               "Area",
               "85 m²",
-              "0,61 ha",
-              "4,84 ha"
+              "0,85 ha",
+              "5,33 ha"
             ]
           ],
           "alts": [
