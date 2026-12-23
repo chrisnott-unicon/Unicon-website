@@ -919,14 +919,14 @@
       "slug": "relief-settlement",
       "family": "disaster-relief",
       "name": "Relief settlements",
-      "covers": "Serviced sites for 250 to 5 000 people",
+      "covers": "Serviced sites for 50 to 1 000 families",
       "state": "coming-soon",
       "icon": "hardstands-and-yards",
       "picture": "Concept render of a relief settlement ablution block: grey block walls, a sloping roof, a ramp and a green water tank",
       "page": {
         "noun": "relief settlement",
         "title": "Relief settlements for displaced families | Unicon Africa",
-        "meta": "A serviced site for families who have lost their homes: platforms, roads, toilets, washing, water points and lights for 250, 1 250 or 5 000 people.",
+        "meta": "A serviced site for families who have lost their homes: platforms, roads, toilets, washing, water points and lights for 50, 250 or 1 000 families.",
         "status": "The relief settlement is part of the disaster relief range, which opens in 2027. The sample designs are drawn, and engineers still have to confirm them for each site.",
         "h1": "Relief settlements",
         "green": "A place that works.",
@@ -936,7 +936,7 @@
         "subject": "Relief settlement enquiry",
         "facts": [
           [
-            "250 to 5 000",
+            "200 to 4 000",
             "people"
           ],
           [
@@ -944,7 +944,7 @@
             "family platforms in a neighbourhood"
           ],
           [
-            "1 for 18",
+            "1 for 14",
             "people to a toilet"
           ],
           [
@@ -956,7 +956,7 @@
           "h2": "After shelter comes the site",
           "text": [
             "A family that has lost its home needs more than a roof. It needs dry ground, a toilet within reach, clean water, a road for the truck and light after dark.",
-            "The settlement is planned as one neighbourhood of 250 people that repeats. A project can start with one and grow in the same pattern, with the drains and the roads already lined up. The drains are sized for each site."
+            "The settlement is planned as one neighbourhood of 50 families that repeats. A project can start with one and grow in the same pattern, with the drains and the roads already lined up. The drains are sized for each site."
           ]
         },
         "blocks": {
@@ -970,12 +970,12 @@
             },
             {
               "name": "Ablution block",
-              "size": "One for every 125 people",
+              "size": "One for every 25 families",
               "text": "Seven ventilated pit toilets, one of them accessible, with a urinal, bathing cubicles and hand-washing. It needs no flush water."
             },
             {
               "name": "Water yard",
-              "size": "One for every 250 people",
+              "size": "One for every 50 families",
               "text": "A 5 000 litre tank on a block stand and four taps on a drained slab."
             },
             {
@@ -986,7 +986,7 @@
             {
               "name": "Site office",
               "size": "Two or four rooms",
-              "text": "An office and a store, with rooms for registration, first aid and a guard in the larger one."
+              "text": "An office and a store, with rooms for registration and a guard in the larger one."
             },
             {
               "name": "Roads, drains and lights",
@@ -1031,7 +1031,7 @@
         },
         "sizes": {
           "h2": "Three sizes",
-          "intro": "The size follows the number of people. The houses in these pictures show scale and are not included.",
+          "intro": "People are counted at four to a home. The toilets and the taps are planned for five, so that there is room for larger families. The houses in these pictures show scale and are not included.",
           "cols": [
             "Small",
             "Medium",
@@ -1040,9 +1040,9 @@
           "rows": [
             [
               "People",
-              "250",
-              "1 250",
-              "5 000"
+              "200",
+              "1 000",
+              "4 000"
             ],
             [
               "Family platforms",
@@ -1088,9 +1088,9 @@
             ]
           ],
           "alts": [
-            "Concept render from above of a settlement for 250 people",
-            "Concept render from above of a settlement for 1 250 people",
-            "Concept render from above of a settlement for 5 000 people"
+            "Concept render from above of a settlement for 50 families",
+            "Concept render from above of a settlement for 250 families",
+            "Concept render from above of a settlement for 1 000 families"
           ]
         },
         "fits": {
@@ -1122,7 +1122,7 @@
           ],
           [
             "Can it grow later?",
-            "Yes. The settlement grows one neighbourhood of 250 people at a time."
+            "Yes. The settlement grows one neighbourhood of 50 families at a time."
           ],
           [
             "Is the design final?",
@@ -1147,25 +1147,25 @@
       "slug": "safe-haven-hall",
       "family": "disaster-relief",
       "name": "Safe-haven halls",
-      "covers": "Community halls planned as evacuation centres",
+      "covers": "Community halls that shelter people after a storm or a flood",
       "state": "coming-soon",
       "icon": "community-halls",
       "picture": "Concept render of a safe-haven hall: a long plastered hall with high windows, a verandah and ramps",
       "page": {
         "noun": "safe-haven hall",
-        "title": "Safe-haven halls and evacuation centres | Unicon Africa",
-        "meta": "A community hall all year and an evacuation centre in an emergency. Three sizes, planned to shelter 100, 168 or 336 people for up to 72 hours. Opening 2027.",
+        "title": "Safe-haven halls | Unicon Africa",
+        "meta": "A community hall all year and a shelter after a storm or a flood. Three sizes, with room for about 40, 75 or 150 people to sleep. Opening 2027.",
         "status": "The safe-haven hall is part of the disaster relief range, which opens in 2027. The sample designs are drawn, and engineers still have to confirm them for each site.",
         "h1": "Safe-haven halls",
-        "green": "A hall every day. A refuge when it counts.",
-        "lead": "A community hall with the things an evacuation centre needs built in: a raised floor, stored water, toilets and showers, a kitchen and a locked relief store.",
+        "green": "A hall every day. A shelter after the storm.",
+        "lead": "A community hall that can also house people after a storm or a flood, with a raised floor, stored water, toilets and showers, a kitchen and a locked relief store.",
         "alt": "Concept render of the medium safe-haven hall: a plastered hall with high windows, a verandah, steps and ramps",
         "wa": "Hi Unicon, I would like to know more about safe-haven halls.",
         "subject": "Safe-haven hall enquiry",
         "facts": [
           [
-            "100 to 336",
-            "people sheltered, short stay"
+            "40 to 150",
+            "sleeping places, approximate"
           ],
           [
             "150 to 504 m²",
@@ -1184,7 +1184,7 @@
           "h2": "One building that earns its keep",
           "text": [
             "After a flood or a storm, people shelter in whatever hall, school or church still stands. Few of those were built for it.",
-            "This hall is used all year for meetings, church, sport and exams. When a warning comes, the wash rooms, the kitchen, the relief store and tanks of rainwater are already there."
+            "This hall is used all year for meetings, church, sport and exams. When people lose their homes, the wash rooms, the kitchen, the relief store and tanks of rainwater are already there."
           ]
         },
         "blocks": {
@@ -1243,7 +1243,7 @@
         },
         "sizes": {
           "h2": "Three sizes",
-          "intro": "Shelter numbers are planning figures: 1,5 m² of hall floor for each person for up to 72 hours, and 3,5 m² from the fourth day. At 1,5 m² there is no room for set aisles.",
+          "intro": "Sleeping numbers are approximate. They count mats on the hall floor, with places for wheelchair users and with the aisles and exits kept clear. Longer stays are planned on this number. The number for sitting or waiting counts 1,5 m² of hall floor for each person, which leaves no room to lie down.",
           "cols": [
             "Small",
             "Medium",
@@ -1251,16 +1251,16 @@
           ],
           "rows": [
             [
-              "Shelter, up to 72 hours",
-              "100 people",
-              "168 people",
-              "336 people"
+              "People sleeping, about",
+              "40",
+              "75",
+              "150"
             ],
             [
-              "Shelter, from day four",
-              "42 people",
-              "72 people",
-              "144 people"
+              "Sitting or waiting up to 24 hours, not lying down",
+              "100",
+              "168",
+              "336"
             ],
             [
               "Everyday use",
@@ -1310,7 +1310,7 @@
           "items": [
             [
               "Municipalities",
-              "A hall for the ward that is also the place to go in an emergency."
+              "A hall for the ward that can also house people after a storm or a flood."
             ],
             [
               "Schools and churches",
@@ -1346,6 +1346,10 @@
             "The floor is 600 mm above the ground in the sample design. Where the flood level is known, the floor is set above it, or a better site is chosen. The septic tank and soakaway then need a raised, sealed design, which the sample does not have."
           ],
           [
+            "Can people shelter in it during a storm?",
+            "Not in the sample design. It is for use once the storm or flood has passed and the building has been checked. Before anyone stays in it during a storm, an engineer has to design it and sign it off for the wind at your site."
+          ],
+          [
             "Will it stand up to a cyclone?",
             "The sample design is for inland wind. A cyclone coast needs its own roof, fixings and tie-down, designed by an engineer."
           ],
@@ -1376,7 +1380,7 @@
       "slug": "resilient-classroom-block",
       "family": "disaster-relief",
       "name": "Resilient classroom blocks",
-      "covers": "Schools that double as shelter, with teacher houses",
+      "covers": "Schools that shelter people after a storm or a flood",
       "state": "coming-soon",
       "icon": "schools",
       "picture": "Concept render from above of a school of four classrooms with toilets, a kitchen block and teacher houses",
@@ -1386,7 +1390,7 @@
         "meta": "A small school planned to shelter people after a storm or a flood. Two, four or eight classrooms with toilets, stored water and teacher houses. Opening 2027.",
         "status": "The resilient classroom block is part of the disaster relief range, which opens in 2027. The sample designs are drawn, and engineers still have to confirm them for each site.",
         "h1": "Resilient classrooms",
-        "green": "A school every day. A shelter when it counts.",
+        "green": "A school every day. A shelter after the storm.",
         "lead": "Two, four or eight classrooms with toilets, stored water and teacher houses, planned so that the school can also take in families after a storm or a flood.",
         "alt": "Concept render from above of the medium school: a row of four classrooms, a toilet block, a kitchen block and a pair of teacher houses",
         "wa": "Hi Unicon, I would like to know more about resilient classrooms.",
@@ -1498,16 +1502,16 @@
               "320"
             ],
             [
-              "Shelter, up to 72 hours",
-              "80 people",
-              "160 people",
-              "320 people"
+              "People sleeping, about 17 to a classroom",
+              "34",
+              "68",
+              "136"
             ],
             [
-              "Shelter, from day four",
-              "34 people",
-              "68 people",
-              "137 people"
+              "Sitting or waiting, not lying down",
+              "80",
+              "160",
+              "320"
             ],
             [
               "Teacher houses",
@@ -1570,6 +1574,10 @@
           [
             "What happens in a flood?",
             "The floors are 600 mm above the ground, and the lower part of the walls is block, concrete, plaster and steel that can be washed out. Where the flood level is known, the floor is set above it. The toilets and showers drain to a septic tank and soakaway, which stop working in flooded ground. A site that floods needs a raised, sealed system, which the sample does not have."
+          ],
+          [
+            "Can people shelter in it during a storm?",
+            "Not in the sample design. It opens once the storm has passed and the building has been checked. Before anyone stays in it during a storm, an engineer has to design it and sign it off for the wind at your site."
           ],
           [
             "Is the design final?",
@@ -2337,7 +2345,7 @@
         },
         "sizes": {
           "h2": "Three sizes",
-          "intro": "Tonnes are for bagged grain in stacks 2,5 m high. Blankets and tents weigh much less for the same space.",
+          "intro": "Tonnes are for bagged grain in stacks 2,5 m high, with lanes, a receiving bay and an issue bay kept clear. Blankets and tents weigh much less for the same space.",
           "cols": [
             "Small",
             "Medium",
@@ -2365,14 +2373,14 @@
             [
               "Stacks",
               "6",
-              "10",
+              "8",
               "20"
             ],
             [
               "Bagged grain",
-              "186 tonnes",
-              "375 tonnes",
-              "750 tonnes"
+              "135 tonnes",
+              "312 tonnes",
+              "646 tonnes"
             ],
             [
               "Covered issue area",
@@ -2652,6 +2660,10 @@
           [
             "What if the power fails?",
             "The sample design has a standby generator with fuel for 12 hours. Its size is confirmed once your equipment list is known."
+          ],
+          [
+            "Is it built to work through a severe storm?",
+            "Not in the sample design, which is for ordinary inland wind. A centre that has to work through a severe storm or a cyclone needs stronger walls, roof fixings and shutters, designed by an engineer for its site."
           ],
           [
             "Is the design final?",
@@ -3175,7 +3187,7 @@
           ],
           [
             "2,0 m",
-            "kept open between homes"
+            "planned between homes, once a fire engineer accepts the walls"
           ],
           [
             "2",
@@ -3190,7 +3202,7 @@
           "h2": "Space is part of the kit",
           "text": [
             "Fire moves through a settlement when homes touch. Rebuilding in the same place in the same way leaves the next fire the same path.",
-            "This kit plans the home and the layout together. Each home has its own plot on a lane, with gaps that stay open and room at the back to add on later. A layout with gaps holds fewer homes than a crowded settlement, so not every household may fit back on the same ground."
+            "This kit plans the home and the layout together. Each home has its own plot on a lane, with gaps that have to be kept open and room at the back to add on later. A layout with gaps holds fewer homes than a crowded settlement, so not every household may fit back on the same ground."
           ]
         },
         "blocks": {
@@ -3321,7 +3333,7 @@
         "faq": [
           [
             "Are the walls fire rated?",
-            "No rating is claimed. The side walls are concrete block with no openings, but the rating and the distances between homes have to be proved by a competent person against the fire rules of the place."
+            "No rating is claimed. The side walls are concrete block with no openings, but the rating and the distances between homes have to be proved by a competent person against the fire rules of the place. If the walls cannot be proved, the gaps have to be wider and fewer homes fit on the ground."
           ],
           [
             "Can the family extend the home?",
